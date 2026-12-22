@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 41</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 42</span></span></footer>
 </div></main>
 
 <style>
@@ -418,7 +418,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .bih{margin:18px 0 0;font-size:15px}.bil0{display:grid;gap:6px}
 .coachb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid light-dark(#99e1d6,#1f5f57);background:linear-gradient(135deg,light-dark(#effaf7,#12302b),light-dark(#e0f4ef,#0f2a26));color:var(--ink);cursor:pointer}
 .coachb span{grid-row:span 2;font-size:22px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#0f766e;color:#fff}.coachb b{font-size:15px}.coachb small{color:var(--mut);font-size:12.5px}.coachb:hover{filter:brightness(.98);box-shadow:0 4px 14px rgba(15,118,110,.15)}
-.sheet.cchat{display:flex;flex-direction:column;height:min(88vh,760px);overflow:hidden}.sheet.cchat .cmsgs,.sheet.cchat .cchips,.sheet.cchat .cin{margin:0 14px}
+.sheet.cchat{display:flex;flex-direction:column;height:min(88vh,760px);overflow:hidden}.sheet.cchat .cmsgs,.sheet.cchat .cchips,.sheet.cchat .cpick{margin:0 14px}
 .sheet.cchat .sh{flex:none}.cid{display:flex;gap:12px;align-items:center}.cav{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#14b8a6,#0f766e);box-shadow:0 0 14px rgba(20,184,166,.45)}
 .crow{display:flex;gap:8px;align-items:center}.cbt{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
 .cmsgs{flex:1;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
@@ -427,8 +427,9 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 @keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ctyp{display:inline-flex;gap:4px;padding:3px 2px}.ctyp i{width:7px;height:7px;border-radius:50%;background:#0f766e;opacity:.35;animation:cdot 1s infinite}.ctyp i:nth-child(2){animation-delay:.15s}.ctyp i:nth-child(3){animation-delay:.3s}
 @keyframes cdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.cchips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:none}.cchips::-webkit-scrollbar{display:none}
-.cchips button{flex:none;border:1px solid light-dark(#99e1d6,#1f5f57);background:light-dark(#effaf7,#12302b);color:light-dark(#0f5e57,#9fe7d8);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cchips{flex:none;display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px max(14px,env(safe-area-inset-bottom));max-height:42%;overflow-y:auto;border-top:1px solid var(--line)}.cchips:empty{display:none}
+.cchips button.cmenu,.cpick .cmenu{background:transparent;border-style:dashed;color:var(--mut)}.cchips button{flex:none;text-align:left;border:1px solid light-dark(#99e1d6,#1f5f57);background:light-dark(#effaf7,#12302b);color:light-dark(#0f5e57,#9fe7d8);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cpick{flex:none;display:grid;gap:8px;padding:10px 2px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.cpick input{border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-size:15px;background:var(--card);color:var(--ink)}.cpick input:focus{outline:2px solid #14b8a6;outline-offset:1px}.cfind{display:flex;flex-wrap:wrap;gap:6px}.cfind button{border:1px solid light-dark(#99e1d6,#1f5f57);background:light-dark(#effaf7,#12302b);color:light-dark(#0f5e57,#9fe7d8);border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:700;cursor:pointer}.cpick .cmenu{justify-self:start;border:1px dashed var(--line);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer}
 .cin{flex:none;display:flex;gap:8px;padding:8px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .cin input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-size:15px;background:var(--card);color:var(--ink)}.cin input:focus{outline:2px solid #14b8a6;outline-offset:1px}
 .cin button{width:46px;height:46px;border-radius:50%;border:0;background:#0f766e;color:#fff;font-size:17px;cursor:pointer}
@@ -750,7 +751,7 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
     <div class="sh"><div class="cid"><span class="cav" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span><div><h3 id="coTitle">Ton coach</h3><p id="coSub"></p></div></div><div class="crow"><button id="coReset" class="cbt" aria-label="Nouvelle conversation" title="Nouvelle conversation">↺</button><button id="coClose" aria-label="Fermer">×</button></div></div>
     <div class="cmsgs" id="coMsgs" aria-live="polite"></div>
     <div class="cchips" id="coChips"></div>
-    <form class="cin" id="coForm" autocomplete="off"><input id="coIn" placeholder="Pose ta question au coach…" aria-label="Ta question" maxlength="300"><button type="submit" aria-label="Envoyer">➤</button></form>
+    <div class="cpick" id="coPick" hidden></div>
   </div>
 </div>
 <div class="ov" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
@@ -2331,6 +2332,8 @@ const CO_KB=[
  [/vegetarien|vegan|vegetal|sans viande/,()=>`On peut tout à fait se muscler sans viande : œufs, produits laitiers, tofu, tempeh, légumineuses et whey ou protéine végétale. Il suffit de bien viser tes protéines et d'associer céréales et légumineuses. Le programme « Végétarien » fait ça pour toi.`],
  [/cafe|the\b/,()=>`Le café et le thé, sans sucre, ne posent aucun problème : quasiment 0 calorie. Le café avant la séance peut même améliorer un peu la performance. Évite-le en fin de journée pour bien dormir.`],
 ];
+const CO_NUTRI=/mang|repas|aliment|kcal|calori|prot|glucid|lipid|gras|fibre|sucre|sel\b|poids|kilo|ventre|muscle|masse|seance|sport|entrain|regime|faim|boire|eau|dej|diner|collation|gouter|soir|fruit|legume|feculent|viande|poisson|oeuf|whey|objectif|programme|bilan|semaine|journee|menu|portion|grossir|maigrir|mincir|perdre|prendre|recette|cuisin|nutri|vitamin|complement|courses/;
+const CO_SYMPT=/j ai mal|douleur|malade|fievre|nausee|vertige|saign|essouffl|palpitation|diarrhee|constip|brulure|symptome|dose de|posologie|ordonnance/;
 const CO_MED=/diabet|enceinte|grossesse|allait|maladie|traitement|medicament|insuffisan|renal|rein|cholesterol eleve|hypertension|tension|cardiaque|allergi|intoleran|coeliaque|crohn|thyroid|operation|chirurgie/;
 const CO_RISK=/vomir|me faire vomir|laxatif|ne plus manger|arreter de manger|plus rien manger|me priver|je me degoute|je me deteste|je suis gros|je suis grosse|purg/;
 const CO_SOS=/suicid|en finir|me tuer|plus envie de vivre|me faire du mal/;
@@ -2338,6 +2341,7 @@ const CO_SOS=/suicid|en finir|me tuer|plus envie de vivre|me faire du mal/;
 function coAnswer(raw){const t=cN(raw);if(!t)return null;
   if(CO_SOS.test(t))return{t:`Ce que tu ressens compte, et tu n'as pas à rester seul avec ça. Parle-en dès maintenant à quelqu'un de confiance, ou appelle le <b>3114</b> (numéro national de prévention du suicide, gratuit, 24 h/24). En cas de danger immédiat, appelle le 15 ou le 112.`,chips:[]};
   if(CO_RISK.test(t))return{t:`Merci de me le dire. Ton corps a besoin d'être nourri régulièrement, surtout quand tu fais du sport, et se priver ou compenser de cette façon peut faire du mal. Je ne suis pas la bonne personne pour t'accompagner là-dessus : parles-en à ton médecin traitant, il peut t'orienter vers un professionnel qui t'aidera sans te juger. Tu mérites ce soutien.`,chips:[]};
+  if(CO_SYMPT.test(t))return{t:`Je me dois d'être honnête avec toi : ce que tu décris dépasse le cadre de mes compétences. Je suis un coach nutrition, pas un professionnel de santé, et je ne peux pas évaluer un symptôme ou un traitement. Parles-en à ton médecin ou à un pharmacien${/saign|essouffl|palpitation|vertige|fievre/.test(t)?". Si c'est intense ou soudain, appelle le 15 (ou le 112)":""}.\n\nPour tout ce qui touche à tes repas et à ton programme, je reste là.`,intent:"out"};
   const day=coDay(t),i=okDay(day)?day:CO.i,m0=coMeal(t),foods=coFoods(raw),num=t.match(/\b(\d{2,4})\b/);
   const med=CO_MED.test(t)?`\n\n(Comme tu évoques une situation de santé, prends ces conseils comme des repères généraux et demande l'avis de ton médecin ou d'un diététicien.)`:"";
   const R=x=>{x.t+=med;return x};
@@ -2389,31 +2393,94 @@ function coAnswer(raw){const t=cN(raw);if(!t)return null;
   }
   if(K)return R({t:K[1](),intent:"kb"});
   if(F.length)return R({...hFood(i,F,t),intent:"food"});
-  return{t:pick(["Je ne suis pas sûr d'avoir bien compris 🤔","Hmm, je n'ai pas tout saisi.","Je n'ai pas compris ta question."])+` Je peux par exemple :\n• faire le bilan de ta journée ou de ta semaine ;\n• t'expliquer pourquoi un aliment a été ajouté ou remplacé ;\n• te dire quoi enlever si tu as ajouté quelque chose, ou par quoi remplacer un aliment ;\n• te donner les valeurs d'un aliment et mon avis dessus.\nEssaie avec une phrase simple, comme « j'ai ajouté 30 g d'amandes ».`,intent:"fallback"};
+  if(!CO_NUTRI.test(t))return{t:pick(["Cette question dépasse le cadre de mes compétences, et je me dois d'être honnête avec toi : je préfère ne pas te répondre au hasard.","Je dois être honnête avec toi : cette question sort de mon domaine, et je ne veux pas te dire n'importe quoi."])+`\n\nJe suis là pour ton alimentation et ton programme : tes repas, ton bilan, les aliments, les remplacements et tes objectifs. Sur ces sujets, je te réponds volontiers !`,intent:"out"};
+  return{t:pick(["Je ne suis pas sûr d'avoir bien compris 🤔","Hmm, je n'ai pas tout saisi.","Je n'ai pas compris ta question."])+` Je préfère te le dire franchement plutôt que de te répondre à côté. Je peux par exemple :\n• faire le bilan de ta journée ou de ta semaine ;\n• t'expliquer pourquoi un aliment a été ajouté ou remplacé ;\n• te dire quoi enlever si tu as ajouté quelque chose, ou par quoi remplacer un aliment ;\n• te donner les valeurs d'un aliment et mon avis dessus.\nEssaie avec une phrase simple, comme « j'ai ajouté 30 g d'amandes ».`,intent:"fallback"};
 }
-/* --- interface --- */
+/* --- interface : coach guidé --- */
 function coFmt(t){return esc(t).replace(/&lt;(\/?)b&gt;/g,"<$1b>").replace(/\n/g,"<br>")}
 function coScroll(){const b=$("coMsgs");b.scrollTop=b.scrollHeight}
 function coPush(who,html){const b=$("coMsgs"),el=document.createElement("div");el.className="cmsg "+who;el.innerHTML=`<div class="cbub">${html}</div>`;b.appendChild(el);coScroll();return el}
-function coChips(list){const c=$("coChips");c.innerHTML=(list||[]).map(x=>`<button type="button">${esc(x)}</button>`).join("");c.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.textContent;if(v.endsWith("…")){$("coIn").value=v.slice(0,-1)+" ";$("coIn").focus()}else coSend(v)})}
 const coReduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* chips : {l:libellé, f:fonction} ; ask:true = la question apparaît comme message de l'utilisateur */
+function coChips(list){const c=$("coChips");$("coPick").hidden=true;$("coPick").innerHTML="";c.innerHTML="";
+  (list||[]).forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x.l;if(x.menu)b.className="cmenu";b.onclick=()=>{if(CO.busy)return;if(x.ask!==false){coPush("me",esc(x.say||x.l));CO.msgs.push({who:"me",t:x.say||x.l})}x.f()};c.appendChild(b)});coScroll()}
 function coReply(ans){CO.busy=true;coChips([]);const dots=coPush("bot",`<span class="ctyp"><i></i><i></i><i></i></span>`);const plain=ans.t.replace(/<[^>]+>/g,"");
-  const delay=coReduce?150:Math.min(1500,450+plain.length*3);
+  const delay=coReduce?150:Math.min(1400,420+plain.length*2.5);
   setTimeout(()=>{const bub=dots.querySelector(".cbub"),html=coFmt(ans.t);if(coReduce){bub.innerHTML=html;fin();return}
     const tokens=html.split(/(<[^>]+>|\s+)/).filter(Boolean);let k=0;bub.innerHTML="";
-    const step=()=>{let n=0;while(k<tokens.length&&n<3){bub.innerHTML+=tokens[k];if(!/^<|^\s+$/.test(tokens[k]))n++;k++}coScroll();if(k<tokens.length)setTimeout(step,28);else fin()};step()},delay);
-  function fin(){CO.busy=false;CO.msgs.push({who:"bot",t:ans.t});coChips(ans.chips||chipsFor(ans.intent));coScroll()}}
-function coSend(text){text=String(text||"").trim();if(!text||CO.busy)return;$("coIn").value="";coPush("me",esc(text));CO.msgs.push({who:"me",t:text});
-  let ans;try{ans=coAnswer(text)}catch(e){ans={t:"Oups, je n'ai pas réussi à calculer ça. Reformule ta question, ou demande-moi le bilan de ta journée."}}
-  coReply(ans||{t:"Je t'écoute !"})}
-function coOpener(i,m){const d=dayInfo(i),dn=fmt(d.date,{weekday:"long",day:"numeric",month:"long"}),B=bilanData(i);
-  const hi=pick(["Salut ! ","Hello ! ","Bonjour ! "]);
-  if(m!=null){const n=mealNut(d.menu[m]);return{t:`${hi}On parle de ${MEAL_DE[m]} du ${dn}${n?` : environ ${kc(n.k)} kcal et ${Math.round(n.p)} g de protéines`:""}. Tu veux savoir pourquoi il est composé comme ça, par quoi remplacer un aliment, ou ce qu'il faut ajuster si tu as changé quelque chose ?`,chips:["Explique-moi "+MEAL_MY[m],"Pourquoi ces changements ?","Par quoi remplacer…","J'ai ajouté un aliment…"]}}
-  if(!B.E.n)return{t:`${hi}Je suis ton coach. Pour le ${dn}, aucun repas n'est encore coché${d.t?", et c'est un jour de séance":""}. Pose-moi tes questions : un aliment, un remplacement, ton objectif…`,chips:["Pourquoi ces changements dans mes menus ?","Comment est calculé mon objectif ?","Combien de protéines me faut-il ?","Par quoi remplacer…"]};
-  return{t:`${hi}J'ai regardé ta journée du ${dn} : <b>${B.head.t.replace(/ !$/,"")}</b>${B.full?"":` (${B.E.n} repas sur ${MEALS.length} cochés)`}. Qu'est-ce que tu veux savoir ?`,chips:["Fais-moi le bilan détaillé","Il me reste combien ?","Et sur ma semaine ?","Pourquoi ces changements ?","J'ai ajouté un aliment…"]}}
-function openCoach(i,m){m=m==null?null:m;const ctx=i+"/"+m;if(CO.ctx!==ctx){CO.ctx=ctx;CO.i=i;CO.m=m;CO.last={};CO.offer=null;CO.msgs=[];$("coMsgs").innerHTML="";const o=coOpener(i,m);openOv("coachOv");coReply(o)}else openOv("coachOv");
-  const d=dayInfo(i);$("coSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+(m!=null?" · "+MEALS[m].toLowerCase():"");setTimeout(()=>{if(matchMedia("(pointer:fine)").matches)$("coIn").focus()},300)}
-$("coForm").addEventListener("submit",e=>{e.preventDefault();coSend($("coIn").value)});
+    const step=()=>{let n=0;while(k<tokens.length&&n<3){bub.innerHTML+=tokens[k];if(!/^<|^\s+$/.test(tokens[k]))n++;k++}coScroll();if(k<tokens.length)setTimeout(step,26);else fin()};step()},delay);
+  function fin(){CO.busy=false;CO.msgs.push({who:"bot",t:ans.t});if(ans.pick){ans.pick()}else coChips(ans.chips||coAfter());coScroll()}}
+const coSay=(fn)=>()=>{let a;try{a=fn()}catch(e){a={t:"Oups, je n'ai pas réussi à calculer ça. Essaie une autre question."}}coReply(a)};
+function coAfter(extra){return[...(extra||[]),{l:"↩ Autres questions",menu:true,ask:false,f:()=>coReply({t:pick(["Que veux-tu savoir d'autre ?","Je t'écoute, choisis une question :","Autre chose ?"]),chips:coMenu()})}]}
+/* menu principal */
+function coMenu(){const i=CO.i,m=CO.m,E=eatenDay(i).E,L=[];
+  if(m!=null)L.push({l:"Explique-moi ce repas",f:coSay(()=>hMeal(i,m))});
+  L.push({l:E.n?"Mon bilan du jour":"Ma journée prévue",f:coSay(()=>hDay(i))});
+  if(E.n&&E.n<MEALS.length)L.push({l:"Il me reste combien ?",f:coSay(()=>hLeft(i,""))});
+  L.push({l:"Pourquoi ces changements ?",f:coWhyFlow});
+  L.push({l:"J'ai ajouté un aliment",f:()=>coFoodFlow("added")});
+  L.push({l:"J'ai enlevé un aliment",f:()=>coPartFlow("removed")});
+  L.push({l:"Par quoi remplacer un aliment ?",f:()=>coPartFlow("replace")});
+  L.push({l:"J'ai sauté un repas",f:coSkipFlow});
+  L.push({l:"Ma semaine",f:coSay(()=>hWeek(i))});
+  L.push({l:"Infos sur un aliment",f:()=>coFoodFlow("info")});
+  if(m==null)L.push({l:"Explique-moi un repas",f:()=>coMealPick(mm=>coSay(()=>hMeal(i,mm))(),"Quel repas veux-tu que je t'explique ?")});
+  L.push({l:"Comment est calculé mon objectif ?",f:coSay(()=>hGoal(i))});
+  L.push({l:"Questions fréquentes",f:coFaqFlow});
+  return L}
+/* étapes guidées */
+function coMealPick(cb,q,filter){const d=dayInfo(CO.i);const L=MEALS.map((n,mm)=>({n,mm})).filter(x=>!/^Repas libre/i.test(d.menu[x.mm])&&(!filter||filter(x.mm))).map(x=>({l:x.n,say:x.n,f:()=>cb(x.mm)}));
+  coReply({t:q,chips:[...L,...coAfter()]})}
+function coPartPick(m,cb,q){const d=dayInfo(CO.i),parts=splitParts(d.menu[m]).filter(p=>{const n=mealNut(p);return n&&n.k>15});
+  if(!parts.length){coReply({t:"Je ne trouve pas d'aliment à proposer dans ce repas.",chips:coAfter()});return}
+  coReply({t:q,chips:[...parts.slice(0,7).map(p=>({l:p.length>42?p.slice(0,40)+"…":p,say:p,f:()=>cb(p)})),...coAfter()]})}
+function coPartFlow(kind){const i=CO.i,go=m=>coPartPick(m,p=>coSay(()=>kind==="removed"?hRemovedPart(i,p):hReplacePart(i,p))(),kind==="removed"?"Quel aliment as-tu enlevé ?":"Quel aliment veux-tu remplacer ?");
+  if(CO.m!=null)go(CO.m);else coMealPick(go,"Dans quel repas ?")}
+function coSkipFlow(){const i=CO.i;coMealPick(m=>coSay(()=>hSkipMeal(i,m))(),"Quel repas as-tu sauté ?")}
+const cut=(x,n)=>x.length>n?x.slice(0,n-1).replace(/\s+\S*$/,"")+"…":x;
+function coWhyFlow(){const i=CO.i,d=dayInfo(i),N=dayNotes(i),items=[];
+  N.salt.forEach(x=>items.push({l:`${MEALS[x.m]} : ${x.to?cut(lc(x.to),34):"aliment retiré"}`,f:coSay(()=>({t:x.to?`Au ${MEALS[x.m].toLowerCase()}, « ${x.from} » a été remplacé par « ${x.to} ».\n\nPourquoi : ta journée dépassait <b>5 g de sel</b>, le maximum recommandé par l'OMS. J'ai remplacé l'aliment qui apportait le plus de sel, puis recalculé les portions pour rester dans ta limite de calories.`:`Au ${MEALS[x.m].toLowerCase()}, j'ai retiré « ${x.from} » : c'était le plus salé, et ta journée dépassait 5 g de sel (maximum OMS).`}))}));
+  N.fl.forEach(x=>items.push({l:`${MEALS[x.m]} : + ${cut(lc(x.it),34)}`,f:coSay(()=>({t:`Au ${MEALS[x.m].toLowerCase()}, j'ai ajouté « ${x.it} ».\n\nPourquoi : ta journée n'atteignait pas <b>5 portions de fruits et légumes</b>, le minimum recommandé par l'OMS. J'ajoute un fruit ou un légume que tu aimes, puis les portions sont recalculées pour rester dans ta limite de calories.`}))}));
+  const f=d.f||1;if(Math.abs(f-1)>=.05)items.push({l:"Les quantités",f:coSay(()=>({t:`Les quantités du programme sont prévues pour un profil type. Pour toi, toutes les portions de ce jour sont multipliées par <b>${r10(f)}</b>, pour tomber pile sur ta limite de ${nf(dayTargets(d).k)} kcal${d.t?" (jour de séance)":" (jour de repos)"}. C'est calculé avec ton âge, ta taille, ton poids et ton nombre de séances.`}))});
+  if(!items.length){coReply({t:`Pour ce jour, je n'ai rien eu à modifier : le sel et les fruits et légumes étaient déjà bons, et les quantités correspondent à ta limite. Tu as le menu prévu par le programme.`,chips:coAfter()});return}
+  coReply({t:items.length>1?`J'ai fait ${items.length} ajustements sur ce jour. Lequel veux-tu que je t'explique ?`:"J'ai fait un ajustement sur ce jour :",chips:[...items,...coAfter()]})}
+const CO_FAQ=[["Combien de protéines me faut-il ?","combien de proteine besoin"],["Comment perdre du ventre ?","ventre"],["Faut-il prendre de la whey ?","whey"],["Des protéines le soir, pourquoi ?","proteine le soir"],["Féculents le soir : mauvais ?","feculent le soir"],["Les glucides, j'en ai besoin ?","glucides"],["Les oléagineux, combien ?","oleagineux"],["Les matières grasses","lipides gras"],["Le sucre","sucre"],["L'alcool","alcool"],["Combien d'eau boire ?","eau boire"],["Le sel","sel"],["Les fibres","fibre"],["Fruits et légumes","fruits et legumes"],["Le sommeil","sommeil"],["J'ai fait un écart","ecart"],["J'ai souvent faim","faim"],["La balance ne bouge pas","balance"],["Quand verrai-je des résultats ?","combien de temps resultat"],["Cardio ou musculation ?","cardio"],["Le jeûne intermittent","jeune intermittent"],["Manger avant ou après la séance","avant seance apres seance"],["La créatine","creatine"],["Les œufs et le cholestérol","oeuf cholesterol"]];
+function coFaqFlow(){const L=CO_FAQ.map(([l,q])=>{const K=CO_KB.find(([r])=>r.test(q));return K?{l,f:coSay(()=>({t:K[1]()}))}:null}).filter(Boolean);
+  coReply({t:"Voici les questions qu'on me pose le plus souvent. Laquelle t'intéresse ?",chips:[...L,...coAfter()]})}
+/* recherche d'aliment (seule saisie, avec suggestions) */
+function coFoodFlow(kind){const i=CO.i;coReply({t:kind==="added"?"Qu'as-tu ajouté ? Tape le début du nom et choisis dans la liste.":"Quel aliment ? Tape le début du nom et choisis dans la liste.",pick:()=>coPicker(f=>coQty(f,g=>coSay(()=>kind==="added"?hAdded(i,[{...f,g,cnt:f.dish?g/100:(f.key&&COUNT[f.key]&&NUT[f.key][10]?g/NUT[f.key][10]:undefined)}]):(f.dish?hDish({...f,cnt:1}):hFood(i,[{...f,g}],"")))()),kind)})}
+function coPicker(onPick,kind){const box=$("coPick"),c=$("coChips");c.innerHTML="";box.hidden=false;
+  box.innerHTML=`<input id="coFind" autocomplete="off" placeholder="Ex. pizza, amandes, banane…" aria-label="Aliment"><div class="cfind" id="coFindL"></div><button type="button" class="cmenu" id="coFindX">↩ Annuler</button>`;
+  const inp=$("coFind"),L=$("coFindL");
+  const all=()=>{const a=[];Object.entries(st.products||{}).forEach(([c,p])=>a.push({code:c,name:p.n,v:p.v}));CO_DISH.forEach(([n,lab,v])=>{if(!a.some(x=>x.name===lab))a.push({dish:true,name:lab,v:v.concat([0,0,0]),g:100,cnt:1})});GEN.forEach(([k,n])=>a.push({key:k,name:n,v:NUT[k]}));return a};
+  const draw=()=>{const q=norm2(inp.value.trim());if(!q){L.innerHTML="";return}const r=all().filter(x=>norm2(x.name).includes(q)).sort((a,b)=>norm2(a.name).indexOf(q)-norm2(b.name).indexOf(q)).slice(0,7);
+    L.innerHTML=r.length?r.map((x,j)=>`<button type="button" data-j="${j}">${esc(x.name.charAt(0).toUpperCase()+x.name.slice(1))}</button>`).join(""):`<p class="scmsg">Je ne trouve pas cet aliment. Essaie un autre mot, ou ajoute-le en le scannant dans le repas.</p>`;
+    L.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const f=r[+b.dataset.j];box.hidden=true;coPush("me",esc(f.name.charAt(0).toUpperCase()+f.name.slice(1)));onPick(f)})};
+  inp.oninput=draw;$("coFindX").onclick=()=>{box.hidden=true;coReply({t:"D'accord. Que veux-tu savoir d'autre ?",chips:coMenu()})};setTimeout(()=>inp.focus(),60);coScroll()}
+function coQty(f,cb){if(f.dish){coReply({t:"Combien ?",chips:[{l:"1",f:()=>cb(100)},{l:"2",f:()=>cb(200)},{l:"3",f:()=>cb(300)}]});return}
+  const u=f.key&&COUNT[f.key]&&NUT[f.key][10];
+  if(u){const st0=f.key==="avocat"?.5:1;coReply({t:"Combien ?",chips:[st0,st0*2,st0*3,st0*4].map(n=>({l:countText(f.key,n),f:()=>cb(n*u)}))});return}
+  const base=f.code?30:(CO_DEFQ[f.key]||(f.v&&f.v[10]&&f.v[10]<400?f.v[10]:100));const q=[.5,1,1.5,2].map(x=>Math.max(5,Math.round(base*x/5)*5)).filter((x,j,a)=>a.indexOf(x)===j);
+  coReply({t:"Quelle quantité, à peu près ?",chips:q.map(g=>({l:g+" g",f:()=>cb(g)}))})}
+/* réponses sur un aliment précis d'un repas */
+function partFood(p){const k=nutKeyOf(p);const n=mealNut(p)||{k:0,p:0};return{k,n}}
+function hRemovedPart(i,p){const {n}=partFood(p);let alts=[];try{alts=itemAlts(p)}catch(e){}
+  let t=`Sans « ${p} », ta journée perd environ <b>${kc(n.k)} kcal</b> et <b>${r10(n.p)} g de protéines</b>.`;
+  if(n.k<80&&n.p<5)return{t:t+" C'est peu : pas besoin de compenser."};
+  if(alts.length)t+=`\n\nPour compenser, tu peux prendre à la place :\n`+alts.slice(0,3).map(a=>`• ${a.label} (${kc(a.n.k)} kcal, ${r10(a.n.p)} g de protéines)`).join("\n");
+  else if(n.p>=10)t+=`\n\nCompense surtout les protéines : un skyr (≈ 15 g), 2 œufs (≈ 13 g) ou 100 g de poulet (≈ 25 g).`;
+  else t+=`\n\nSur une journée, ce n'est pas grave si tu ne compenses pas : manger un peu moins est même bon pour le ventre.`;
+  return{t}}
+function hReplacePart(i,p){const {n}=partFood(p);let alts=[];try{alts=itemAlts(p)}catch(e){}
+  if(!alts.length)return{t:`Pour « ${p} », je n'ai pas d'équivalent tout prêt. Avec le bouton « Changer » du repas, tu peux choisir n'importe quel aliment : je calcule la quantité et je mets les cercles à jour.`};
+  return{t:`« ${p} » apporte environ ${kc(n.k)} kcal et ${r10(n.p)} g de protéines. Pour le remplacer sans changer l'équilibre, je te propose :\n`+alts.slice(0,4).map(a=>`• ${a.label} (${kc(a.n.k)} kcal, ${r10(a.n.p)} g de protéines)`).join("\n")+`\n\nPour faire le changement, utilise le bouton « Changer » à côté de l'aliment dans le repas.`}}
+/* ouverture */
+function coOpener(i,m){const d=dayInfo(i),dn=fmt(d.date,{weekday:"long",day:"numeric",month:"long"}),B=bilanData(i);const hi=pick(["Salut ! ","Hello ! ","Bonjour ! "]);
+  if(m!=null){const n=mealNut(d.menu[m]);return{t:`${hi}On parle de ${MEAL_DE[m]} du ${dn}${n?` : environ ${kc(n.k)} kcal et ${Math.round(n.p)} g de protéines`:""}. Que veux-tu savoir ?`}}
+  if(!B.E.n)return{t:`${hi}Je suis ton coach. Pour le ${dn}, aucun repas n'est encore coché${d.t?", et c'est un jour de séance":""}. Choisis une question ci-dessous.`};
+  return{t:`${hi}J'ai regardé ta journée du ${dn} : <b>${B.head.t.replace(/\s*!$/,"")}</b>${B.full?"":` (${B.E.n} repas sur ${MEALS.length} cochés)`}. Que veux-tu savoir ?`}}
+function openCoach(i,m){m=m==null?null:m;const ctx=i+"/"+m;const d=dayInfo(i);$("coSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+(m!=null?" · "+MEALS[m].toLowerCase():"");
+  if(CO.ctx!==ctx){CO.ctx=ctx;CO.i=i;CO.m=m;CO.last={};CO.msgs=[];$("coMsgs").innerHTML="";openOv("coachOv");const o=coOpener(i,m);o.chips=coMenu();coReply(o)}else openOv("coachOv")}
 $("coClose").addEventListener("click",()=>closeOv("coachOv"));
 $("coachOv").addEventListener("click",e=>{if(e.target.id==="coachOv")closeOv("coachOv")});
 $("coReset").addEventListener("click",()=>{CO.ctx="";openCoach(CO.i,CO.m)});
