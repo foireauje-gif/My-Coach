@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 34</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 35</span></span></footer>
 </div></main>
 
 <style>
@@ -396,7 +396,13 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .kv-k i{background:#fff1dc}.kv-k b{color:#c2410c}.kv-k em u{background:#f59e0b}
 .kv-p i{background:#ffe4e9}
 .kv-f b{color:#15803d}.kv .oms{display:inline-block;margin-top:5px;font-size:10.5px;line-height:1.25;font-weight:800;color:light-dark(#166534,#86efac);background:light-dark(#dcfce7,#14532d);border-radius:8px;padding:3px 7px;hyphens:manual}.kv em.seg{display:grid!important;grid-template-columns:repeat(5,1fr);gap:4px;background:none!important;height:7px!important;overflow:visible!important;border:0!important;padding:0!important;align-self:end}.kv em.seg u{height:7px!important;background:light-dark(#e6ecea,#2a3a38);border-radius:3px}.kv em.seg u.on{background:#16a34a}
-.kv .kt{font-size:11px}.pbars{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
+.kv .kt{font-size:11px}
+.rep{list-style:none;margin:0;padding:0;display:grid;gap:5px}.rep li{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;padding-left:8px;border-left:3px solid #3b82f6}
+.rep li span{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.3px}.rep li b{white-space:nowrap;font:800 16px/1.1 "Barlow Condensed",sans-serif;color:light-dark(#1d4ed8,#93c5fd);text-align:right}
+.rep li small{grid-column:1/-1;font-size:10.5px;color:var(--mut);font-weight:600;line-height:1.2}
+.rep li.ok{border-color:#16a34a}.rep li.ok b{color:#15803d}.rep li.mid{border-color:#f59e0b}.rep li.mid b{color:#b45309}.rep li.hi{border-color:#e11d48}.rep li.hi b{color:#be123c}
+@media (min-width:600px){.kvals{grid-template-columns:1fr!important}.kv-f{grid-template-columns:1fr}}
+.rep li:last-child{border-color:#64748b}.rep li:last-child b{color:var(--ink)}.pbars{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
 .pb{flex:1;display:grid;justify-items:center;gap:2px;min-width:0}.pb s{text-decoration:none;font:800 13px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
 .pb i{position:relative;display:block;width:100%;max-width:22px;height:38px;background:light-dark(#eef2f1,#22302f);border-radius:5px;overflow:hidden}
 .pb i u{position:absolute;left:0;right:0;bottom:0;border-radius:5px;background:#e11d48}.pb.lo i u{background:#f59e0b}.pb.sn i u{background:light-dark(#f4a3b5,#8a3247)}
@@ -1231,10 +1237,13 @@ function renderWeek(){
   $("navTitle").textContent="Semaine "+(week+1);
   $("days").innerHTML=Array.from({length:7},(_,k)=>{
     const i=s+k,d=dayInfo(i);
-    return `<article class="day${d.t?" t":""}${i===ti?" today":""}"><div class="dh"><h3>${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</h3><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}</small><span>${esc(txt)}</span></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
+    return `<article class="day${d.t?" t":""}${i===ti?" today":""}"><div class="dh"><h3>${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</h3><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}</small><span>${esc(txt)}</span></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
   return `<div class="kch"><span class="tag">Total du jour</span>${q.free?`<span class="kfree">+ repas libre</span>`:""}</div>
   <div class="kvals"><div class="kv kv-f"><span><b>${String(Math.round(q.fl*2)/2).replace(".",",")}</b><small>portion${q.fl>=1.5?"s":""} de fruits et légumes</small><span class="oms">Recommandation OMS : au moins 5 par jour</span></span><em class="seg">${[0,1,2,3,4].map(k=>`<u class="${k<fl?"on":""}"></u>`).join("")}</em></div>
-  <div class="kv kv-p"><span><small class="kt">protéines par repas · ~${pt} g visés</small></span><div class="pbars">${q.pm.map((v,m)=>v==null?"":`<div class="pb${(m===0||m===1||m===3)?(v>=pt*.85?" ok":" lo"):" sn"}"><s>${Math.round(v)}</s><i><u style="height:${Math.round(Math.min(100,v/mx*100))}%"></u><b style="bottom:${Math.round(pt/mx*100)}%"></b></i><small>${lab[m]}</small></div>`).join("")}</div></div></div>`})()}</div></article>`
+  <div class="kv kv-r"><small class="kt">repères du jour</small><ul class="rep">
+  <li><span>Eau</span><b>~${d.t?"2,5":"2"} L</b><small>${d.t?"jour de séance":"dans la journée"}</small></li>
+  <li class="${se<=5?"ok":se<=6?"mid":"hi"}"><span>Sel</span><b>${String(Math.round(se*10)/10).replace(".",",")} g / 5 g</b><small>maximum OMS</small></li>
+  <li><span>Journée</span><b>${d.t?"Séance":"Repos"}</b><small>${d.t?"bonne séance":"récupération"}</small></li></ul></div></div>`})()}</div></article>`
   }).join("");
   const l=st.log["w"+week]||{};
   $("logTitle").textContent="Suivi de la semaine "+(week+1);
