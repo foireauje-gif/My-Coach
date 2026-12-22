@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 36</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 37</span></span></footer>
 </div></main>
 
 <style>
@@ -402,6 +402,12 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .rep li small{grid-column:1/-1;font-size:10.5px;color:var(--mut);font-weight:600;line-height:1.2}
 .rep li.ok{border-color:#16a34a}.rep li.ok b{color:#15803d}.rep li.mid{border-color:#f59e0b}.rep li.mid b{color:#b45309}.rep li.hi{border-color:#e11d48}.rep li.hi b{color:#be123c}
 @media (min-width:600px){.kvals{grid-template-columns:1fr!important}.kv-f{grid-template-columns:1fr}}
+.motiv{grid-column:1/-1;border-radius:14px;padding:10px 12px;background:light-dark(#f7f9f9,#162423);border:1px solid var(--line);display:grid;gap:8px;transition:background .4s,border-color .4s}
+.motiv .mtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}.motiv .mtop b{min-width:0;flex:1 1 180px}.motiv .mtop b{font-size:13.5px;font-weight:800;color:var(--ink)}.motiv .mtop span{font-size:11.5px;font-weight:700;color:var(--mut);white-space:nowrap}
+.motiv .mseg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.motiv .mseg u{display:block;height:8px;border-radius:4px;background:light-dark(#e6ecea,#2a3a38);transition:background .4s,transform .3s}
+.motiv .mseg u.on{background:linear-gradient(90deg,#14b8a6,#0d9488)}
+.motiv.go{border-color:light-dark(#99e1d6,#1f5f57)}.motiv.go .mtop b{color:light-dark(#0f766e,#5eead4)}
+.motiv.win{background:light-dark(#dcfce7,#14532d);border-color:light-dark(#86efac,#166534)}.motiv.win .mtop b{color:light-dark(#166534,#bbf7d0);font-size:14.5px}.motiv.win .mseg u.on{background:#16a34a}
 .rep li:last-child{border-color:#64748b}.rep li:last-child b{color:var(--ink)}.pbars{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
 .pb{flex:1;display:grid;justify-items:center;gap:2px;min-width:0}.pb s{text-decoration:none;font:800 13px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
 .pb i{position:relative;display:block;width:100%;max-width:22px;height:38px;background:light-dark(#eef2f1,#22302f);border-radius:5px;overflow:hidden}
@@ -1056,6 +1062,9 @@ function capSalt(menu,i,lim){const dis=new Set(st.dislikes||[]);const out=menu.s
     out.forEach((t,m)=>{if(/^Repas libre/i.test(t))return;splitParts(t).forEach((p,pi)=>{const q=p.toLowerCase();for(const [re,fn] of SALT_RULES){if(!re.test(q))continue;const r=fn(p,dis);if(r==null)continue;const n=mealNut(p),v=n?n.se:0,nr=r?mealNut(r):null,v2=nr?nr.se:0;if(v-v2>0.15&&(!best||v-v2>best.gain))best={m,pi,r,gain:v-v2};break}})});
     if(!best)break;const parts=splitParts(out[best.m]);parts[best.pi]=best.r;out[best.m]=parts.filter(Boolean).join(", ")}
   return out}
+const MOTIV=["C'est parti ! Coche tes repas au fil de la journée.","Bon début, continue comme ça !","Belle avancée, tu tiens le rythme !","Bonne avancée : plus de la moitié de faite !","Presque au bout : plus qu'un repas !","Félicitations, objectif atteint !"];
+function motivHTML(i){const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0),T=MEALS.length,msg=MOTIV[Math.round(n/T*5)];
+  return `<div class="motiv${n===T?" win":n?" go":""}" data-mi="${i}"><div class="mtop"><b>${msg}</b><span>${n} / ${T} repas</span></div><div class="mseg">${MEALS.map((_,m)=>`<u class="${st.done[i+"-"+m]?"on":""}" title="${MEALS[m]}"></u>`).join("")}</div></div>`}
 function dayQual(i){const d=dayInfo(i);let fl=0,jus=0,free=false;const pm=d.menu.map(t=>{const n=mealNut(t);if(!n){free=true;return null}n.items.forEach(x=>{if(!FL_KEYS.has(x.key))return;const p=x.g/80;if(x.key==="jus")jus+=p;else fl+=p});return n.p});return{fl:fl+Math.min(1,jus),pm,free}}
 function dayNut(i){const d=dayInfo(i),r={k:0,p:0,g:0,l:0,f:0,s:0,se:0,ca:0,fe:0,mg:0,free:false,extra:0};d.menu.forEach((t,m)=>{const n=mealNut(t);if(!n){r.free=true;return}for(const x of ["k","p","g","l","f","s","se","ca","fe","mg"])r[x]+=n[x]});return r}
 function mealNutHTML(txt){
@@ -1261,9 +1270,9 @@ function renderWeek(){
   return `<div class="kch"><span class="tag">Total du jour</span>${q.free?`<span class="kfree">+ repas libre</span>`:""}</div>
   <div class="kvals"><div class="kv kv-f"><span><b>${String(Math.round(q.fl*2)/2).replace(".",",")}</b><small>portion${q.fl>=1.5?"s":""} de fruits et légumes</small><span class="oms">Recommandation OMS : au moins 5 par jour</span></span><em class="seg">${[0,1,2,3,4].map(k=>`<u class="${k<fl?"on":""}"></u>`).join("")}</em></div>
   <div class="kv kv-r"><small class="kt">repères du jour</small><ul class="rep">
-  <li><span>Eau</span><b>~${d.t?"2,5":"2"} L</b><small>${d.t?"jour de séance":"dans la journée"}</small></li>
-  <li class="${se<=5?"ok":se<=6?"mid":"hi"}"><span>Sel</span><b>${String(Math.round(se*10)/10).replace(".",",")} g / 5 g</b><small>maximum OMS</small></li>
-  <li><span>Journée</span><b>${d.t?"Séance":"Repos"}</b><small>${d.t?"bonne séance":"récupération"}</small></li></ul></div></div>`})()}</div></article>`
+  <li><span>Eau</span><b>~${d.t?"2,5":"2"} L</b><small>${d.t?"repère EFSA + séance":"repère EFSA"}</small></li>
+  <li class="${se<=5?"ok":se<=6?"mid":"hi"}"><span>Sel</span><b>${String(Math.round(se*10)/10).replace(".",",")} g</b><small>maximum OMS (5 g)</small></li>
+  <li><span>Journée</span><b>${d.t?"Séance":"Repos"}</b><small>${d.t?"bonne séance":"récupération"}</small></li></ul></div></div>${motivHTML(i)}`})()}</div></article>`
   }).join("");
   const l=st.log["w"+week]||{};
   $("logTitle").textContent="Suivi de la semaine "+(week+1);
@@ -1327,6 +1336,7 @@ function setDone(k,on,box){setTimeout(()=>{const i=+k.split("-")[0],art=box.clos
   box.checked=on;
   const b=box.closest(".meal").querySelector(".mb");b&&b.classList.toggle("done",on);
   save();prog();
+  const mv=box.closest(".day")&&box.closest(".day").querySelector(".motiv");if(mv){const i=+k.split("-")[0],t=document.createElement("div");t.innerHTML=motivHTML(i);const nw=t.firstElementChild;mv.className=nw.className;mv.querySelector(".mtop").innerHTML=nw.querySelector(".mtop").innerHTML;[...mv.querySelectorAll(".mseg u")].forEach((u,j)=>u.className=nw.querySelectorAll(".mseg u")[j].className)}
 }
 $("days").addEventListener("change",e=>{
   const k=e.target.dataset.k;if(!k)return;
