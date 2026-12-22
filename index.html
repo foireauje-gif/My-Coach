@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 39</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 40</span></span></footer>
 </div></main>
 
 <style>
@@ -409,7 +409,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .motiv.go{border-color:light-dark(#99e1d6,#1f5f57)}.motiv.go .mtop b{color:light-dark(#0f766e,#5eead4)}
 .motiv.win{background:light-dark(#dcfce7,#14532d);border-color:light-dark(#86efac,#166534)}.motiv.win .mtop b{color:light-dark(#166534,#bbf7d0);font-size:14.5px}.motiv.win .mseg u.on{background:#16a34a}
 .motiv{cursor:pointer}.motiv:hover{filter:brightness(.98);box-shadow:0 4px 14px rgba(15,118,110,.12)}.motiv .mmore{font-size:12px;font-weight:800;color:light-dark(#0f766e,#5eead4);text-align:right}.motiv.win .mmore{color:light-dark(#166534,#bbf7d0)}
-.bihd{border-radius:14px;padding:12px 14px;display:grid;gap:3px;background:light-dark(#eef8f5,#16302b);border:1px solid light-dark(#99e1d6,#1f5f57)}.bihd b{font-size:16px;color:light-dark(#0f766e,#5eead4)}.bihd span{font-size:12.5px;color:var(--mut);font-weight:600}
+.bihd{border-radius:14px;padding:12px 14px;display:grid;gap:3px;background:light-dark(#eef8f5,#16302b);border:1px solid light-dark(#99e1d6,#1f5f57)}.bihd b{font-size:16px;color:light-dark(#0f766e,#5eead4)}.bihd span{font-size:13px;color:var(--ink);font-weight:600;line-height:1.35}.bihd .bim{font-size:12px;color:var(--mut)}
 .bihd.win{background:light-dark(#dcfce7,#14532d);border-color:light-dark(#86efac,#166534)}.bihd.win b{color:light-dark(#166534,#bbf7d0)}.bihd.mid{background:light-dark(#fff7e6,#3a2a10);border-color:light-dark(#f8d49a,#6b4a12)}.bihd.mid b{color:light-dark(#9a4a00,#fcd34d)}
 .bil{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.bil li{position:relative;padding:9px 12px 9px 38px;border-radius:12px;background:light-dark(#f7f9f9,#162423);border:1px solid var(--line);font-size:14px;line-height:1.4}
 .bil li::before{position:absolute;left:11px;top:9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
@@ -723,7 +723,7 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 </div>
 <div class="ov" id="bilan" role="dialog" aria-modal="true" aria-labelledby="biTitle">
   <div class="sheet">
-    <div class="sh"><div><h3 id="biTitle">Bilan du jour</h3><p id="biSub"></p></div><button id="biClose" aria-label="Fermer">×</button></div>
+    <div class="sh"><div><h3 id="biTitle">Bilan et conseils du coach</h3><p id="biSub"></p></div><button id="biClose" aria-label="Fermer">×</button></div>
     <div class="pkb" id="biBody"></div>
   </div>
 </div>
@@ -1077,7 +1077,7 @@ function capSalt(menu,i,lim){const dis=new Set(st.dislikes||[]);const out=menu.s
   return out}
 const MOTIV=["C'est parti ! Coche tes repas au fil de la journée.","Bon début, continue comme ça !","Belle avancée, tu tiens le rythme !","Bonne avancée : plus de la moitié de faite !","Presque au bout : plus qu'un repas !","Félicitations, objectif atteint !"];
 function motivHTML(i){const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0),T=MEALS.length,msg=MOTIV[Math.round(n/T*5)];
-  return `<div class="motiv${n===T?" win":n?" go":""}" data-mi="${i}" role="button" tabindex="0" aria-label="Voir le bilan du jour"><div class="mtop"><b>${msg}</b><span>${n} / ${T} repas</span></div><div class="mseg">${MEALS.map((_,m)=>`<u class="${st.done[i+"-"+m]?"on":""}" title="${MEALS[m]}"></u>`).join("")}</div><div class="mmore">Voir le bilan de la journée ›</div></div>`}
+  return `<div class="motiv${n===T?" win":n?" go":""}" data-mi="${i}" role="button" tabindex="0" aria-label="Voir le bilan et les conseils du coach"><div class="mtop"><b>${msg}</b><span>${n} / ${T} repas</span></div><div class="mseg">${MEALS.map((_,m)=>`<u class="${st.done[i+"-"+m]?"on":""}" title="${MEALS[m]}"></u>`).join("")}</div><div class="mmore">Bilan et conseils du coach ›</div></div>`}
 const NUTS_RX=/amande|noix|noisette|pécan|pecan|pistache|cacahu|cajou|macadamia|oléagineux/i;
 function eatenDay(i){const d=dayInfo(i),E={k:0,p:0,g:0,l:0,f:0,se:0,fl:0,jus:0,nuts:0,n:0,free:false,meals:[]};
   d.menu.forEach((t,m)=>{const on=!!st.done[i+"-"+m];const n=mealNut(t);E.meals[m]=on?(n?{k:n.k,p:n.p}:null):undefined;if(!on)return;E.n++;
@@ -1095,22 +1095,25 @@ function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w
     add(rk>0?"info":"warn",rk>0?`Il te reste environ <b>${nf(rk)} kcal</b>${rp?` et <b>${rp} g de protéines</b>`:""} pour le reste de la journée.`:`Tu as déjà atteint ta limite de calories : pour la suite, privilégie des légumes et une source de protéines maigre.`);
     if(E.nuts>40)add("warn",`Déjà <b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`)}
   else{
-    if(r>1.1)add("warn",`Calories au-dessus de ta limite : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)} (+${nf(Math.round(E.k-T.k))}). Sur une journée, ce n'est pas grave.`);
-    else if(r>=.92)add("ok",`Calories maîtrisées : tu es resté dans ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}). C'est ce petit déficit qui fait perdre du ventre.`);
-    else if(r>=.75)add("mid",`Calories un peu en dessous de ta limite (<b>${nf(Math.round(E.k))} kcal</b>) : rien de grave, mais ne descends pas plus bas pour garder ton muscle.`);
-    else add("warn",`Attention, trop peu de calories (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : sur la durée, tu perdrais aussi du muscle. Mange normalement demain.`);
+    if(r>1.2)add("warn",`Calories nettement au-dessus de ta limite : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}. Sur une journée isolée, ce n'est pas grave : reprends simplement ton programme demain.`);
+    else if(r>1.1)add("mid",`Léger dépassement : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)} (+${nf(Math.round(E.k-T.k))}). Rien de grave, ça se rattrape tout seul sur la semaine.`);
+    else if(r>=.9)add("ok",`Calories maîtrisées : tu es resté dans ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}). C'est ce petit déficit qui fait perdre du ventre.`);
+    else if(r>=.8)add("ok",`Calories un peu sous ta limite (<b>${nf(Math.round(E.k))} kcal</b>) : très bien pour le ventre, sans risque pour ton muscle.`);
+    else if(r>=.7)add("mid",`Calories assez basses (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : ça va pour un jour, mais évite que ça se répète pour garder ton muscle et ton énergie.`);
+    else add("warn",`Trop peu de calories (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : sur la durée, tu perdrais aussi du muscle. Mange normalement demain.`);
     if(gkP>=1.6)add("ok",`Protéines suffisantes pour le muscle : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg).`);
-    else if(gkP>=1.2)add("mid",`Protéines un peu justes : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Vise au moins ${Math.round(1.6*w)} g : un œuf, un skyr ou une portion de viande ou poisson en plus.`);
-    else add("warn",`Protéines trop basses : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Pour garder ton muscle, vise au moins ${Math.round(1.6*w)} g par jour.`);
-    if(d.t&&gkG<2.5)add("mid",`Glucides un peu bas pour un jour de séance : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg). Demain, ajoute un féculent ou un fruit, surtout autour de la séance.`);
-    else if(!d.t&&gkG<1.8)add("mid",`Glucides bas : <b>${Math.round(E.g)} g</b>. Un féculent au déjeuner aide à garder de l'énergie.`);
-    else add("ok",`Glucides corrects : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg).`);
-    if(lipP>40)add("warn",`Beaucoup de matières grasses : environ <b>${Math.round(E.l)} g</b>, soit ${Math.round(lipP)} % des calories${E.nuts>40?`, dont <b>${Math.round(E.nuts)} g d'oléagineux</b>. Ce sont de bonnes graisses, mais une poignée de 30 g suffit : elles prennent la place des glucides`:""}.`);
-    else if(E.nuts>45)add("mid",`<b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`);
-    if(E.f>=30)add("ok",`Fibres atteintes : <b>${Math.round(E.f)} g</b>.`);else if(E.f>=22)add("mid",`Fibres presque atteintes : <b>${Math.round(E.f)} g</b> sur 30 g.`);else add("warn",`Fibres basses : <b>${Math.round(E.f)} g</b> sur 30 g. Légumes, légumineuses et pain complet aident.`);
-    if(E.fl>=5)add("ok",`Fruits et légumes : <b>${fx(E.fl)} portions</b>, la recommandation de l'OMS est respectée.`);else add("mid",`Fruits et légumes : <b>${fx(E.fl)} portions</b> sur 5 recommandées par l'OMS. Ajoute une portion de légumes au déjeuner et au dîner.`);
-    if(E.se>5)add("warn",`Sel : <b>${fx(E.se)} g</b>, au-dessus du maximum OMS (5 g). Limite les produits salés demain.`);
-    const din=E.meals[3];if(din&&din.p<15)add("mid",`Dîner léger en protéines (${Math.round(din.p)} g) : ajoute œufs, poisson, volaille ou légumineuses le soir.`);
+    else if(gkP>=1.2)add("mid",`Protéines un peu justes : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Vise au moins ${Math.round(1.6*w)} g : un œuf, un skyr ou une portion de viande ou poisson en plus suffit.`);
+    else add("warn",`Protéines basses : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Pour garder ton muscle, vise au moins ${Math.round(1.6*w)} g par jour.`);
+    const gMin=d.t?2.5:1.8;
+    if(gkG>=gMin)add("ok",`Glucides corrects : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg).`);
+    else if(gkG>=gMin-.7)add("mid",`Glucides un peu bas${d.t?" pour un jour de séance":""} : <b>${Math.round(E.g)} g</b>. Demain, ajoute un féculent ou un fruit${d.t?", surtout autour de la séance":""}.`);
+    else add("mid",`Glucides bas : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg). Un féculent par repas principal t'aidera à garder de l'énergie${d.t?" pour tes séances":""}.`);
+    if(lipP>40)add("mid",`Beaucoup de matières grasses : environ <b>${Math.round(E.l)} g</b> (${Math.round(lipP)} % des calories)${E.nuts>40?`, dont <b>${Math.round(E.nuts)} g d'oléagineux</b>. Ce sont de bonnes graisses : garde-les, mais une poignée de 30 g suffit, pour laisser plus de place aux glucides`:". Allège un peu l'huile, le fromage ou les produits gras"}.`);
+    else if(E.nuts>45)add("info",`<b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`);
+    if(E.f>=25)add("ok",E.f>=30?`Fibres atteintes : <b>${Math.round(E.f)} g</b>.`:`Fibres presque atteintes : <b>${Math.round(E.f)} g</b> sur 30 g.`);else add("mid",`Fibres : <b>${Math.round(E.f)} g</b> sur 30 g. Légumes, légumineuses et pain complet aident.`);
+    if(E.fl>=5)add("ok",`Fruits et légumes : <b>${fx(E.fl)} portions</b>, la recommandation de l'OMS est respectée.`);else add(E.fl>=3?"info":"mid",`Fruits et légumes : <b>${fx(E.fl)} portions</b> sur 5 recommandées par l'OMS. Ajoute une portion de légumes au déjeuner et au dîner.`);
+    if(E.se>6)add("warn",`Sel : <b>${fx(E.se)} g</b>, au-dessus du maximum OMS (5 g). Limite les produits salés demain.`);else if(E.se>5)add("mid",`Sel : <b>${fx(E.se)} g</b>, un peu au-dessus du maximum OMS (5 g).`);
+    const din=E.meals[3];if(din&&din.p<15)add("info",`Dîner léger en protéines (${Math.round(din.p)} g) : œufs, poisson, volaille ou légumineuses le soir aident la récupération.`);
     if(E.free)add("info","Le repas libre est compté de façon estimée (environ 700 kcal).");
   }
   // semaine
@@ -1127,11 +1130,17 @@ function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w
       if(lowP>=2&&ap/w>=1.6)WL.push({lv:"mid",txt:`Protéines basses sur ${lowP} jours : répartis-les mieux, environ 30 g par repas principal.`});
     }
     W=`<h4 class="bih">Sur ta semaine</h4><ul class="bil">${WL.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`}
-  const bad=L.filter(x=>x.lv==="warn").length,mid=L.filter(x=>x.lv==="mid").length;
-  const head=!full?{c:"go",t:"Bilan en cours"}:!bad&&!mid?{c:"win",t:"Félicitations, tu as atteint tes objectifs !"}:bad<=1&&mid<=2?{c:"go",t:"Bonne journée dans l'ensemble"}:{c:"mid",t:"Journée à rééquilibrer, rien de grave"};
-  return `<div class="bihd ${head.c}"><b>${head.t}</b><span>${E.n} / ${nm} repas · ${nf(Math.round(E.k))} kcal · ${Math.round(E.p)} g de protéines</span></div>
-  <ul class="bil">${L.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>${W}
-  <p class="nsrc">Repères : OMS (fruits et légumes, sel), protéines 1,6 g par kg et plus pour le muscle. Calculé d'après les repas cochés.</p>`}
+  const kOk=r>=.8&&r<=1.1,pOk=gkP>=1.6,kNear=r>=.7&&r<=1.2,pNear=gkP>=1.3,others=L.filter(x=>x.lv==="mid"||x.lv==="warn").length;
+  const head=!full?{c:"go",t:"Bilan en cours",s:"Les conseils s'affinent à chaque repas coché."}
+    :kOk&&pOk&&!others?{c:"win",t:"Félicitations, tu as atteint tes objectifs !",s:"Continue comme ça."}
+    :kOk&&pOk?{c:"win",t:"Bonne journée pour tes objectifs",s:"L'essentiel est réussi : calories et protéines. Quelques détails à améliorer, rien qui freine tes progrès."}
+    :kNear&&pNear?{c:"go",t:"Journée correcte",s:"Pas loin de tes objectifs : les conseils ci-dessous suffisent pour ajuster."}
+    :{c:"mid",t:"Journée à rééquilibrer, rien de grave",s:"Une journée isolée compte peu : ce sont les moyennes de la semaine qui font les résultats."};
+  const OK=L.filter(x=>x.lv==="ok"),TIP=L.filter(x=>x.lv!=="ok");
+  return `<div class="bihd ${head.c}"><b>${head.t}</b><span>${head.s}</span><span class="bim">${E.n} / ${nm} repas · ${nf(Math.round(E.k))} kcal · ${Math.round(E.p)} g de protéines</span></div>
+  ${OK.length?`<h4 class="bih">Ce qui est réussi</h4><ul class="bil">${OK.map(x=>`<li class="ok">${x.txt}</li>`).join("")}</ul>`:""}
+  ${TIP.length?`<h4 class="bih">Conseils du coach</h4><ul class="bil">${TIP.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`:""}${W}
+  <p class="nsrc">Repères : OMS (fruits et légumes, sel), au moins 1,6 g de protéines par kg pour le muscle. Calculé d'après les repas cochés.</p>`}
 function openBilan(i){const d=dayInfo(i);$("biSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+" · "+(d.t?"jour de séance":"jour de repos");$("biBody").innerHTML=bilanHTML(i);openOv("bilan")}
 function dayQual(i){const d=dayInfo(i);let fl=0,jus=0,free=false;const pm=d.menu.map(t=>{const n=mealNut(t);if(!n){free=true;return null}n.items.forEach(x=>{if(!FL_KEYS.has(x.key))return;const p=x.g/80;if(x.key==="jus")jus+=p;else fl+=p});return n.p});return{fl:fl+Math.min(1,jus),pm,free}}
 function dayNut(i){const d=dayInfo(i),r={k:0,p:0,g:0,l:0,f:0,s:0,se:0,ca:0,fe:0,mg:0,free:false,extra:0};d.menu.forEach((t,m)=>{const n=mealNut(t);if(!n){r.free=true;return}for(const x of ["k","p","g","l","f","s","se","ca","fe","mg"])r[x]+=n[x]});return r}

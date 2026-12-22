@@ -1,5 +1,5 @@
 // My Coach – service worker : l'appli marche aussi hors connexion.
-const VERSION = "my-coach-v39";
+const VERSION = "my-coach-v40";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "hero-muscu.jpg", "hero-run.jpg"];
 
 self.addEventListener("install", e => {
