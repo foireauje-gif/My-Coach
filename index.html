@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 38</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 39</span></span></footer>
 </div></main>
 
 <style>
@@ -408,6 +408,13 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .motiv .mseg u.on{background:linear-gradient(90deg,#14b8a6,#0d9488)}
 .motiv.go{border-color:light-dark(#99e1d6,#1f5f57)}.motiv.go .mtop b{color:light-dark(#0f766e,#5eead4)}
 .motiv.win{background:light-dark(#dcfce7,#14532d);border-color:light-dark(#86efac,#166534)}.motiv.win .mtop b{color:light-dark(#166534,#bbf7d0);font-size:14.5px}.motiv.win .mseg u.on{background:#16a34a}
+.motiv{cursor:pointer}.motiv:hover{filter:brightness(.98);box-shadow:0 4px 14px rgba(15,118,110,.12)}.motiv .mmore{font-size:12px;font-weight:800;color:light-dark(#0f766e,#5eead4);text-align:right}.motiv.win .mmore{color:light-dark(#166534,#bbf7d0)}
+.bihd{border-radius:14px;padding:12px 14px;display:grid;gap:3px;background:light-dark(#eef8f5,#16302b);border:1px solid light-dark(#99e1d6,#1f5f57)}.bihd b{font-size:16px;color:light-dark(#0f766e,#5eead4)}.bihd span{font-size:12.5px;color:var(--mut);font-weight:600}
+.bihd.win{background:light-dark(#dcfce7,#14532d);border-color:light-dark(#86efac,#166534)}.bihd.win b{color:light-dark(#166534,#bbf7d0)}.bihd.mid{background:light-dark(#fff7e6,#3a2a10);border-color:light-dark(#f8d49a,#6b4a12)}.bihd.mid b{color:light-dark(#9a4a00,#fcd34d)}
+.bil{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.bil li{position:relative;padding:9px 12px 9px 38px;border-radius:12px;background:light-dark(#f7f9f9,#162423);border:1px solid var(--line);font-size:14px;line-height:1.4}
+.bil li::before{position:absolute;left:11px;top:9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+.bil li.ok::before{content:"✓";background:#16a34a}.bil li.mid::before{content:"!";background:#f59e0b}.bil li.warn::before{content:"!";background:#e11d48}.bil li.info::before{content:"i";background:#3b82f6;font-style:italic}
+.bih{margin:18px 0 0;font-size:15px}.bil0{display:grid;gap:6px}
 .rep li:last-child{border-color:#64748b}.rep li:last-child b{color:var(--ink)}.pbars{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
 .pb{flex:1;display:grid;justify-items:center;gap:2px;min-width:0}.pb s{text-decoration:none;font:800 13px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
 .pb i{position:relative;display:block;width:100%;max-width:22px;height:38px;background:light-dark(#eef2f1,#22302f);border-radius:5px;overflow:hidden}
@@ -712,6 +719,12 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
   <div class="sheet">
     <div class="sh"><div><h3 id="stTitle">Mes stats</h3><p>L'essentiel de ta progression depuis le début du programme.</p></div><button id="stClose" aria-label="Fermer">×</button></div>
     <div class="pkb" id="stBody"></div>
+  </div>
+</div>
+<div class="ov" id="bilan" role="dialog" aria-modal="true" aria-labelledby="biTitle">
+  <div class="sheet">
+    <div class="sh"><div><h3 id="biTitle">Bilan du jour</h3><p id="biSub"></p></div><button id="biClose" aria-label="Fermer">×</button></div>
+    <div class="pkb" id="biBody"></div>
   </div>
 </div>
 <div class="ov" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
@@ -1064,7 +1077,62 @@ function capSalt(menu,i,lim){const dis=new Set(st.dislikes||[]);const out=menu.s
   return out}
 const MOTIV=["C'est parti ! Coche tes repas au fil de la journée.","Bon début, continue comme ça !","Belle avancée, tu tiens le rythme !","Bonne avancée : plus de la moitié de faite !","Presque au bout : plus qu'un repas !","Félicitations, objectif atteint !"];
 function motivHTML(i){const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0),T=MEALS.length,msg=MOTIV[Math.round(n/T*5)];
-  return `<div class="motiv${n===T?" win":n?" go":""}" data-mi="${i}"><div class="mtop"><b>${msg}</b><span>${n} / ${T} repas</span></div><div class="mseg">${MEALS.map((_,m)=>`<u class="${st.done[i+"-"+m]?"on":""}" title="${MEALS[m]}"></u>`).join("")}</div></div>`}
+  return `<div class="motiv${n===T?" win":n?" go":""}" data-mi="${i}" role="button" tabindex="0" aria-label="Voir le bilan du jour"><div class="mtop"><b>${msg}</b><span>${n} / ${T} repas</span></div><div class="mseg">${MEALS.map((_,m)=>`<u class="${st.done[i+"-"+m]?"on":""}" title="${MEALS[m]}"></u>`).join("")}</div><div class="mmore">Voir le bilan de la journée ›</div></div>`}
+const NUTS_RX=/amande|noix|noisette|pécan|pecan|pistache|cacahu|cajou|macadamia|oléagineux/i;
+function eatenDay(i){const d=dayInfo(i),E={k:0,p:0,g:0,l:0,f:0,se:0,fl:0,jus:0,nuts:0,n:0,free:false,meals:[]};
+  d.menu.forEach((t,m)=>{const on=!!st.done[i+"-"+m];const n=mealNut(t);E.meals[m]=on?(n?{k:n.k,p:n.p}:null):undefined;if(!on)return;E.n++;
+    if(!n){E.free=true;E.k+=700;E.p+=30;E.g+=80;E.l+=30;E.f+=6;E.se+=2;return}
+    E.k+=n.k;E.p+=n.p;E.g+=n.g;E.l+=(n.l||0);E.f+=n.f;E.se+=(n.se||0);
+    n.items.forEach(x=>{if(FL_KEYS.has(x.key)){if(x.key==="jus")E.jus+=x.g/80;else E.fl+=x.g/80}if(NUTS_RX.test(x.label||"")||["amandes","noix","cacahuete","fruits_secs"].includes(x.key)&&x.key!=="fruits_secs")E.nuts+=x.g})});
+  E.fl+=Math.min(1,E.jus);return{d,E}}
+function dayTargets(d){const obj=(d.t?CUR.kT:CUR.kR)-d.adj;return{k:obj,p:CUR.p,g:Math.max(80,Math.round((obj*.72-CUR.p*4)/4)),f:30}}
+function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w)||75,nm=MEALS.length,full=E.n===nm,fx=v=>String(Math.round(v*10)/10).replace(".",","),L=[];
+  const add=(lv,txt)=>L.push({lv,txt});
+  if(!E.n)return`<div class="bil0"><p>Aucun repas coché pour cette journée.</p><p class="scmsg">Coche tes repas au fil de la journée : le bilan se remplit tout seul, avec des conseils pour la suite.</p></div>`;
+  const r=E.k/T.k,gkP=E.p/w,gkG=E.g/w,lipP=E.k?E.l*9/E.k*100:0;
+  if(!full){const rk=Math.max(0,Math.round((T.k-E.k)/10)*10),rp=Math.max(0,Math.round(T.p-E.p));
+    add("info",`Journée en cours : ${E.n} repas sur ${nm} cochés.`);
+    add(rk>0?"info":"warn",rk>0?`Il te reste environ <b>${nf(rk)} kcal</b>${rp?` et <b>${rp} g de protéines</b>`:""} pour le reste de la journée.`:`Tu as déjà atteint ta limite de calories : pour la suite, privilégie des légumes et une source de protéines maigre.`);
+    if(E.nuts>40)add("warn",`Déjà <b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`)}
+  else{
+    if(r>1.1)add("warn",`Calories au-dessus de ta limite : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)} (+${nf(Math.round(E.k-T.k))}). Sur une journée, ce n'est pas grave.`);
+    else if(r>=.92)add("ok",`Calories maîtrisées : tu es resté dans ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}). C'est ce petit déficit qui fait perdre du ventre.`);
+    else if(r>=.75)add("mid",`Calories un peu en dessous de ta limite (<b>${nf(Math.round(E.k))} kcal</b>) : rien de grave, mais ne descends pas plus bas pour garder ton muscle.`);
+    else add("warn",`Attention, trop peu de calories (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : sur la durée, tu perdrais aussi du muscle. Mange normalement demain.`);
+    if(gkP>=1.6)add("ok",`Protéines suffisantes pour le muscle : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg).`);
+    else if(gkP>=1.2)add("mid",`Protéines un peu justes : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Vise au moins ${Math.round(1.6*w)} g : un œuf, un skyr ou une portion de viande ou poisson en plus.`);
+    else add("warn",`Protéines trop basses : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Pour garder ton muscle, vise au moins ${Math.round(1.6*w)} g par jour.`);
+    if(d.t&&gkG<2.5)add("mid",`Glucides un peu bas pour un jour de séance : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg). Demain, ajoute un féculent ou un fruit, surtout autour de la séance.`);
+    else if(!d.t&&gkG<1.8)add("mid",`Glucides bas : <b>${Math.round(E.g)} g</b>. Un féculent au déjeuner aide à garder de l'énergie.`);
+    else add("ok",`Glucides corrects : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg).`);
+    if(lipP>40)add("warn",`Beaucoup de matières grasses : environ <b>${Math.round(E.l)} g</b>, soit ${Math.round(lipP)} % des calories${E.nuts>40?`, dont <b>${Math.round(E.nuts)} g d'oléagineux</b>. Ce sont de bonnes graisses, mais une poignée de 30 g suffit : elles prennent la place des glucides`:""}.`);
+    else if(E.nuts>45)add("mid",`<b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`);
+    if(E.f>=30)add("ok",`Fibres atteintes : <b>${Math.round(E.f)} g</b>.`);else if(E.f>=22)add("mid",`Fibres presque atteintes : <b>${Math.round(E.f)} g</b> sur 30 g.`);else add("warn",`Fibres basses : <b>${Math.round(E.f)} g</b> sur 30 g. Légumes, légumineuses et pain complet aident.`);
+    if(E.fl>=5)add("ok",`Fruits et légumes : <b>${fx(E.fl)} portions</b>, la recommandation de l'OMS est respectée.`);else add("mid",`Fruits et légumes : <b>${fx(E.fl)} portions</b> sur 5 recommandées par l'OMS. Ajoute une portion de légumes au déjeuner et au dîner.`);
+    if(E.se>5)add("warn",`Sel : <b>${fx(E.se)} g</b>, au-dessus du maximum OMS (5 g). Limite les produits salés demain.`);
+    const din=E.meals[3];if(din&&din.p<15)add("mid",`Dîner léger en protéines (${Math.round(din.p)} g) : ajoute œufs, poisson, volaille ou légumineuses le soir.`);
+    if(E.free)add("info","Le repas libre est compté de façon estimée (environ 700 kcal).");
+  }
+  // semaine
+  const w0=Math.floor(i/7)*7,days=[];for(let j=w0;j<=i;j++){const x=eatenDay(j);if(x.E.n>=nm-1)days.push({j,E:x.E,T:dayTargets(x.d),t:x.d.t})}
+  let W="";
+  if(full||days.length>1){const nd=days.length,sk=days.reduce((a,x)=>a+x.E.k,0),tk=days.reduce((a,x)=>a+x.T.k,0),ap=days.reduce((a,x)=>a+x.E.p,0)/Math.max(1,nd),diff=sk-tk,lowG=days.filter(x=>x.E.g/w<(x.t?2.5:1.8)).length,lowP=days.filter(x=>x.E.p/w<1.6).length,WL=[];
+    if(nd<=1)WL.push({lv:"info",txt:"C'est ta première journée complète suivie cette semaine. Ce sont les moyennes sur plusieurs jours qui font les résultats : une journée seule compte peu."});
+    else{
+      if(Math.abs(diff)<=nd*150)WL.push({lv:"ok",txt:`Sur ${nd} jours suivis, tes calories sont dans les clous (${diff>=0?"+":"−"}${nf(Math.abs(Math.round(diff)))} kcal au total) : pas besoin de compenser.`});
+      else if(diff>0){const per=Math.min(200,Math.round(diff/2/10)*10);WL.push({lv:"mid",txt:`Sur ${nd} jours, tu es ${nf(Math.round(diff))} kcal au-dessus de tes limites. Pour compenser en douceur, vise environ <b>−${per} kcal</b> sur chacun des 2 prochains jours, sans sauter de repas.`})}
+      else WL.push({lv:"mid",txt:`Sur ${nd} jours, tu es ${nf(Math.round(-diff))} kcal en dessous de tes limites. Pas besoin de compenser : mange simplement ce qui est prévu pour garder ton énergie et ton muscle.`});
+      WL.push({lv:ap/w>=1.6?"ok":"mid",txt:`Protéines en moyenne : <b>${Math.round(ap)} g par jour</b> (${fx(ap/w)} g par kg)${ap/w>=1.6?", c'est suffisant pour le muscle":", un peu juste : vise au moins "+Math.round(1.6*w)+" g"}.`});
+      if(lowG>=2)WL.push({lv:"mid",txt:`Glucides bas sur ${lowG} jours : augmente un peu les féculents, surtout les jours de séance.`});
+      if(lowP>=2&&ap/w>=1.6)WL.push({lv:"mid",txt:`Protéines basses sur ${lowP} jours : répartis-les mieux, environ 30 g par repas principal.`});
+    }
+    W=`<h4 class="bih">Sur ta semaine</h4><ul class="bil">${WL.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`}
+  const bad=L.filter(x=>x.lv==="warn").length,mid=L.filter(x=>x.lv==="mid").length;
+  const head=!full?{c:"go",t:"Bilan en cours"}:!bad&&!mid?{c:"win",t:"Félicitations, tu as atteint tes objectifs !"}:bad<=1&&mid<=2?{c:"go",t:"Bonne journée dans l'ensemble"}:{c:"mid",t:"Journée à rééquilibrer, rien de grave"};
+  return `<div class="bihd ${head.c}"><b>${head.t}</b><span>${E.n} / ${nm} repas · ${nf(Math.round(E.k))} kcal · ${Math.round(E.p)} g de protéines</span></div>
+  <ul class="bil">${L.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>${W}
+  <p class="nsrc">Repères : OMS (fruits et légumes, sel), protéines 1,6 g par kg et plus pour le muscle. Calculé d'après les repas cochés.</p>`}
+function openBilan(i){const d=dayInfo(i);$("biSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+" · "+(d.t?"jour de séance":"jour de repos");$("biBody").innerHTML=bilanHTML(i);openOv("bilan")}
 function dayQual(i){const d=dayInfo(i);let fl=0,jus=0,free=false;const pm=d.menu.map(t=>{const n=mealNut(t);if(!n){free=true;return null}n.items.forEach(x=>{if(!FL_KEYS.has(x.key))return;const p=x.g/80;if(x.key==="jus")jus+=p;else fl+=p});return n.p});return{fl:fl+Math.min(1,jus),pm,free}}
 function dayNut(i){const d=dayInfo(i),r={k:0,p:0,g:0,l:0,f:0,s:0,se:0,ca:0,fe:0,mg:0,free:false,extra:0};d.menu.forEach((t,m)=>{const n=mealNut(t);if(!n){r.free=true;return}for(const x of ["k","p","g","l","f","s","se","ca","fe","mg"])r[x]+=n[x]});return r}
 function mealNutHTML(txt){
@@ -1432,7 +1500,7 @@ $("gCancel").addEventListener("click",()=>closeOv("goal"));
 $("gApplyTop").addEventListener("click",()=>$("gApply").click());
 $("gClose").addEventListener("click",()=>closeOv("goal"));
 $("goal").addEventListener("click",e=>{if(e.target.id==="goal")closeOv("goal")});
-addEventListener("keydown",e=>{if(e.key==="Escape"){if($("scan").classList.contains("on"))stopCam();["goal","shop","stats","scan","src","mineOv","itemOv"].forEach(closeOv)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("scan").classList.contains("on"))stopCam();["goal","shop","stats","scan","src","mineOv","itemOv","bilan"].forEach(closeOv)}});
 const RAYONS=["Viandes, poissons, œufs","Produits laitiers","Féculents et pain","Fruits et légumes","Épicerie et divers"];
 const MISC=[[/blé cuit/,"Blé cuit en sachet",2],[/huile d'olive/,"Huile d'olive",4],[/huile de colza/,"Huile de colza",4],[/whey|protéine/,"Protéine en poudre (whey)",4],[/crème high protein/,"Crème High Protein chocolat",1],[/sauce tomate/,"Sauce tomate",4],[/vinaigrette/,"Vinaigrette",4],[/miel/,"Miel",4],[/confiture/,"Confiture",4],[/lait de coco/,"Lait de coco léger",4],[/beurre de cacahuète/,"Beurre de cacahuète",4],[/galettes de riz/,"Galettes de riz",2],[/flocons d'avoine/,"Flocons d'avoine",2],[/muesli|granola/,"Muesli ou granola sans sucre ajouté",2],[/lait/,"Lait",1],[/jus d'orange/,"Jus d'orange",4],[/fruits secs/,"Fruits secs",4],[/barre de céréales/,"Barres de céréales",4],[/tartines craquantes/,"Tartines craquantes complètes",2],[/blé cuit/,"Blé cuit en sachet",2],[/ratatouille/,"Ratatouille",3],[/légumes/,"Légumes variés",3],[/houmous/,"Houmous",4],[/olive/,"Olives",4],[/pesto/,"Pesto",4],[/cannelle|cumin|curry|herbes|\bail\b|citron|persil|câpres|oignon/,"Épices, herbes, citron",4]];
 function rayonOf(f){if(!f)return 4;const t=f.t||"";if(f.c==="prot"||f.c==="oeuf"||/viande|poisson/.test(t))return 0;if(f.c==="lait"||/fromage/.test(t)||f.id==="lait")return 1;if(f.c==="starch"||f.c==="leg"||f.id==="pain"||f.id==="painblanc")return 2;if(f.c==="veg"||f.c==="fruit"||f.id==="salade")return 3;return 4}
@@ -1511,6 +1579,9 @@ function ecHistory(){
   const w=Math.floor(ecDay/7),l=weekEcarts(w);
   return l.length?`<div class="pkg">Écarts de cette semaine</div><ul class="ech">${l.map(x=>`<li><span>${esc(fmt(dayInfo(x.i).date,{weekday:"short",day:"numeric"}))} · ${esc(x.label||x.items.map(([id,q])=>q+" × "+(EC_BY[id]?EC_BY[id][1].toLowerCase():"produit")).join(", "))} · ~${nf(x.kcal)} kcal</span><button data-del="${x.t}" aria-label="Supprimer">×</button></li>`).join("")}</ul>`:"";
 }
+$("biClose").addEventListener("click",()=>closeOv("bilan"));$("bilan").addEventListener("click",e=>{if(e.target.id==="bilan")closeOv("bilan")});
+$("days").addEventListener("click",e=>{const mv=e.target.closest(".motiv");if(mv)openBilan(+mv.dataset.mi)});
+$("days").addEventListener("keydown",e=>{const mv=e.target.closest&&e.target.closest(".motiv");if(mv&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openBilan(+mv.dataset.mi)}});
 $("ecBody")&&$("ecBody").addEventListener("click",e=>{
   let b=e.target.closest("[data-e]");if(b){const id=b.dataset.e;if(ecSel[id])delete ecSel[id];else ecSel[id]=1;b.setAttribute("aria-pressed",!!ecSel[id]);ecRenderQ();return}
   b=e.target.closest("[data-p]");if(b){ecSel[b.dataset.p]=Math.min(10,ecSel[b.dataset.p]+1);ecRenderQ();return}
