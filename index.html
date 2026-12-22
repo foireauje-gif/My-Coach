@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 40</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 41</span></span></footer>
 </div></main>
 
 <style>
@@ -291,6 +291,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
     <div id="dMods"></div>
     <div id="dNut"></div>
     <div class="tip" id="dTip"></div>
+    <button class="coachb" id="dCoach"><span>💬</span><b>Une question sur ce repas ?</b><small>Demande au coach</small></button>
     <div class="swap" id="dSwap"></div>
   </div>
 </div>
@@ -415,6 +416,22 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .bil li::before{position:absolute;left:11px;top:9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
 .bil li.ok::before{content:"✓";background:#16a34a}.bil li.mid::before{content:"!";background:#f59e0b}.bil li.warn::before{content:"!";background:#e11d48}.bil li.info::before{content:"i";background:#3b82f6;font-style:italic}
 .bih{margin:18px 0 0;font-size:15px}.bil0{display:grid;gap:6px}
+.coachb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid light-dark(#99e1d6,#1f5f57);background:linear-gradient(135deg,light-dark(#effaf7,#12302b),light-dark(#e0f4ef,#0f2a26));color:var(--ink);cursor:pointer}
+.coachb span{grid-row:span 2;font-size:22px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#0f766e;color:#fff}.coachb b{font-size:15px}.coachb small{color:var(--mut);font-size:12.5px}.coachb:hover{filter:brightness(.98);box-shadow:0 4px 14px rgba(15,118,110,.15)}
+.sheet.cchat{display:flex;flex-direction:column;height:min(88vh,760px);overflow:hidden}.sheet.cchat .cmsgs,.sheet.cchat .cchips,.sheet.cchat .cin{margin:0 14px}
+.sheet.cchat .sh{flex:none}.cid{display:flex;gap:12px;align-items:center}.cav{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#14b8a6,#0f766e);box-shadow:0 0 14px rgba(20,184,166,.45)}
+.crow{display:flex;gap:8px;align-items:center}.cbt{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
+.cmsgs{flex:1;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cmsg{display:flex}.cmsg.me{justify-content:flex-end}.cbub{max-width:86%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.45;animation:cin .25s ease-out}
+.cmsg.bot .cbub{background:light-dark(#f1f5f4,#1b2b2a);color:var(--ink);border-bottom-left-radius:6px}.cmsg.me .cbub{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border-bottom-right-radius:6px}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ctyp{display:inline-flex;gap:4px;padding:3px 2px}.ctyp i{width:7px;height:7px;border-radius:50%;background:#0f766e;opacity:.35;animation:cdot 1s infinite}.ctyp i:nth-child(2){animation-delay:.15s}.ctyp i:nth-child(3){animation-delay:.3s}
+@keyframes cdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.cchips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:none}.cchips::-webkit-scrollbar{display:none}
+.cchips button{flex:none;border:1px solid light-dark(#99e1d6,#1f5f57);background:light-dark(#effaf7,#12302b);color:light-dark(#0f5e57,#9fe7d8);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cin{flex:none;display:flex;gap:8px;padding:8px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cin input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-size:15px;background:var(--card);color:var(--ink)}.cin input:focus{outline:2px solid #14b8a6;outline-offset:1px}
+.cin button{width:46px;height:46px;border-radius:50%;border:0;background:#0f766e;color:#fff;font-size:17px;cursor:pointer}
 .rep li:last-child{border-color:#64748b}.rep li:last-child b{color:var(--ink)}.pbars{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
 .pb{flex:1;display:grid;justify-items:center;gap:2px;min-width:0}.pb s{text-decoration:none;font:800 13px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
 .pb i{position:relative;display:block;width:100%;max-width:22px;height:38px;background:light-dark(#eef2f1,#22302f);border-radius:5px;overflow:hidden}
@@ -725,6 +742,15 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
   <div class="sheet">
     <div class="sh"><div><h3 id="biTitle">Bilan et conseils du coach</h3><p id="biSub"></p></div><button id="biClose" aria-label="Fermer">×</button></div>
     <div class="pkb" id="biBody"></div>
+    <button class="coachb" id="biCoach"><span>💬</span><b>Discuter avec le coach</b><small>Pose tes questions sur ta journée</small></button>
+  </div>
+</div>
+<div class="ov" id="coachOv" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="sheet cchat">
+    <div class="sh"><div class="cid"><span class="cav" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span><div><h3 id="coTitle">Ton coach</h3><p id="coSub"></p></div></div><div class="crow"><button id="coReset" class="cbt" aria-label="Nouvelle conversation" title="Nouvelle conversation">↺</button><button id="coClose" aria-label="Fermer">×</button></div></div>
+    <div class="cmsgs" id="coMsgs" aria-live="polite"></div>
+    <div class="cchips" id="coChips"></div>
+    <form class="cin" id="coForm" autocomplete="off"><input id="coIn" placeholder="Pose ta question au coach…" aria-label="Ta question" maxlength="300"><button type="submit" aria-label="Envoyer">➤</button></form>
   </div>
 </div>
 <div class="ov" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
@@ -1055,7 +1081,7 @@ function fill5(menu,i){const key=menu.join("|")+"#"+i+"#"+(st.dislikes||[]).join
   const dis=new Set(st.dislikes||[]),F=[["pomme","1 pomme"],["kiwi","1 kiwi"],["orange","1 orange"],["clementine","2 clémentines"],["poire","1 poire"]].filter(x=>!dis.has(x[0])),V=[["hverts","150 g de haricots verts"],["carottes","150 g de carottes râpées"],["tomates","150 g de tomates"],["courgettes","150 g de courgettes"]].filter(x=>!dis.has(x[0]));
   const out=menu.slice(),plan=[[2,"f"],[3,"v"],[1,"v"],[0,"f"],[4,"f"],[2,"f"]];let k=0;
   for(const [m,c] of plan){if(flOf(out)>=5)break;if(!out[m]||/^Repas libre/i.test(out[m]))continue;const L=c==="f"?F:V;if(!L.length)continue;const it=L[(i+k++)%L.length][1];out[m]=out[m].replace(/\s*$/,"")+", "+it}
-  F5C.set(key,out);return out}
+  const add=[];out.forEach((t,m)=>{if(t!==menu[m])add.push({m,it:splitParts(t).slice(splitParts(menu[m]).length).join(", ")})});out.__added=add;F5C.set(key,out);return out}
 const SALT_RULES=[
   [/blé cuit/,p=>!/sachet/.test(p.toLowerCase())?null:(()=>{const g=(p.match(/(\d+)\s?g\b/)||[])[1]||250;return g+" g de blé à cuire sans sel ajouté"})()],
   [/jambon/,(p,dis)=>{const n=+((p.match(/^(\d+|½)/)||[])[1]==="½"?.5:(p.match(/^(\d+)/)||[])[1]||2);return Math.round(n*50)+" g de filet de "+(dis.has("dinde")?"poulet":"dinde")}],
@@ -1070,10 +1096,10 @@ const SALT_RULES=[
   [/\bthon\b/,p=>p.replace(/(miettes de )?thon( au naturel)?/,"saumon")],
   [/gruyère|emmental|comté|parmesan|fromage râpé|feta|mozzarella/,()=>""],
   [/tranches? de pain/,p=>{const n=+((p.match(/^(\d+)/)||[])[1]||1);return n>1?p.replace(/^\d+ tranches?/,(n-1)+(n-1>1?" tranches":" tranche")):null}]];
-function capSalt(menu,i,lim){const dis=new Set(st.dislikes||[]);const out=menu.slice();const se=()=>out.reduce((a,t)=>{const n=mealNut(t);return a+(n?n.se:0)},0);
+function capSalt(menu,i,lim){const dis=new Set(st.dislikes||[]);const out=menu.slice();const notes=[];out.__salt=notes;const se=()=>out.reduce((a,t)=>{const n=mealNut(t);return a+(n?n.se:0)},0);
   for(let it=0;it<6&&se()>lim;it++){let best=null;
     out.forEach((t,m)=>{if(/^Repas libre/i.test(t))return;splitParts(t).forEach((p,pi)=>{const q=p.toLowerCase();for(const [re,fn] of SALT_RULES){if(!re.test(q))continue;const r=fn(p,dis);if(r==null)continue;const n=mealNut(p),v=n?n.se:0,nr=r?mealNut(r):null,v2=nr?nr.se:0;if(v-v2>0.15&&(!best||v-v2>best.gain))best={m,pi,r,gain:v-v2};break}})});
-    if(!best)break;const parts=splitParts(out[best.m]);parts[best.pi]=best.r;out[best.m]=parts.filter(Boolean).join(", ")}
+    if(!best)break;const parts=splitParts(out[best.m]);notes.push({m:best.m,from:parts[best.pi],to:best.r});parts[best.pi]=best.r;out[best.m]=parts.filter(Boolean).join(", ")}
   return out}
 const MOTIV=["C'est parti ! Coche tes repas au fil de la journée.","Bon début, continue comme ça !","Belle avancée, tu tiens le rythme !","Bonne avancée : plus de la moitié de faite !","Presque au bout : plus qu'un repas !","Félicitations, objectif atteint !"];
 function motivHTML(i){const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0),T=MEALS.length,msg=MOTIV[Math.round(n/T*5)];
@@ -1097,6 +1123,7 @@ function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w
   else{
     if(r>1.2)add("warn",`Calories nettement au-dessus de ta limite : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}. Sur une journée isolée, ce n'est pas grave : reprends simplement ton programme demain.`);
     else if(r>1.1)add("mid",`Léger dépassement : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)} (+${nf(Math.round(E.k-T.k))}). Rien de grave, ça se rattrape tout seul sur la semaine.`);
+    else if(r>1.02)add("ok",`Calories bien maîtrisées : tout près de ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}, +${nf(Math.round(E.k-T.k))}). Ça reste dans la marge, ton déficit sur la semaine n'est pas remis en cause.`);
     else if(r>=.9)add("ok",`Calories maîtrisées : tu es resté dans ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}). C'est ce petit déficit qui fait perdre du ventre.`);
     else if(r>=.8)add("ok",`Calories un peu sous ta limite (<b>${nf(Math.round(E.k))} kcal</b>) : très bien pour le ventre, sans risque pour ton muscle.`);
     else if(r>=.7)add("mid",`Calories assez basses (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : ça va pour un jour, mais évite que ça se répète pour garder ton muscle et ton énergie.`);
@@ -1118,7 +1145,7 @@ function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w
   }
   // semaine
   const w0=Math.floor(i/7)*7,days=[];for(let j=w0;j<=i;j++){const x=eatenDay(j);if(x.E.n>=nm-1)days.push({j,E:x.E,T:dayTargets(x.d),t:x.d.t})}
-  let W="";
+  let WLout=[];let W="";
   if(full||days.length>1){const nd=days.length,sk=days.reduce((a,x)=>a+x.E.k,0),tk=days.reduce((a,x)=>a+x.T.k,0),ap=days.reduce((a,x)=>a+x.E.p,0)/Math.max(1,nd),diff=sk-tk,lowG=days.filter(x=>x.E.g/w<(x.t?2.5:1.8)).length,lowP=days.filter(x=>x.E.p/w<1.6).length,WL=[];
     if(nd<=1)WL.push({lv:"info",txt:"C'est ta première journée complète suivie cette semaine. Ce sont les moyennes sur plusieurs jours qui font les résultats : une journée seule compte peu."});
     else{
@@ -1129,7 +1156,7 @@ function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w
       if(lowG>=2)WL.push({lv:"mid",txt:`Glucides bas sur ${lowG} jours : augmente un peu les féculents, surtout les jours de séance.`});
       if(lowP>=2&&ap/w>=1.6)WL.push({lv:"mid",txt:`Protéines basses sur ${lowP} jours : répartis-les mieux, environ 30 g par repas principal.`});
     }
-    W=`<h4 class="bih">Sur ta semaine</h4><ul class="bil">${WL.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`}
+    WLout=WL;W=`<h4 class="bih">Sur ta semaine</h4><ul class="bil">${WL.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`}
   const kOk=r>=.8&&r<=1.1,pOk=gkP>=1.6,kNear=r>=.7&&r<=1.2,pNear=gkP>=1.3,others=L.filter(x=>x.lv==="mid"||x.lv==="warn").length;
   const head=!full?{c:"go",t:"Bilan en cours",s:"Les conseils s'affinent à chaque repas coché."}
     :kOk&&pOk&&!others?{c:"win",t:"Félicitations, tu as atteint tes objectifs !",s:"Continue comme ça."}
@@ -1141,7 +1168,61 @@ function bilanHTML(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w
   ${OK.length?`<h4 class="bih">Ce qui est réussi</h4><ul class="bil">${OK.map(x=>`<li class="ok">${x.txt}</li>`).join("")}</ul>`:""}
   ${TIP.length?`<h4 class="bih">Conseils du coach</h4><ul class="bil">${TIP.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`:""}${W}
   <p class="nsrc">Repères : OMS (fruits et légumes, sel), au moins 1,6 g de protéines par kg pour le muscle. Calculé d'après les repas cochés.</p>`}
-function openBilan(i){const d=dayInfo(i);$("biSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+" · "+(d.t?"jour de séance":"jour de repos");$("biBody").innerHTML=bilanHTML(i);openOv("bilan")}
+function bilanData(i){const {d,E}=eatenDay(i),T=dayTargets(d),w=((st.prof||{}).w)||75,nm=MEALS.length,full=E.n===nm,fx=v=>String(Math.round(v*10)/10).replace(".",","),L=[];
+  const add=(lv,txt)=>L.push({lv,txt});
+  if(!E.n)return{E,T,d,full:false,head:{t:"",s:""},OK:[],TIP:[],WL:[]};
+  const r=E.k/T.k,gkP=E.p/w,gkG=E.g/w,lipP=E.k?E.l*9/E.k*100:0;
+  if(!full){const rk=Math.max(0,Math.round((T.k-E.k)/10)*10),rp=Math.max(0,Math.round(T.p-E.p));
+    add("info",`Journée en cours : ${E.n} repas sur ${nm} cochés.`);
+    add(rk>0?"info":"warn",rk>0?`Il te reste environ <b>${nf(rk)} kcal</b>${rp?` et <b>${rp} g de protéines</b>`:""} pour le reste de la journée.`:`Tu as déjà atteint ta limite de calories : pour la suite, privilégie des légumes et une source de protéines maigre.`);
+    if(E.nuts>40)add("warn",`Déjà <b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`)}
+  else{
+    if(r>1.2)add("warn",`Calories nettement au-dessus de ta limite : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}. Sur une journée isolée, ce n'est pas grave : reprends simplement ton programme demain.`);
+    else if(r>1.1)add("mid",`Léger dépassement : <b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)} (+${nf(Math.round(E.k-T.k))}). Rien de grave, ça se rattrape tout seul sur la semaine.`);
+    else if(r>1.02)add("ok",`Calories bien maîtrisées : tout près de ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}, +${nf(Math.round(E.k-T.k))}). Ça reste dans la marge, ton déficit sur la semaine n'est pas remis en cause.`);
+    else if(r>=.9)add("ok",`Calories maîtrisées : tu es resté dans ta limite (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}). C'est ce petit déficit qui fait perdre du ventre.`);
+    else if(r>=.8)add("ok",`Calories un peu sous ta limite (<b>${nf(Math.round(E.k))} kcal</b>) : très bien pour le ventre, sans risque pour ton muscle.`);
+    else if(r>=.7)add("mid",`Calories assez basses (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : ça va pour un jour, mais évite que ça se répète pour garder ton muscle et ton énergie.`);
+    else add("warn",`Trop peu de calories (<b>${nf(Math.round(E.k))} kcal</b> pour ${nf(T.k)}) : sur la durée, tu perdrais aussi du muscle. Mange normalement demain.`);
+    if(gkP>=1.6)add("ok",`Protéines suffisantes pour le muscle : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg).`);
+    else if(gkP>=1.2)add("mid",`Protéines un peu justes : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Vise au moins ${Math.round(1.6*w)} g : un œuf, un skyr ou une portion de viande ou poisson en plus suffit.`);
+    else add("warn",`Protéines basses : <b>${Math.round(E.p)} g</b> (${fx(gkP)} g par kg). Pour garder ton muscle, vise au moins ${Math.round(1.6*w)} g par jour.`);
+    const gMin=d.t?2.5:1.8;
+    if(gkG>=gMin)add("ok",`Glucides corrects : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg).`);
+    else if(gkG>=gMin-.7)add("mid",`Glucides un peu bas${d.t?" pour un jour de séance":""} : <b>${Math.round(E.g)} g</b>. Demain, ajoute un féculent ou un fruit${d.t?", surtout autour de la séance":""}.`);
+    else add("mid",`Glucides bas : <b>${Math.round(E.g)} g</b> (${fx(gkG)} g par kg). Un féculent par repas principal t'aidera à garder de l'énergie${d.t?" pour tes séances":""}.`);
+    if(lipP>40)add("mid",`Beaucoup de matières grasses : environ <b>${Math.round(E.l)} g</b> (${Math.round(lipP)} % des calories)${E.nuts>40?`, dont <b>${Math.round(E.nuts)} g d'oléagineux</b>. Ce sont de bonnes graisses : garde-les, mais une poignée de 30 g suffit, pour laisser plus de place aux glucides`:". Allège un peu l'huile, le fromage ou les produits gras"}.`);
+    else if(E.nuts>45)add("info",`<b>${Math.round(E.nuts)} g d'oléagineux</b> aujourd'hui : une poignée de 30 g par jour suffit.`);
+    if(E.f>=25)add("ok",E.f>=30?`Fibres atteintes : <b>${Math.round(E.f)} g</b>.`:`Fibres presque atteintes : <b>${Math.round(E.f)} g</b> sur 30 g.`);else add("mid",`Fibres : <b>${Math.round(E.f)} g</b> sur 30 g. Légumes, légumineuses et pain complet aident.`);
+    if(E.fl>=5)add("ok",`Fruits et légumes : <b>${fx(E.fl)} portions</b>, la recommandation de l'OMS est respectée.`);else add(E.fl>=3?"info":"mid",`Fruits et légumes : <b>${fx(E.fl)} portions</b> sur 5 recommandées par l'OMS. Ajoute une portion de légumes au déjeuner et au dîner.`);
+    if(E.se>6)add("warn",`Sel : <b>${fx(E.se)} g</b>, au-dessus du maximum OMS (5 g). Limite les produits salés demain.`);else if(E.se>5)add("mid",`Sel : <b>${fx(E.se)} g</b>, un peu au-dessus du maximum OMS (5 g).`);
+    const din=E.meals[3];if(din&&din.p<15)add("info",`Dîner léger en protéines (${Math.round(din.p)} g) : œufs, poisson, volaille ou légumineuses le soir aident la récupération.`);
+    if(E.free)add("info","Le repas libre est compté de façon estimée (environ 700 kcal).");
+  }
+  // semaine
+  const w0=Math.floor(i/7)*7,days=[];for(let j=w0;j<=i;j++){const x=eatenDay(j);if(x.E.n>=nm-1)days.push({j,E:x.E,T:dayTargets(x.d),t:x.d.t})}
+  let WLout=[];let W="";
+  if(full||days.length>1){const nd=days.length,sk=days.reduce((a,x)=>a+x.E.k,0),tk=days.reduce((a,x)=>a+x.T.k,0),ap=days.reduce((a,x)=>a+x.E.p,0)/Math.max(1,nd),diff=sk-tk,lowG=days.filter(x=>x.E.g/w<(x.t?2.5:1.8)).length,lowP=days.filter(x=>x.E.p/w<1.6).length,WL=[];
+    if(nd<=1)WL.push({lv:"info",txt:"C'est ta première journée complète suivie cette semaine. Ce sont les moyennes sur plusieurs jours qui font les résultats : une journée seule compte peu."});
+    else{
+      if(Math.abs(diff)<=nd*150)WL.push({lv:"ok",txt:`Sur ${nd} jours suivis, tes calories sont dans les clous (${diff>=0?"+":"−"}${nf(Math.abs(Math.round(diff)))} kcal au total) : pas besoin de compenser.`});
+      else if(diff>0){const per=Math.min(200,Math.round(diff/2/10)*10);WL.push({lv:"mid",txt:`Sur ${nd} jours, tu es ${nf(Math.round(diff))} kcal au-dessus de tes limites. Pour compenser en douceur, vise environ <b>−${per} kcal</b> sur chacun des 2 prochains jours, sans sauter de repas.`})}
+      else WL.push({lv:"mid",txt:`Sur ${nd} jours, tu es ${nf(Math.round(-diff))} kcal en dessous de tes limites. Pas besoin de compenser : mange simplement ce qui est prévu pour garder ton énergie et ton muscle.`});
+      WL.push({lv:ap/w>=1.6?"ok":"mid",txt:`Protéines en moyenne : <b>${Math.round(ap)} g par jour</b> (${fx(ap/w)} g par kg)${ap/w>=1.6?", c'est suffisant pour le muscle":", un peu juste : vise au moins "+Math.round(1.6*w)+" g"}.`});
+      if(lowG>=2)WL.push({lv:"mid",txt:`Glucides bas sur ${lowG} jours : augmente un peu les féculents, surtout les jours de séance.`});
+      if(lowP>=2&&ap/w>=1.6)WL.push({lv:"mid",txt:`Protéines basses sur ${lowP} jours : répartis-les mieux, environ 30 g par repas principal.`});
+    }
+    WLout=WL;W=`<h4 class="bih">Sur ta semaine</h4><ul class="bil">${WL.map(x=>`<li class="${x.lv}">${x.txt}</li>`).join("")}</ul>`}
+  const kOk=r>=.8&&r<=1.1,pOk=gkP>=1.6,kNear=r>=.7&&r<=1.2,pNear=gkP>=1.3,others=L.filter(x=>x.lv==="mid"||x.lv==="warn").length;
+  const head=!full?{c:"go",t:"Bilan en cours",s:"Les conseils s'affinent à chaque repas coché."}
+    :kOk&&pOk&&!others?{c:"win",t:"Félicitations, tu as atteint tes objectifs !",s:"Continue comme ça."}
+    :kOk&&pOk?{c:"win",t:"Bonne journée pour tes objectifs",s:"L'essentiel est réussi : calories et protéines. Quelques détails à améliorer, rien qui freine tes progrès."}
+    :kNear&&pNear?{c:"go",t:"Journée correcte",s:"Pas loin de tes objectifs : les conseils ci-dessous suffisent pour ajuster."}
+    :{c:"mid",t:"Journée à rééquilibrer, rien de grave",s:"Une journée isolée compte peu : ce sont les moyennes de la semaine qui font les résultats."};
+  const OK=L.filter(x=>x.lv==="ok"),TIP=L.filter(x=>x.lv!=="ok");
+  return{E,T,d,full,head,OK,TIP,WL:WLout}}
+let BI_I=0,DT_CTX=[0,0];
+function openBilan(i){BI_I=i;const d=dayInfo(i);$("biSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+" · "+(d.t?"jour de séance":"jour de repos");$("biBody").innerHTML=bilanHTML(i);openOv("bilan")}
 function dayQual(i){const d=dayInfo(i);let fl=0,jus=0,free=false;const pm=d.menu.map(t=>{const n=mealNut(t);if(!n){free=true;return null}n.items.forEach(x=>{if(!FL_KEYS.has(x.key))return;const p=x.g/80;if(x.key==="jus")jus+=p;else fl+=p});return n.p});return{fl:fl+Math.min(1,jus),pm,free}}
 function dayNut(i){const d=dayInfo(i),r={k:0,p:0,g:0,l:0,f:0,s:0,se:0,ca:0,fe:0,mg:0,free:false,extra:0};d.menu.forEach((t,m)=>{const n=mealNut(t);if(!n){r.free=true;return}for(const x of ["k","p","g","l","f","s","se","ca","fe","mg"])r[x]+=n[x]});return r}
 function mealNutHTML(txt){
@@ -1323,7 +1404,7 @@ function calibF(menu,tgt,f0){
   if(sl>0){f=Math.min(1.6,Math.max(.7,1+(T-k1)/sl));f=Math.min(1.6,Math.max(.7,f+(T-kc(f))/sl))}
   if(CALC.size>600)CALC.clear();CALC.set(key,f);return f;
 }
-const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0))}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);return{t,adj,base,menu:applyMods(i,base),date:addD(start(),i)}};
+const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];return{t,adj,base,f,notes:{fl:[...n1,...n2,...n3],salt:sN},menu:applyMods(i,base),date:addD(start(),i)}};
 window.__di=i=>dayInfo(i);
 const idxOf=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start())/864e5);
 const todayIdx=()=>idxOf(new Date());
@@ -1390,7 +1471,7 @@ function openOv(id){lastFocus=document.activeElement;$(id).classList.add("on");c
 function closeOv(id){$(id).classList.remove("on");lastFocus&&lastFocus.focus&&lastFocus.focus()}
 
 function showDetail(i,m){
-  const d=dayInfo(i),txt=d.menu[m];
+  DT_CTX=[i,m];const d=dayInfo(i),txt=d.menu[m];
   $("dHead").className="sh"+(d.t?" t":"");
   $("dTitle").textContent=MEALS[m];
   $("dSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+(d.t?" · jour de séance":" · jour de repos");
@@ -1509,7 +1590,7 @@ $("gCancel").addEventListener("click",()=>closeOv("goal"));
 $("gApplyTop").addEventListener("click",()=>$("gApply").click());
 $("gClose").addEventListener("click",()=>closeOv("goal"));
 $("goal").addEventListener("click",e=>{if(e.target.id==="goal")closeOv("goal")});
-addEventListener("keydown",e=>{if(e.key==="Escape"){if($("scan").classList.contains("on"))stopCam();["goal","shop","stats","scan","src","mineOv","itemOv","bilan"].forEach(closeOv)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("scan").classList.contains("on"))stopCam();["goal","shop","stats","scan","src","mineOv","itemOv","bilan","coachOv"].forEach(closeOv)}});
 const RAYONS=["Viandes, poissons, œufs","Produits laitiers","Féculents et pain","Fruits et légumes","Épicerie et divers"];
 const MISC=[[/blé cuit/,"Blé cuit en sachet",2],[/huile d'olive/,"Huile d'olive",4],[/huile de colza/,"Huile de colza",4],[/whey|protéine/,"Protéine en poudre (whey)",4],[/crème high protein/,"Crème High Protein chocolat",1],[/sauce tomate/,"Sauce tomate",4],[/vinaigrette/,"Vinaigrette",4],[/miel/,"Miel",4],[/confiture/,"Confiture",4],[/lait de coco/,"Lait de coco léger",4],[/beurre de cacahuète/,"Beurre de cacahuète",4],[/galettes de riz/,"Galettes de riz",2],[/flocons d'avoine/,"Flocons d'avoine",2],[/muesli|granola/,"Muesli ou granola sans sucre ajouté",2],[/lait/,"Lait",1],[/jus d'orange/,"Jus d'orange",4],[/fruits secs/,"Fruits secs",4],[/barre de céréales/,"Barres de céréales",4],[/tartines craquantes/,"Tartines craquantes complètes",2],[/blé cuit/,"Blé cuit en sachet",2],[/ratatouille/,"Ratatouille",3],[/légumes/,"Légumes variés",3],[/houmous/,"Houmous",4],[/olive/,"Olives",4],[/pesto/,"Pesto",4],[/cannelle|cumin|curry|herbes|\bail\b|citron|persil|câpres|oignon/,"Épices, herbes, citron",4]];
 function rayonOf(f){if(!f)return 4;const t=f.t||"";if(f.c==="prot"||f.c==="oeuf"||/viande|poisson/.test(t))return 0;if(f.c==="lait"||/fromage/.test(t)||f.id==="lait")return 1;if(f.c==="starch"||f.c==="leg"||f.id==="pain"||f.id==="painblanc")return 2;if(f.c==="veg"||f.c==="fruit"||f.id==="salade")return 3;return 4}
@@ -1796,7 +1877,7 @@ $("mineOv").addEventListener("click",e=>{if(e.target.id==="mineOv")closeOv("mine
 $("days").addEventListener("click",e=>{const b=e.target.closest("[data-tg]");if(!b)return;e.stopPropagation();const i=+b.dataset.tg,nt=!isTrain(i);st.dtype=Object.assign({},st.dtype);if(nt===TRAIN.includes(i%7))delete st.dtype[i];else st.dtype[i]=nt?1:0;save();render()},true);
 /* ===== Produit sans valeurs : estimation Ciqual, photo de l'étiquette, saisie ===== */
 const CIQ_CAT=[[/skyr/,"skyr"],[/fromage.blanc/,"fblanc"],[/yaourt|yogurt|yoghurt/,"ynature"],[/pain.de.mie|sandwich.bread/,"pain"],[/biscuit|cookie|g[aâ]teau|cake|viennois/,"gateau"],[/chocolat.noir|dark.chocolate/,"chocnoir"],[/p[aâ]te.[aà].tartiner|spread/,"patetartiner"],[/chocolat|chocolate/,"choco"],[/muesli|granola|c[ée]r[ée]ales|cereal/,"muesli"],[/chips|crisps/,"chips"],[/jambon|\bham/,"jambon"],[/\bthon|tuna/,"thon"],[/saumon|salmon/,"saumon"],[/poulet|chicken/,"poulet"],[/dinde|turkey/,"dinde"],[/compote|apple.sauce/,"pomme"],[/p[aâ]tes|pasta/,"pates_std"],[/\briz\b|rice/,"riz"],[/lentille|lentil/,"lentilles_cuit"],[/pois.chiche|chickpea/,"poischiches"],[/houmous|hummus/,"houmous"],[/pizza/,"pizza"],[/glace|ice.cream/,"glace"],[/soda|cola/,"soda"],[/\bjus\b|juice/,"jus"],[/fromage|cheese/,"fromage"],[/\boeufs?|œufs?|\beggs?/,"oeuf"],[/\blait\b|milk/,"lait"],[/\bpain|bread/,"painblanc"],[/barre|bar\b/,"barre"],[/amande|almond/,"amandes"],[/noix|walnut|nuts/,"noix"]];
-function nutLabel(k){const g=GEN.find(x=>x[0]===k);if(g)return g[1];const c=CAT_BY_ID[k];return c?c.n:k}
+function nutLabel(k){const g=GEN.find(x=>x[0]===k);if(g)return g[1];const c=CAT_BY_ID[k];return c?c.n:({tartine_craq:"tartines craquantes",galette_riz:"galettes de riz",pates_std:"pâtes",lentilles_cuit:"lentilles cuites",fruits_secs:"fruits secs"}[k]||String(k).replace(/_/g," "))}
 function ciqEstimate(pr){
   const name=prodName(pr).toLowerCase();let k=null;
   try{k=nutKeyOf(name)}catch(e){}
@@ -1878,7 +1959,7 @@ function itemAlts(part){
   pool.sort((a,b)=>(likes.has(b)-likes.has(a)));
   return pool.slice(0,4).map(x=>{const v=NUT[x];let g=cat==="veg"?gramsOf(part,k):byP?old.p/(v[1]/100):old.k/(v[0]/100);
     const u=v[10];if(x==="oeuf"){g=Math.max(55,Math.round(g/55)*55)}else g=r5g(g);g=Math.min(g,x==="huile"?20:600);
-    const name=x==="oeuf"?(g/55)+" œuf"+(g>55?"s":""):null;const it=genItem(x,nutLabel(x),g);return{it,label:name||(g+" g de "+it.name),n:itemNut(it)}});
+    const name=x==="oeuf"?(g/55)+" œuf"+(g>55?"s":""):null;const it=genItem(x,nutLabel(x),g);return{it,label:name||(g+" g "+gde(it.name)+it.name),n:itemNut(it)}});
 }
 /* mise à jour animée des cercles */
 function morphRings(oldC,html){
@@ -2072,6 +2153,274 @@ render();
     render();
   }catch(e){$("saveNote").textContent="Tes coches sont enregistrées sur cet appareil."}
 })();
+/* ===== Coach conversationnel ===== */
+const CO={i:0,m:null,msgs:[],last:{},offer:null,busy:false,ctx:""};
+const cN=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/[’'`]/g," ").replace(/[^a-z0-9%.,\s-]/g," ").replace(/\s+/g," ").trim();
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r10=v=>String(Math.round(v*10)/10).replace(".",",");
+const kc=v=>nf(Math.round(v/5)*5);
+const WD=["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+const MEAL_RX=[[/petit[\s-]?dej|ptit dej|matin|reveil/,0],[/dejeuner|midi|dej\b/,1],[/collation|gouter|encas|en-cas|16 ?h|apres[\s-]midi/,2],[/diner|ce soir|repas du soir/,3],[/\bsoir\b|coucher|avant de dormir|nuit|tard/,4]];
+const MEAL_DE=["ton petit-déjeuner","ton déjeuner","ta collation","ton dîner","ton repas du soir"],MEAL_MY=["mon petit-déjeuner","mon déjeuner","ma collation","mon dîner","mon repas du soir"];
+function coMeal(t){for(const [r,m] of MEAL_RX)if(r.test(t))return m;return null}
+function coDay(t){const ti=todayIdx(),base=CO.i;
+  if(/apres[\s-]demain/.test(t))return ti+2;if(/\bdemain\b/.test(t))return ti+1;if(/\bhier\b/.test(t))return ti-1;if(/aujourd ?hui|\bce jour\b/.test(t))return ti;
+  for(let k=0;k<7;k++)if(new RegExp("\\b"+WD[k]+"\\b").test(t)){const w0=Math.floor(base/7)*7;return w0+k}
+  return null}
+function okDay(i){return Number.isFinite(i)&&i>=0&&i<28}
+/* --- aliments --- */
+const CO_SYN={"oeufs":"oeuf","oeuf":"oeuf","pecan":"noix","noix de pecan":"noix","amande":"amandes","banane":"banane","pates":"pates","pate":"pates","poulet":"poulet","dinde":"dinde","riz":"riz","thon":"thon","saumon":"saumon","skyr":"skyr","whey":"whey","proteine en poudre":"whey","yaourt":"ygrec","fromage blanc":"fblanc","pain":"pain","avocat":"avocat","lentilles":"lentilles_cuit","pois chiches":"poischiches","patate douce":"patatedouce","pomme de terre":"pdt","pommes de terre":"pdt","steak hache":"boeuf","boeuf":"boeuf","chocolat":"chocnoir","huile":"huile","beurre de cacahuete":"cacahuete","cacahuete":"cacahuete","fromage":"fromage","jambon":"jambon","brocoli":"brocolis","courgette":"courgettes","haricots verts":"hverts","carotte":"carottes","tomate":"tomates","salade":"salade","pomme":"pomme","orange":"orange","kiwi":"kiwi","poire":"poire","clementine":"clementine","flocons d avoine":"avoine","avoine":"avoine","quinoa":"quinoa","semoule":"semoule","tofu":"tofu","crevettes":"crevette","cabillaud":"blanc","colin":"blanc","poisson":"blanc","lait":"lait","mais":"mais","compote":"compote","fruit":"fruit","legumes":"legumes"};
+let CO_FIDX=null;const CO_FOODIDX_F=()=>CO_FIDX||(CO_FIDX=(()=>{const L=[];GEN.forEach(([k,n])=>{const t=cN(n);if(t.length>=3)L.push([t,k,n])});Object.entries(CO_SYN).forEach(([t,k])=>{if(NUT[k])L.push([t,k,nutLabel(k)])});return L.sort((a,b)=>b[0].length-a[0].length)})());
+const CO_DISH=[["pizza","une pizza",[800,32,90,32,5,8,4.5]],["cheeseburger","un cheeseburger",[320,16,32,14,2,7,1.6]],["hamburger","un hamburger",[550,28,45,27,3,8,2.3]],["burger","un burger",[550,28,45,27,3,8,2.3]],["frites","une portion de frites",[350,4,45,17,4,0.5,0.8]],["kebab","un kebab",[750,35,70,35,4,5,4]],["tacos","un tacos",[850,35,80,42,5,5,4.5]],["pains au chocolat","un pain au chocolat",[240,4,26,13,2,8,0.5]],["pain au chocolat","un pain au chocolat",[240,4,26,13,2,8,0.5]],["croissant","un croissant",[200,4,22,11,1,5,0.4]],["sandwich","un sandwich",[450,22,50,17,3,4,2.2]],["sushi","8 sushis",[350,15,60,5,2,8,2]],["glace","une glace",[200,3,25,10,0,20,0.1]],["gateau","une part de gâteau",[350,5,45,17,1,28,0.3]],["chips","un paquet de chips",[240,3,24,15,2,0.5,0.6]],["biere","une bière (50 cl)",[210,2,18,0,0,0,0]],["verre de vin","un verre de vin",[100,0,1,0,0,0,0]],["vin","un verre de vin",[100,0,1,0,0,0,0]],["soda","une canette de soda",[140,0,35,0,0,35,0]],["coca","une canette de coca",[140,0,35,0,0,35,0]],["raclette","une raclette",[1100,50,60,70,4,4,5]],["crepe","une crêpe",[180,5,25,6,1,8,0.2]],["donut","un donut",[260,4,30,14,1,12,0.5]],["cookie","un cookie",[200,2,26,10,1,14,0.3]]];
+function coFoods(raw){const t=" "+cN(raw)+" ",out=[],used=[];
+  for(const [n,lab,v] of CO_DISH){const pos=t.indexOf(" "+n);if(pos<0||used.some(([p,l])=>pos+1>=p&&pos+1<p+l))continue;if(out.some(o=>o.name===lab))continue;used.push([pos+1,n.length]);const seg=t.slice(Math.max(0,pos-10),pos+1);const c=seg.match(/\b(\d+|deux|trois|quatre)\s*$/);const q=c?({deux:2,trois:3,quatre:4}[c[1]]||+c[1]):1;out.push({dish:true,name:lab,v:v.concat([0,0,0]),g:100*q,cnt:q,pos})}
+  Object.entries(st.products||{}).forEach(([c,p])=>{const n=cN(p.n);const head=n.split(" ").slice(0,3).join(" ");if(head.length>=4&&t.includes(" "+head)){out.push({code:c,name:p.n,v:p.v,pos:t.indexOf(head)});used.push([t.indexOf(head),head.length])}});
+  for(const [n,k,lab] of CO_FOODIDX_F()){let pos=t.indexOf(" "+n);if(pos<0){if(n.endsWith("s")){pos=t.indexOf(" "+n.slice(0,-1)+" ")}if(pos<0)continue}
+    if(used.some(([p,l])=>pos+1>=p&&pos+1<p+l))continue;if(out.some(o=>o.key===k))continue;used.push([pos+1,n.length]);out.push({key:k,name:lab,v:NUT[k],pos})}
+  out.sort((a,b)=>a.pos-b.pos);
+  out.forEach(o=>{const seg=t.slice(Math.max(0,o.pos-14),o.pos+2);const g=seg.match(/(\d+(?:[.,]\d+)?)\s?(g|gr|grammes?)\b/);const c=seg.match(/\b(\d+)\s*$/)||seg.match(/\b(un|une|deux|trois|quatre)\s*$/);
+    if(g)o.g=parseFloat(g[1].replace(",","."));else if(c&&o.key&&NUT[o.key][10]){const n={un:1,une:1,deux:2,trois:3,quatre:4}[c[1]]||+c[1];o.g=n*NUT[o.key][10];o.cnt=n}});
+  return out}
+const CO_DEFQ={amandes:30,noix:30,cacahuete:20,huile:10,colza:10,chocnoir:20,fromage:30,whey:30,avoine:40,muesli:40,riz:75,pates:80,semoule:70,quinoa:70,boulgour:70,lentilles:60,poulet:130,dinde:130,boeuf:120,saumon:130,thon:120,blanc:150,crevette:120,tofu:150,pdt:200,patatedouce:200,legumes:200,brocolis:200,courgettes:200,hverts:200};
+function coPortion(f,i){if(f.g)return f.g;
+  if(okDay(i)&&f.key){const d=dayInfo(i);for(const t of d.menu)for(const p of splitParts(t)){if(nutKeyOf(p)===f.key){const g=gramsOf(p,f.key);if(g)return g}}}
+  if(f.code)return 30;const u=f.v&&f.v[10];if(u&&u<400)return u;return CO_DEFQ[f.key]||100}
+function coNut(f,g){const v=f.v,x=g/100;return{k:v[0]*x,p:v[1]*x,g:v[2]*x,l:v[3]*x,f:v[4]*x,s:v[5]*x,se:v[6]*x}}
+function coFname(f,g){if(f.dish){if(f.cnt>1){const w=f.name.replace(/^(un|une) /,"").split(" ");if(!/[sx]$/.test(w[0]))w[0]+="s";return f.cnt+" "+w.join(" ")}return f.name}if(f.key&&f.cnt&&COUNT[f.key])return countText(f.key,f.cnt);if(f.key&&COUNT[f.key]&&NUT[f.key][10]&&g%NUT[f.key][10]===0&&g/NUT[f.key][10]<=6)return countText(f.key,g/NUT[f.key][10]);return Math.round(g)+" g "+gde(lc(f.name))+lc(f.name)}
+function coVerdict(f){const v=f.v,tags=[];const fl=f.key&&FL_KEYS.has(f.key);
+  if(fl)tags.push("un fruit ou légume : il compte dans tes 5 portions par jour");
+  if(v[1]>=15)tags.push("une excellente source de protéines");else if(v[1]>=8)tags.push("une source correcte de protéines");
+  if(v[3]>=30)tags.push("riche en graisses, donc très calorique : à doser (une poignée de 30 g)");
+  if(v[4]>=6)tags.push("riche en fibres, ce qui cale bien");
+  if(v[5]>=20&&!fl)tags.push("assez sucré : plutôt occasionnel");
+  if(v[6]>=1.5)tags.push("salé : attention au total de sel de la journée");
+  if(v[2]>=50&&v[4]<4&&v[5]<20)tags.push("une source d'énergie (glucides), idéale autour des séances");
+  if(!tags.length)tags.push(v[0]<80?"léger et facile à caser":"un aliment neutre, à intégrer dans tes portions");
+  return tags}
+/* --- bilan (réutilise la logique du bilan) --- */
+function coDayInfo(i){const B=bilanData(i);return B}
+/* --- réponses --- */
+const CHIPS_BASE=["Comment s'est passée ma journée ?","Pourquoi ces changements dans mes menus ?","Il me reste combien à manger ?","Et sur ma semaine ?"];
+function chipsFor(intent){const m=CO.m;const L=[];
+  if(intent!=="day")L.push("Comment s'est passée ma journée ?");
+  if(m!=null&&intent!=="meal")L.push("Explique-moi "+MEAL_MY[m]);
+  if(intent!=="why")L.push("Pourquoi ces changements ?");
+  if(intent!=="left")L.push("Il me reste combien ?");
+  if(intent!=="week")L.push("Et sur ma semaine ?");
+  L.push("J'ai ajouté un aliment…","Par quoi remplacer…");
+  return L.slice(0,5)}
+function hDay(i){const B=bilanData(i),dn=fmt(dayInfo(i).date,{weekday:"long",day:"numeric"});
+  if(!B.E.n){const d=dayInfo(i),T=dayTargets(d);return{t:`Pour ${dn}, aucun repas n'est encore coché. Ta limite est de <b>${nf(T.k)} kcal</b> avec <b>${T.p} g de protéines</b>${d.t?", c'est un jour de séance":""}. Coche tes repas au fil de la journée et je te ferai le point.`}}
+  const lines=[`<b>${B.head.t.replace(/\s*!$/,"")}</b>${B.full?"":` (${B.E.n} repas sur ${MEALS.length})`}${/!$/.test(B.head.t)?" !":"."} ${B.head.s}`];
+  if(B.OK.length)lines.push("Ce qui va bien :\n"+B.OK.slice(0,3).map(x=>"• "+x.txt).join("\n"));
+  const tips=B.TIP.filter(x=>x.lv!=="info"||B.TIP.length<3).slice(0,3);if(tips.length)lines.push((B.full?"Mes conseils :\n":"Pour la suite :\n")+tips.map(x=>"• "+x.txt).join("\n"));
+  if(B.WL.length&&B.full)lines.push("Sur la semaine : "+B.WL[0].txt);
+  return{t:lines.join("\n\n")}}
+function hWeek(i){const B=bilanData(i);if(!B.WL.length){const w0=Math.floor(i/7)*7;return{t:`Je n'ai pas encore assez de journées complètes cette semaine pour faire une moyenne. Dès que tu auras coché tous les repas d'une ou deux journées, je pourrai te dire si tu es dans les clous et s'il faut compenser.`}}
+  return{t:"Voici ton point sur la semaine :\n"+B.WL.map(x=>"• "+x.txt).join("\n")+"\n\nRetiens que ce sont les moyennes sur plusieurs jours qui comptent, pas une journée isolée."}}
+function hLeft(i,raw){const {d,E}=eatenDay(i),T=dayTargets(d),rk=T.k-E.k,rp=T.p-E.p,left=MEALS.map((_,m)=>m).filter(m=>!st.done[i+"-"+m]);
+  const hungry=/faim|creux|grignot/.test(raw);
+  if(!left.length){if(rk>150)return{t:`Tous tes repas sont cochés et il te reste environ <b>${kc(rk)} kcal</b>. Si tu as faim, un skyr ou un fruit passe très bien${rp>15?", et ça complète tes protéines":""}.`};
+    return{t:hungry?`Tu as fait le plein aujourd'hui. Si la faim est là : un grand verre d'eau, une tisane ou des crudités. Ça cale sans peser sur le bilan.`:`Tous tes repas sont cochés : ta journée est bouclée${rk<-150?`, avec environ ${kc(-rk)} kcal au-dessus de ta limite, rien de grave sur une journée`:" pile dans ta limite"}.`}}
+  const nx=left.map(m=>MEALS[m].toLowerCase()).join(", ");
+  let t=rk>0?`Il te reste environ <b>${kc(rk)} kcal</b>${rp>0?` et <b>${Math.round(rp)} g de protéines</b>`:""} pour : ${nx}.`:`Tu as déjà atteint ta limite de calories, et il te reste encore : ${nx}.`;
+  if(rk>0)t+=` Si tu suis ce qui est prévu, tu tomberas pile.`;else t+=` Allège ces repas : garde la source de protéines et les légumes, réduis les féculents et les matières grasses.`;
+  if(hungry)t+=`\n\nPour la faim, privilégie les aliments qui calent pour peu de calories : légumes, soupe, skyr, œufs, et un grand verre d'eau.`;
+  return{t}}
+function dayNotes(i){const d=dayInfo(i);return d.notes||{fl:[],salt:[]}}
+function hWhy(i,raw,foods,m){const d=dayInfo(i),N=dayNotes(i),t=cN(raw),out=[];
+  const matchF=txt=>foods.length&&foods.some(f=>cN(txt).includes(cN(f.name).split(" ")[0])||(f.key&&nutKeyOf(txt)===f.key));
+  let fl=N.fl.filter(x=>m==null||x.m===m),sa=N.salt.filter(x=>m==null||x.m===m);
+  if(foods.length){fl=fl.filter(x=>matchF(x.it));sa=sa.filter(x=>matchF(x.to)||matchF(x.from))}
+  sa.forEach(x=>out.push(x.to?`• ${MEALS[x.m]} : « ${x.from} » est devenu « ${x.to} ». Ta journée dépassait 5 g de sel, le maximum recommandé par l'OMS : j'ai remplacé l'aliment le plus salé.`:`• ${MEALS[x.m]} : j'ai retiré « ${x.from} », trop salé pour garder ta journée sous 5 g de sel (OMS).`));
+  fl.forEach(x=>out.push(`• ${MEALS[x.m]} : « ${x.it} » a été ajouté pour atteindre au moins 5 portions de fruits et légumes dans la journée, comme le recommande l'OMS.`));
+  const f=d.f||1;
+  if(!out.length&&foods.length&&!d.menu.some(x=>matchF(x))){const f0=foods[0];out.push(`Je ne vois pas de ${lc(f0.name)} dans tes repas du ${fmt(d.date,{weekday:"long",day:"numeric"})}. Tu parles peut-être d'un autre jour ? Dis-moi lequel, par exemple « pourquoi des ${lc(f0.name)} jeudi ? ».`);return{t:out.join("\n")}}
+  if(!out.length&&foods.length){const f0=foods[0];const role=FOODS.find(([r])=>r.test(cN(f0.name)));
+    if(Math.abs(f-1)>=.05)out.push(`« ${f0.name} » fait partie du menu prévu. Sa quantité vient du calibrage : toutes les portions de la journée sont multipliées par ${r10(f)} pour coller à ta limite de ${nf(dayTargets(d).k)} kcal.`);
+    out.push(`Son rôle dans ton programme : ${role?role[2]:"c'est "+coVerdict(f0).slice(0,2).join(", et ")+"."}`)}
+  else if(!out.length){out.push(m!=null?`${MEAL_DE[m].charAt(0).toUpperCase()+MEAL_DE[m].slice(1)} n'a pas été modifié automatiquement : c'est le repas prévu par le programme.`:`Aucun aliment n'a été ajouté ni remplacé automatiquement ce jour-là : le sel et les fruits et légumes étaient déjà bons.`)}
+  if(Math.abs(f-1)>=.05&&!foods.length)out.push(`Les quantités sont aussi ajustées : toutes les portions sont multipliées par ${r10(f)} pour atteindre ta limite de ${nf(dayTargets(d).k)} kcal${d.t?" (jour de séance)":" (jour de repos)"}.`);
+  return{t:(sa.length||fl.length?"Voici ce que j'ai ajusté et pourquoi :\n":"")+out.join("\n")}}
+function suggestRemove(i,K,exclude){const d=dayInfo(i),c=[];
+  d.menu.forEach((t,m)=>{if(/^Repas libre/i.test(t))return;const done=!!st.done[i+"-"+m];splitParts(t).forEach(p=>{const n=mealNut(p);if(!n||!n.k)return;const k=nutKeyOf(p)||"";const cat=KCAT(k);if(exclude&&exclude.includes(k))return;
+    const pri=["fat"].includes(cat)?0:["bread","starch"].includes(cat)?1:/chocolat|crème|compote|miel|confiture/.test(p.toLowerCase())?0:cat==="lait"?2:cat==="veg"||cat==="fruit"?4:3;
+    if(pri>=4||n.p>=15)return;c.push({m,p,k:n.k,pri,done})})});
+  c.sort((a,b)=>(a.done-b.done)||(a.pri-b.pri)||(Math.abs(a.k-K)-Math.abs(b.k-K)));
+  const best=c.find(x=>!x.done&&x.k<=K*1.4)||c.find(x=>!x.done);if(!best)return null;
+  if(best.k>K*1.3){const ratio=Math.max(.3,1-K/best.k);return{txt:`réduire « ${best.p} » (${MEALS[best.m].toLowerCase()}) d'environ ${Math.round((1-ratio)*100)} %`,m:best.m}}
+  return{txt:`retirer « ${best.p} » (${MEALS[best.m].toLowerCase()}, environ ${kc(best.k)} kcal)`,m:best.m}}
+function suggestRemove2(i,K,first){const d=dayInfo(i);let best=null;
+  d.menu.forEach((t,m)=>{if(m===first.m||st.done[i+"-"+m]||/^Repas libre/i.test(t))return;splitParts(t).forEach(p=>{const k=nutKeyOf(p)||"",c=KCAT(k),n=mealNut(p);if(!n||n.p>=15)return;if(["starch","bread","fat"].includes(c)&&(!best||n.k>best.k))best={m,p,k:n.k}})});
+  return best?{txt:`réduire de moitié « ${best.p} » (${MEALS[best.m].toLowerCase()})`}:null}
+function hAdded(i,foods){const f=foods[0],g=coPortion(f,i),n=coNut(f,g);
+  let t=`${coFname(f,g).charAt(0).toUpperCase()+coFname(f,g).slice(1)}, ça fait environ <b>${kc(n.k)} kcal</b> et <b>${r10(n.p)} g de protéines</b>${n.l>8?`, dont ${Math.round(n.l)} g de matières grasses`:""}.`;
+  if(n.k<130&&!f.dish){t+=` C'est léger : pas besoin de compenser, surtout si c'est un fruit ou un légume.`;return{t}}
+  const s=suggestRemove(i,n.k,f.key?[f.key]:[]),s2=n.k>400&&s?suggestRemove2(i,n.k,s):null;
+  t+=s&&s2?`\n\nPour rester proche de ta limite, allège la suite de ta journée :\n• ${s.txt} ;\n• ${s2.txt}.\nInutile de viser le zéro écart : rattraper environ la moitié suffit largement.`:s?`\n\nPour rester dans ta limite, le plus simple est de ${s.txt}.`:`\n\nTous tes repas sont déjà passés : pas de souci, ça s'équilibre sur la semaine. Demain, suis simplement ton programme.`;
+  if(f.dish&&n.k>=300)t=`Pas de panique : ${coFname(f,g)} de temps en temps ne change pas tes résultats, ce sont les semaines qui comptent.\n\n`+t+`\n\nC'est une estimation moyenne, qui varie selon la recette. Et si tu dépasses aujourd'hui, ne te prive pas demain : reprends simplement ton programme.`;
+  if(n.p>=10&&!f.dish)t+=` Comme c'est riche en protéines, garde plutôt tes autres sources de protéines et allège un féculent ou une matière grasse.`;
+  CO.last.added={f,g};return{t}}
+function hRemoved(i,foods){const f=foods[0],g=coPortion(f,i),n=coNut(f,g),alts=coAlts(i,f,g);
+  let t=`Sans ${coFname(f,g)}, ta journée perd environ <b>${kc(n.k)} kcal</b> et <b>${r10(n.p)} g de protéines</b>.`;
+  if(n.k<80&&n.p<5){t+=` C'est peu : pas besoin de compenser.`;return{t}}
+  if(alts.length)t+=`\n\nPour compenser, tu peux prendre à la place :\n`+alts.slice(0,3).map(a=>`• ${a.label} (${kc(a.n.k)} kcal, ${r10(a.n.p)} g de protéines)`).join("\n");
+  else if(n.p>=10)t+=`\n\nCompense surtout les protéines : un skyr (≈ 15 g), 2 œufs (≈ 13 g) ou 100 g de poulet (≈ 25 g).`;
+  else t+=` Sur une journée, ce n'est pas grave si tu ne compenses pas.`;
+  return{t}}
+function hSkipMeal(i,m){const d=dayInfo(i),n=mealNut(d.menu[m]);if(!n)return{t:"C'était ton repas libre : rien à compenser !"};
+  let t=`Sans ${MEAL_DE[m]}, ta journée perd environ <b>${kc(n.k)} kcal</b> et <b>${Math.round(n.p)} g de protéines</b>.`;
+  if(n.p>=15)t+=`\n\nLe plus important, c'est de récupérer les protéines : ajoute par exemple un skyr (≈ 15 g) ou 2 œufs (≈ 13 g) au repas suivant${n.p>=25?", ou un peu plus de viande ou de poisson":""}.`;
+  t+=` Pour le reste, pas besoin de tout rattraper : manger un peu moins sur une journée, c'est même bon pour le ventre.`;
+  if(st.done[i+"-"+m])t+=` Pense à décocher ce repas, pour que ton bilan reste juste.`;return{t}}
+function coAlts(i,f,g){if(!f.key)return[];const part=`${Math.round(g)} g de ${lc(f.name)}`;let L=[];try{L=itemAlts(part)}catch(e){}return L}
+function hSwap(i,a,b){const ga=coPortion(a,i),na=coNut(a,ga);let gb=b.g;if(!gb){const per=b.v[1]>=10&&a.v[1]>=10?(na.p/(b.v[1]/100)):(na.k/(b.v[0]/100));gb=Math.max(10,Math.round(per/5)*5)}const nb=coNut(b,gb),dk=nb.k-na.k,dp=nb.p-na.p;
+  let t=`${coFname(a,ga).charAt(0).toUpperCase()+coFname(a,ga).slice(1)} : ${kc(na.k)} kcal et ${r10(na.p)} g de protéines.\n${coFname(b,gb).charAt(0).toUpperCase()+coFname(b,gb).slice(1)} : ${kc(nb.k)} kcal et ${r10(nb.p)} g de protéines.`;
+  if(Math.abs(dk)<=80&&dp>=-5)t+=`\n\n✓ C'est un bon échange, quasiment équivalent. Tu peux y aller.`;
+  else if(dp<-5)t+=`\n\nAttention, tu perds ${Math.round(-dp)} g de protéines. Ajoute un skyr ou un œuf dans la journée pour compenser.`;
+  else if(dk>80)t+=`\n\nC'est ${kc(dk)} kcal de plus. ${(()=>{const s=suggestRemove(i,dk,[a.key,b.key]);return s?"Pour équilibrer, tu peux "+s.txt+".":"Pas grave sur une journée."})()}`;
+  else t+=`\n\nC'est ${kc(-dk)} kcal de moins : bien pour le ventre. Si tu as faim plus tard, un fruit ou un skyr complète.`;
+  if(!b.g)t+=`\nJ'ai pris la quantité de ${lc(b.name)} qui équivaut le mieux (${Math.round(gb)} g).`;
+  return{t}}
+function hReplace(i,foods){const f=foods[0],g=coPortion(f,i),alts=coAlts(i,f,g);
+  if(!alts.length)return{t:`Pour ${lc(f.name)}, je n'ai pas d'équivalent tout prêt. Le plus simple : choisis un aliment de la même famille (protéine, féculent, légume ou fruit), puis ajoute-le avec le bouton « Changer » du repas. Je calcule les quantités pour toi.`};
+  return{t:`Pour remplacer ${coFname(f,g)} sans changer l'équilibre, je te propose :\n`+alts.slice(0,4).map(a=>`• ${a.label} (${kc(a.n.k)} kcal, ${r10(a.n.p)} g de protéines)`).join("\n")+`\n\nTu peux faire le changement avec le bouton « Changer » à côté de l'aliment dans le repas.`}}
+function hDish(f){const v=f.v,q=f.cnt||1;const k=v[0]*q,p=v[1]*q,se=v[6]*q;
+  return{t:`${coFname(f).charAt(0).toUpperCase()+coFname(f).slice(1)}, c'est en moyenne <b>${kc(k)} kcal</b>, ${Math.round(p)} g de protéines${se?` et ${r10(se)} g de sel`:""} (valeurs moyennes estimées, qui varient selon la recette).\n\nMon avis : c'est un plat plaisir. Il a sa place de temps en temps, idéalement pour ton repas libre. Accompagne-le de crudités ou d'une salade, et ne te prive pas le lendemain : reprends simplement ton programme.`}}
+function hFood(i,foods,raw){if(foods[0].dish)return hDish(foods[0]);const f=foods[0],v=f.v,g=coPortion(f,i),n=coNut(f,g),tags=coVerdict(f),src=f.dish?"valeurs moyennes estimées, pour une portion":f.code?"d'après ses valeurs nutritionnelles":"d'après la table Ciqual de l'Anses";
+  let t=`${f.name.charAt(0).toUpperCase()+f.name.slice(1)}, pour 100 g : <b>${Math.round(v[0])} kcal</b>, ${r10(v[1])} g de protéines, ${r10(v[2])} g de glucides, ${r10(v[3])} g de lipides, ${r10(v[4])} g de fibres${v[6]?`, ${r10(v[6])} g de sel`:""} (${src}).`;
+  if(Math.round(g)!==100)t+=`\nPour une portion de ${coFname(f,g)} : environ ${kc(n.k)} kcal et ${r10(n.p)} g de protéines.`;
+  t+=`\n\nMon avis : c'est ${tags.slice(0,3).join(", ")}.`;
+  if(/grossir|faire grossir|mauvais|interdit/.test(raw))t+=` Aucun aliment ne fait grossir à lui seul : c'est le total de la journée qui compte. Reste dans tes portions et tout va bien.`;
+  return{t}}
+function hMeal(i,m){const d=dayInfo(i),txt=d.menu[m],n=mealNut(txt),done=!!st.done[i+"-"+m];
+  if(!n)return{t:`${MEAL_DE[m].charAt(0).toUpperCase()+MEAL_DE[m].slice(1)}, c'est ton repas libre : profites-en sans culpabiliser. Je le compte pour environ 700 kcal.`};
+  const parts=splitParts(txt);const roles=parts.slice(0,4).map(p=>{const k=nutKeyOf(p),c=({ble_nature:"starch",blecuit:"starch",haricots_ns:"leg",poischiches_ns:"leg",pizza_ps:"starch",legumes:"veg",fruit:"fruit",compote:"fruit",mais:"starch"})[k]||KCAT(k||"");const r=c==="prot"||c==="oeuf"||c==="lait"?"protéines":c==="starch"||c==="bread"?"énergie":c==="veg"||c==="fruit"?"fibres et vitamines":c==="fat"?"bons gras":c==="leg"?"protéines et fibres":"complément";return `• ${p} → ${r}`});
+  return{t:`${MEAL_DE[m].charAt(0).toUpperCase()+MEAL_DE[m].slice(1)} (${done?"déjà coché":"pas encore coché"}) : environ <b>${kc(n.k)} kcal</b>, <b>${Math.round(n.p)} g de protéines</b>, ${Math.round(n.g)} g de glucides et ${Math.round(n.f)} g de fibres.\n\n${roles.join("\n")}\n\n${TIPS[m]}`}}
+function hGoal(i){const P=st.prof||{},c=calc(st.prog,P),pr=PROGS[st.prog]||PROGS.recompo,act=P.s<=0?1.3:P.s<=2?1.45:P.s<=3?1.55:P.s<=5?1.7:1.85,tdee=Math.round(c.bmr*act/10)*10;
+  return{t:`Voici comment j'ai calculé ton objectif :\n• Au repos, ton corps dépense environ <b>${nf(Math.round(c.bmr/10)*10)} kcal</b> (formule de Mifflin-St Jeor, avec ton âge, ta taille et ton poids).\n• Avec ${P.s} séance${P.s>1?"s":""} par semaine, tes dépenses montent à environ <b>${nf(tdee)} kcal</b>.\n• Ton programme « ${pr.short} » vise <b>${nf(c.kT)} kcal</b> les jours de séance et <b>${nf(c.kR)} kcal</b> les jours de repos.\n• Protéines : <b>${c.p} g par jour</b>, soit ${r10(c.p/(P.w||75))} g par kg.\n\n${c.kT<tdee?"Cet écart avec tes dépenses, c'est le léger déficit qui fait perdre du gras sans perdre de muscle.":"Tu manges au niveau de tes dépenses, pour construire du muscle."} Tu peux changer ton profil avec le bouton Objectif.`}}
+/* --- connaissances --- */
+const CO_KB=[
+ [/(combien|besoin|assez|trop).*(proteine)|(proteine).*(combien|besoin|assez|trop|par jour)/,()=>{const w=(st.prof||{}).w||75;return`Pour garder et construire du muscle, les études montrent un bénéfice jusqu'à environ <b>1,6 g de protéines par kg</b> et par jour, et pas d'intérêt démontré au-delà de 2,2 g/kg. Pour toi (${w} kg), ça fait <b>${Math.round(1.6*w)} à ${Math.round(2.2*w)} g par jour</b>. Répartis-les sur la journée : environ 30 g par repas principal, c'est l'idéal.`}],
+ [/ventre|graisse abdo|abdos|bide|bourrelet|poignees d amour/,()=>`On ne peut pas choisir où le corps perd sa graisse : les abdos seuls ne font pas fondre le ventre. Ce qui marche, c'est la combinaison de trois choses :\n• un <b>léger déficit calorique</b> chaque jour, c'est ta limite dans l'appli ;\n• assez de <b>protéines</b>, pour garder le muscle ;\n• la <b>musculation</b>, ou ton sport, pour que le corps puise dans le gras plutôt que dans le muscle.\nLe ventre est souvent le dernier à partir. La régularité sur plusieurs semaines fait la différence.`],
+ [/proteine.*(soir|nuit|dormir|coucher)|(soir|nuit|coucher).*proteine|caseine/,()=>`Un peu de protéines le soir, comme le skyr de ton repas du soir, apporte des acides aminés à tes muscles pendant la nuit, au moment où ils se réparent. Ce n'est pas indispensable, mais c'est une façon simple d'atteindre tes protéines de la journée et ça cale jusqu'au matin.`],
+ [/whey|proteine en poudre|shaker/,()=>`La whey, c'est simplement des protéines de lait en poudre : pratique, pas magique. Une dose de 30 g apporte environ 24 g de protéines. Elle est utile après la séance ou quand tes repas en manquent. Si tu atteins déjà tes protéines avec ton alimentation, tu peux t'en passer.`],
+ [/creatine/,()=>`La créatine est le complément le plus étudié en musculation : 3 à 5 g par jour améliorent un peu la force et la prise de muscle chez beaucoup de gens. Elle n'est pas indispensable. Si tu as un problème de santé, en particulier aux reins, demande d'abord l'avis de ton médecin.`],
+ [/feculent.*soir|glucides.*soir|soir.*(feculent|glucides|pates|riz)|manger tard|tard le soir/,()=>`Manger des féculents le soir ne fait pas grossir en soi : c'est le total de la journée qui compte. Ton dîner est simplement un peu plus léger en féculents et plus riche en légumes, pour que tu digères bien et que tu dormes bien. Après une séance le soir, un féculent au dîner aide même à récupérer.`],
+ [/glucide|feculent|sucre lent|pates|riz|pain/,()=>`Les glucides, c'est le carburant de tes séances. Pour 3 séances par semaine, la fourchette habituelle est de 3 à 5 g par kg les jours d'entraînement. Privilégie les complets (riz, pâtes, pain complet, flocons d'avoine), qui apportent des fibres et calent mieux. Les jours de repos, tu peux en manger un peu moins.`],
+ [/oleagineux|amande|noix|noisette|pistache|cajou|cacahuete/,()=>`Les oléagineux (amandes, noix, noisettes…) sont excellents : bons gras, fibres, magnésium. Mais ils sont très caloriques, environ 600 à 700 kcal pour 100 g. Une poignée de <b>30 g par jour</b> suffit. Au-delà, ils prennent vite la place des glucides et des protéines dans ton budget.`],
+ [/lipide|gras|graisse|huile|beurre|omega/,()=>`Les graisses sont indispensables (hormones, vitamines), mais très caloriques : 9 kcal par gramme, contre 4 pour les protéines et les glucides. Vise environ 25 à 35 % de tes calories. Privilégie l'huile d'olive ou de colza, les poissons gras, les oléagineux et l'avocat, et limite le beurre, la charcuterie et les fritures.`],
+ [/sucre|dessert|gateau|bonbon|soda|patisserie|viennoiserie/,()=>`L'OMS recommande de limiter les sucres ajoutés à moins de 10 % des calories, idéalement 5 %. Un dessert sucré de temps en temps ne pose aucun problème. Ce qui freine la perte de ventre, c'est l'habitude quotidienne : les sodas et les grignotages sucrés. Le sucre des fruits, lui, n'est pas un problème.`],
+ [/chocolat/,()=>`Le chocolat noir (70 % et plus), en petite quantité, a toute sa place : 1 ou 2 carrés, environ 10 à 20 g, c'est parfait. C'est riche en calories, donc mieux vaut le savourer que le grignoter.`],
+ [/alcool|biere|vin|apero|aperitif|whisky|cocktail/,()=>`L'alcool apporte 7 kcal par gramme, sans aucun nutriment. Un verre de vin fait environ 100 kcal, une pinte de bière plus de 200. En plus, il freine la récupération musculaire et pousse à grignoter. Pas besoin de l'interdire, mais garde-le occasionnel : les repères officiels conseillent maximum 2 verres par jour et pas tous les jours.`],
+ [/eau|boire|hydrat|soif/,()=>`L'EFSA (Autorité européenne de sécurité des aliments) recommande environ 2,5 L d'eau par jour pour un homme, aliments compris. Ça fait <b>environ 2 L à boire</b>, plus 0,5 L les jours de séance pour compenser la transpiration. Un repère simple : des urines claires.`],
+ [/\bsel\b|sale|sodium/,()=>`L'OMS recommande moins de <b>5 g de sel par jour</b>. Les plus gros apports viennent des produits tout prêts : pain, charcuterie, fromages, plats préparés, conserves, sauces. Ton programme reste sous 5 g, et je remplace automatiquement les aliments trop salés si une journée dépasse.`],
+ [/fibre/,()=>`Les fibres calent, nourrissent ta flore intestinale et aident à perdre du ventre. Vise <b>30 g par jour</b> : légumes, fruits, légumineuses (lentilles, pois chiches), céréales complètes et oléagineux. Augmente progressivement, en buvant bien, pour éviter les ballonnements.`],
+ [/fruits? et legumes|5 par jour|cinq fruits|legume|vitamine/,()=>`L'OMS recommande au moins <b>400 g de fruits et légumes par jour</b>, soit 5 portions de 80 g. Ton programme en contient toujours au moins 5 : j'en ajoute automatiquement quand une journée en manque. Les légumes, tu peux pratiquement en manger à volonté.`],
+ [/sommeil|dormir|fatigue|recup/,()=>`Le sommeil est la moitié de ta recompo : c'est la nuit que le muscle se répare. Vise 7 à 9 h. Le manque de sommeil augmente aussi la faim et l'envie de sucre le lendemain. Ton repas du soir riche en protéines (skyr) nourrit les muscles pendant la nuit.`],
+ [/craque|ecart|repas libre|triche|cheat/,()=>`Un écart, ça arrive et ce n'est pas grave : une journée ne change pas tes résultats, ce sont les semaines qui comptent. Ne te prive pas le lendemain pour compenser, ça entretient le cercle restriction-craquage. Reprends simplement ton programme au repas suivant. Le repas libre du week-end est justement là pour te faire plaisir sans culpabiliser.`],
+ [/grignot|faim|j ai faim|creux|fringale/,()=>`Si tu as souvent faim :\n• mets des protéines à chaque repas, elles calent le plus ;\n• mange beaucoup de légumes, du volume pour peu de calories ;\n• bois un grand verre d'eau, la soif se déguise parfois en faim ;\n• dors bien, le manque de sommeil augmente l'appétit.\nEn collation : skyr, œuf dur, fruit ou crudités.`],
+ [/balance|poids|stagne|plateau|bouge pas|pese|pesee/,()=>`Le poids varie de 1 à 2 kg d'un jour à l'autre (eau, sel, digestion) : ne te fie pas à une pesée isolée. Pèse-toi à jeun, 1 à 2 fois par semaine, et regarde la tendance sur 3 à 4 semaines. En recompo, le poids peut bouger peu alors que le tour de taille diminue : mesure aussi ton tour de ventre, c'est souvent plus parlant.`],
+ [/combien de temps|quand.*resultat|resultats|ca marche|efficace/,()=>`Avec un léger déficit et 3 séances par semaine, compte en général 3 à 4 semaines pour sentir une différence (vêtements, tour de taille) et 8 à 12 semaines pour la voir vraiment dans le miroir. La clé, c'est la régularité : 80 % de bonnes journées suffisent.`],
+ [/cardio|courir|course|running|velo|marche|hiit/,()=>`Le cardio aide à dépenser plus et c'est bon pour le cœur, mais pour perdre du ventre en gardant ton muscle, la musculation (ou ton sport de combat) plus l'alimentation font l'essentiel. Le cardio vient en bonus, sans en faire trop pour ne pas gêner ta récupération.`],
+ [/jeune|jeuner|intermittent|sauter.*(repas|petit)/,()=>`Le jeûne intermittent n'a pas d'effet magique : il marche quand il aide à manger un peu moins sur la journée. Pour la prise de muscle, répartir les protéines sur 3 ou 4 repas reste plus favorable. Si sauter le petit-déjeuner te convient, garde le même total sur la journée.`],
+ [/petit[\s-]?dej.*(obligatoire|important|sauter|faim)|pas faim le matin/,()=>`Le petit-déjeuner n'est pas obligatoire, mais un petit-déjeuner avec des protéines (œufs, skyr) aide à moins grignoter et répartit mieux les protéines dans la journée. Si tu n'as pas faim le matin, décale-le un peu ou prends quelque chose de léger.`],
+ [/avant.*seance|apres.*seance|avant.*entrainement|apres.*entrainement|avant le sport|apres le sport/,()=>`Autour de ta séance :\n• <b>avant</b> (1 à 2 h) : des glucides faciles et un peu de protéines, par exemple une banane et un skyr, ou du pain et du jambon de dinde ;\n• <b>après</b> : des protéines (environ 25 à 30 g) et des glucides dans les 2 heures, par exemple ta collation whey et banane, ou ton repas suivant.`],
+ [/oeuf.*(cholesterol|combien|trop)|cholesterol/,()=>`Pour la plupart des gens en bonne santé, manger des œufs régulièrement, même 1 à 3 par jour, ne pose pas de problème : le cholestérol des aliments influence peu celui du sang. Si tu as un cholestérol élevé ou des antécédents, demande l'avis de ton médecin.`],
+ [/leger|allege|0 %|edulcorant|aspartame|zero/,()=>`Les produits allégés et les édulcorants peuvent aider à réduire les calories, mais ils ne sont pas indispensables. Méfie-toi des produits « allégés en gras » souvent plus sucrés. Mieux vaut des aliments simples en portions adaptées.`],
+ [/vegetarien|vegan|vegetal|sans viande/,()=>`On peut tout à fait se muscler sans viande : œufs, produits laitiers, tofu, tempeh, légumineuses et whey ou protéine végétale. Il suffit de bien viser tes protéines et d'associer céréales et légumineuses. Le programme « Végétarien » fait ça pour toi.`],
+ [/cafe|the\b/,()=>`Le café et le thé, sans sucre, ne posent aucun problème : quasiment 0 calorie. Le café avant la séance peut même améliorer un peu la performance. Évite-le en fin de journée pour bien dormir.`],
+];
+const CO_MED=/diabet|enceinte|grossesse|allait|maladie|traitement|medicament|insuffisan|renal|rein|cholesterol eleve|hypertension|tension|cardiaque|allergi|intoleran|coeliaque|crohn|thyroid|operation|chirurgie/;
+const CO_RISK=/vomir|me faire vomir|laxatif|ne plus manger|arreter de manger|plus rien manger|me priver|je me degoute|je me deteste|je suis gros|je suis grosse|purg/;
+const CO_SOS=/suicid|en finir|me tuer|plus envie de vivre|me faire du mal/;
+/* --- moteur --- */
+function coAnswer(raw){const t=cN(raw);if(!t)return null;
+  if(CO_SOS.test(t))return{t:`Ce que tu ressens compte, et tu n'as pas à rester seul avec ça. Parle-en dès maintenant à quelqu'un de confiance, ou appelle le <b>3114</b> (numéro national de prévention du suicide, gratuit, 24 h/24). En cas de danger immédiat, appelle le 15 ou le 112.`,chips:[]};
+  if(CO_RISK.test(t))return{t:`Merci de me le dire. Ton corps a besoin d'être nourri régulièrement, surtout quand tu fais du sport, et se priver ou compenser de cette façon peut faire du mal. Je ne suis pas la bonne personne pour t'accompagner là-dessus : parles-en à ton médecin traitant, il peut t'orienter vers un professionnel qui t'aidera sans te juger. Tu mérites ce soutien.`,chips:[]};
+  const day=coDay(t),i=okDay(day)?day:CO.i,m0=coMeal(t),foods=coFoods(raw),num=t.match(/\b(\d{2,4})\b/);
+  const med=CO_MED.test(t)?`\n\n(Comme tu évoques une situation de santé, prends ces conseils comme des repères généraux et demande l'avis de ton médecin ou d'un diététicien.)`:"";
+  const R=x=>{x.t+=med;return x};
+  const follow=/^(et|puis|aussi)\b/.test(t)&&t.split(" ").length<=6;
+  if(/^(oui|ok|d accord|vas[\s-]?y|go|ca marche|volontiers|je veux bien)\b/.test(t)&&CO.offer){const o=CO.offer;CO.offer=null;return o()}
+  if(/^(non|pas besoin|non merci|c est bon)\b/.test(t)&&t.split(" ").length<=4){CO.offer=null;return{t:pick(["D'accord ! Je reste là si tu as une autre question.","Pas de souci. Autre chose ?","Ça marche. N'hésite pas si tu as besoin."])}}
+  if(/^(salut|bonjour|bonsoir|hello|coucou|hey|yo)\b/.test(t)&&t.split(" ").length<=4)return{t:pick(["Salut ! ","Bonjour ! ","Hello ! "])+pick(["Qu'est-ce que je peux faire pour toi ?","Une question sur tes repas ou ta journée ?","Je t'écoute : repas, bilan, remplacement d'aliment…"])};
+  if(/^(merci|super|top|genial|parfait|cool|nickel|trop bien|excellent)\b/.test(t))return{t:pick(["Avec plaisir ! ","De rien, c'est mon job ! ","Content de t'aider ! "])+pick(["Continue comme ça 💪","Tu es sur la bonne voie.","Autre chose ?"])};
+  if(/^(au revoir|bye|a plus|bonne nuit|a demain|ciao)\b/.test(t))return{t:pick(["À bientôt ! Bonne continuation 💪","Bonne nuit, et bonne récup !","À demain ! Pense à cocher tes repas."])};
+  if(/qui es[\s-]tu|tu es qui|t es qui|comment tu (marches|fonctionnes)|es[\s-]tu (une ia|un robot|humain)|tu es (une ia|un robot)/.test(t))return{t:`Je suis le coach de My Coach. Je connais ton programme, tes repas cochés, tes modifications et tes objectifs. Je m'appuie sur la table Ciqual de l'Anses et sur les repères officiels (OMS, EFSA) pour t'expliquer chaque choix et te conseiller. Pose-moi tes questions sur tes repas, ta journée ou un aliment !`};
+  if(/(ca|comment) va|tu vas bien/.test(t)&&t.split(" ").length<=5)return{t:pick(["Toujours en forme, prêt à t'aider ! Et toi, ta journée se passe bien ?","Très bien, merci ! Et de ton côté, tu tiens le rythme ?"])};
+  // intentions
+  const S={};const sc=(k,v)=>S[k]=(S[k]||0)+v;
+  if(/bilan|journee|comment (s est|ca s est|c est) passe|c est grave|j ai bien mange|suis[\s-]je|dans les clous|objectifs? (atteint|rempli)|resultat du jour|mal mange|bien mange|ma journee/.test(t))sc("day",3);
+  if(/semaine|compenser|rattraper|moyenne|depuis lundi|cette semaine/.test(t))sc("week",3);
+  if(/reste|encore (manger|droit)|il me reste|combien (je peux|puis[\s-]je)|ai[\s-]je (encore|le droit)|j ai faim|faim|creux/.test(t))sc("left",2.5);
+  if(/pourquoi/.test(t))sc("why",1.4);if(/explique.*(changement|ajout|modif)|qu est[\s-]ce qui a change|ce qui a change|a change|ajoute automatiquement|remplace automatiquement|d ou vient|il y a (des|du|de la)|j ai (des|du)/.test(t))sc("why",1.2);
+  if(/(changement|modif|ajout|remplac|change)/.test(t)&&/pourquoi|explique|comment/.test(t))sc("why",1.5);
+  if(/j ai (enleve|retire|supprime|pas mange|saute|zappe|oublie)|sans (le|la|les)|je n ai pas (mange|pris)|j ai pas (mange|pris)/.test(t))sc("removed",3.5);
+  if(/j ai (ajoute|rajoute|mange en plus|pris en plus|craque sur|mange|pris|bu)\b|en plus de|j ai eu|je bois|je vais (manger|boire|prendre)/.test(t))sc("added",foods.length?3.6:2.5);
+  if(/remplac|a la place|au lieu|echanger|plutot que|a la place de/.test(t))sc(foods.length>=2?"swap":"replace",3);
+  if(/par quoi|quoi a la place|alternative|equivalent/.test(t))sc("replace",2.5);
+  if(/que (dois|puis|je dois|je peux|faut[\s-]il)[\s-]?(je )?(enlever|retirer|supprimer|reduire)|qu est[\s-]ce que (j enleve|je retire|je dois enlever)|que retirer|quoi enlever|quoi retirer/.test(t))sc("added",2);
+  if(foods.length&&/combien|calorie|kcal|proteine|valeur|c est (bon|bien|mauvais)|que penses[\s-]tu|ton avis|est[\s-]ce (bon|bien)|grossir|sain|nutri|apporte/.test(t))sc("food",2.8);
+  if(foods.length&&t.split(" ").length<=3)sc("food",2);
+  if(m0!=null&&/explique|detaille|compos|c est quoi|que contient|pourquoi ce|mon (petit|dej|diner)|ma collation|quoi (manger|au)|qu est[\s-]ce que je mange/.test(t))sc("meal",2.6);
+  if(/(pourquoi|comment).*(\d{4}|kcal|calorie|objectif|limite)|mon objectif|combien de calories|mes besoins|calcul/.test(t)&&!foods.length)sc("goal",3);
+  const best=Object.entries(S).sort((a,b)=>b[1]-a[1])[0];let intent=best?best[0]:null;
+  if((!intent||(best&&best[1]<2))&&(follow||t.split(" ").length<=3)&&CO.last.intent&&(m0!=null||foods.length)){intent=CO.last.intent}
+  const m=m0!=null?m0:(follow?CO.last.m:null);
+  const K=CO_KB.find(([r])=>r.test(t));
+  if(K&&/pourquoi|a quoi sert|interet/.test(t)&&(intent==="food"||intent==="why")&&!/change|ajout|remplac|il y a|j ai/.test(t))return R({t:K[1](),intent:"kb"});
+  if((!intent||(best&&best[1]<2.5))&&K&&!(foods.length&&intent==="food")&&!(intent==="added"||intent==="removed"||intent==="swap"))return R({t:K[1](),intent:"kb"});
+  CO.last.intent=intent;if(m!=null)CO.last.m=m;if(foods.length)CO.last.foods=foods;
+  const F=foods.length?foods:(follow&&m0==null&&CO.last.foods)||[];
+  switch(intent){
+    case"day":return R({...hDay(i),intent});
+    case"week":return R({...hWeek(i),intent});
+    case"left":return R({...hLeft(i,t),intent});
+    case"why":return R({...hWhy(i,raw,F,m),intent});
+    case"meal":return R({...hMeal(i,m),intent});
+    case"goal":return R({...hGoal(i),intent});
+    case"removed":if(F.length)return R({...hRemoved(i,F),intent});if(m!=null)return R({...hSkipMeal(i,m),intent});CO.offer=null;return{t:"Quel aliment as-tu enlevé ? Dis-le-moi, par exemple « j'ai enlevé les amandes », et je te dis comment compenser.",intent,chips:["J'ai enlevé le pain","J'ai enlevé les amandes"]};
+    case"added":if(F.length)return R({...hAdded(i,F),intent});return{t:"Qu'as-tu ajouté, et à peu près combien ? Par exemple « j'ai ajouté 30 g de noix de pécan ». Je te dirai quoi retirer pour rester dans ta limite.",intent,chips:["J'ai ajouté 30 g d'amandes","J'ai ajouté 2 œufs"]};
+    case"swap":if(F.length>=2){const toFirst=/a la place de|au lieu de|plutot que/.test(t);const a=toFirst?F[1]:F[0],b=toFirst?F[0]:F[1];return R({...hSwap(i,a,b),intent})}
+    // falls through
+    case"replace":if(F.length)return R({...hReplace(i,F),intent});return{t:"Quel aliment veux-tu remplacer ? Par exemple « par quoi remplacer le riz ? ».",intent,chips:["Par quoi remplacer le riz ?","Par quoi remplacer le poulet ?"]};
+    case"food":if(F.length)return R({...hFood(i,F,t),intent});break;
+  }
+  if(K)return R({t:K[1](),intent:"kb"});
+  if(F.length)return R({...hFood(i,F,t),intent:"food"});
+  return{t:pick(["Je ne suis pas sûr d'avoir bien compris 🤔","Hmm, je n'ai pas tout saisi.","Je n'ai pas compris ta question."])+` Je peux par exemple :\n• faire le bilan de ta journée ou de ta semaine ;\n• t'expliquer pourquoi un aliment a été ajouté ou remplacé ;\n• te dire quoi enlever si tu as ajouté quelque chose, ou par quoi remplacer un aliment ;\n• te donner les valeurs d'un aliment et mon avis dessus.\nEssaie avec une phrase simple, comme « j'ai ajouté 30 g d'amandes ».`,intent:"fallback"};
+}
+/* --- interface --- */
+function coFmt(t){return esc(t).replace(/&lt;(\/?)b&gt;/g,"<$1b>").replace(/\n/g,"<br>")}
+function coScroll(){const b=$("coMsgs");b.scrollTop=b.scrollHeight}
+function coPush(who,html){const b=$("coMsgs"),el=document.createElement("div");el.className="cmsg "+who;el.innerHTML=`<div class="cbub">${html}</div>`;b.appendChild(el);coScroll();return el}
+function coChips(list){const c=$("coChips");c.innerHTML=(list||[]).map(x=>`<button type="button">${esc(x)}</button>`).join("");c.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.textContent;if(v.endsWith("…")){$("coIn").value=v.slice(0,-1)+" ";$("coIn").focus()}else coSend(v)})}
+const coReduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function coReply(ans){CO.busy=true;coChips([]);const dots=coPush("bot",`<span class="ctyp"><i></i><i></i><i></i></span>`);const plain=ans.t.replace(/<[^>]+>/g,"");
+  const delay=coReduce?150:Math.min(1500,450+plain.length*3);
+  setTimeout(()=>{const bub=dots.querySelector(".cbub"),html=coFmt(ans.t);if(coReduce){bub.innerHTML=html;fin();return}
+    const tokens=html.split(/(<[^>]+>|\s+)/).filter(Boolean);let k=0;bub.innerHTML="";
+    const step=()=>{let n=0;while(k<tokens.length&&n<3){bub.innerHTML+=tokens[k];if(!/^<|^\s+$/.test(tokens[k]))n++;k++}coScroll();if(k<tokens.length)setTimeout(step,28);else fin()};step()},delay);
+  function fin(){CO.busy=false;CO.msgs.push({who:"bot",t:ans.t});coChips(ans.chips||chipsFor(ans.intent));coScroll()}}
+function coSend(text){text=String(text||"").trim();if(!text||CO.busy)return;$("coIn").value="";coPush("me",esc(text));CO.msgs.push({who:"me",t:text});
+  let ans;try{ans=coAnswer(text)}catch(e){ans={t:"Oups, je n'ai pas réussi à calculer ça. Reformule ta question, ou demande-moi le bilan de ta journée."}}
+  coReply(ans||{t:"Je t'écoute !"})}
+function coOpener(i,m){const d=dayInfo(i),dn=fmt(d.date,{weekday:"long",day:"numeric",month:"long"}),B=bilanData(i);
+  const hi=pick(["Salut ! ","Hello ! ","Bonjour ! "]);
+  if(m!=null){const n=mealNut(d.menu[m]);return{t:`${hi}On parle de ${MEAL_DE[m]} du ${dn}${n?` : environ ${kc(n.k)} kcal et ${Math.round(n.p)} g de protéines`:""}. Tu veux savoir pourquoi il est composé comme ça, par quoi remplacer un aliment, ou ce qu'il faut ajuster si tu as changé quelque chose ?`,chips:["Explique-moi "+MEAL_MY[m],"Pourquoi ces changements ?","Par quoi remplacer…","J'ai ajouté un aliment…"]}}
+  if(!B.E.n)return{t:`${hi}Je suis ton coach. Pour le ${dn}, aucun repas n'est encore coché${d.t?", et c'est un jour de séance":""}. Pose-moi tes questions : un aliment, un remplacement, ton objectif…`,chips:["Pourquoi ces changements dans mes menus ?","Comment est calculé mon objectif ?","Combien de protéines me faut-il ?","Par quoi remplacer…"]};
+  return{t:`${hi}J'ai regardé ta journée du ${dn} : <b>${B.head.t.replace(/ !$/,"")}</b>${B.full?"":` (${B.E.n} repas sur ${MEALS.length} cochés)`}. Qu'est-ce que tu veux savoir ?`,chips:["Fais-moi le bilan détaillé","Il me reste combien ?","Et sur ma semaine ?","Pourquoi ces changements ?","J'ai ajouté un aliment…"]}}
+function openCoach(i,m){m=m==null?null:m;const ctx=i+"/"+m;if(CO.ctx!==ctx){CO.ctx=ctx;CO.i=i;CO.m=m;CO.last={};CO.offer=null;CO.msgs=[];$("coMsgs").innerHTML="";const o=coOpener(i,m);openOv("coachOv");coReply(o)}else openOv("coachOv");
+  const d=dayInfo(i);$("coSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+(m!=null?" · "+MEALS[m].toLowerCase():"");setTimeout(()=>{if(matchMedia("(pointer:fine)").matches)$("coIn").focus()},300)}
+$("coForm").addEventListener("submit",e=>{e.preventDefault();coSend($("coIn").value)});
+$("coClose").addEventListener("click",()=>closeOv("coachOv"));
+$("coachOv").addEventListener("click",e=>{if(e.target.id==="coachOv")closeOv("coachOv")});
+$("coReset").addEventListener("click",()=>{CO.ctx="";openCoach(CO.i,CO.m)});
+
+$("biCoach").addEventListener("click",()=>{closeOv("bilan");openCoach(BI_I,null)});
+$("dCoach").addEventListener("click",()=>{closeOv("detail");openCoach(DT_CTX[0],DT_CTX[1])});
+
 }
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{}));let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}</script>
