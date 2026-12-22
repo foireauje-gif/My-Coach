@@ -259,7 +259,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 37</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 38</span></span></footer>
 </div></main>
 
 <style>
@@ -511,7 +511,7 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .ivadds{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ivadds:empty{display:none}
 .ivadds li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:light-dark(#eef6f4,#16302b)}
 .ivadds li b{display:block;font-size:14.5px}.ivadds li small{color:var(--mut)}.ivadds li button{width:36px;min-height:36px;padding:0;flex:none}
-.fprow{display:flex;gap:8px}.fprow .photob{flex:1}.fpok{min-height:52px;padding:0 20px}.fpok:disabled{opacity:.45}
+.fprow{display:flex;flex-wrap:wrap;gap:8px}.fprow .photob{flex:1 1 140px;font-size:13.5px;min-height:46px}.fprow .fpok{flex:1 1 100%}.lblf.pl{display:grid;gap:10px;margin-top:10px}.lblf.pl .photob.big{min-height:56px}.fprow .photob{flex:1}.fpok{min-height:52px;padding:0 20px}.fpok:disabled{opacity:.45}
 .ivvalid{min-height:52px;font-size:16.5px;position:sticky;bottom:0;box-shadow:0 -6px 16px rgba(0,0,0,.08)}.ivvalid:disabled{opacity:.45}
 .ivhint{margin:0;color:var(--mut);font-size:14px}
 .itact{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:6px}
@@ -1816,7 +1816,7 @@ const norm2=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").r
 /* sélecteur d'aliment : saisie, nombre ou poids, scan ; confirm = bouton de validation */
 function foodPicker(box,onItem,ph,confirm,onPreview){
   const id="fp"+Math.random().toString(36).slice(2,7);
-  box.innerHTML=`<input id="${id}i" class="ivin" autocomplete="off" placeholder="${ph||"Tape un aliment : œuf, poulet, skyr…"}" aria-label="Aliment"><div class="ivsug" id="${id}s"></div><div id="${id}q"></div><div class="fprow"><button class="photob" id="${id}c">📷 Scanner</button>${confirm?`<button class="danger fpok" id="${id}k" disabled>${confirm}</button>`:""}</div>`;
+  box.innerHTML=`<input id="${id}i" class="ivin" autocomplete="off" placeholder="${ph||"Tape un aliment : œuf, poulet, skyr…"}" aria-label="Aliment"><div class="ivsug" id="${id}s"></div><div id="${id}q"></div><div class="fprow"><button class="photob" id="${id}c">▥ Scanner le code-barres</button><button class="photob" id="${id}l">📷 Photo de l'étiquette</button>${confirm?`<button class="danger fpok" id="${id}k" disabled>${confirm}</button>`:""}</div>`;
   const inp=$(id+"i"),sg=$(id+"s"),qb=$(id+"q"),ok=confirm?$(id+"k"):null;let cur=null;
   const emit=it=>{cur=it;if(ok){ok.disabled=false;if(onPreview)onPreview(it)}else onItem(it)};
   if(ok)ok.onclick=()=>{if(cur)onItem(cur)};
@@ -1833,6 +1833,21 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
     sg.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>pickGen(b.dataset.gk,b.textContent))};
   inp.onkeydown=e=>{if(e.key==="Enter"){const b=sg.querySelector("[data-gk]");if(b)b.click()}};
   $(id+"c").onclick=()=>openScan(p=>pickProd(p));
+  $(id+"l").onclick=()=>{sg.innerHTML="";if(ok)ok.disabled=true;cur=null;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides (g)"],["f","Fibres (g)"],["se","Sel (g)"]];
+    qb.innerHTML=`<div class="lblf pl"><div class="pkg">Nouveau produit · valeurs pour 100 g</div>
+      <label class="ecday">Nom du produit<input id="${id}n" autocomplete="off" placeholder="Ex. Galettes de maïs Bjorg" value="${esc(inp.value.trim())}"></label>
+      <label class="photob big"><input id="${id}f" type="file" accept="image/*" capture="environment" hidden><span>📷 Photographier le tableau nutritionnel</span></label>
+      <p class="scmsg" id="${id}m">Prends le tableau bien à plat, net et éclairé. Tu peux aussi saisir les valeurs à la main.</p>
+      <div class="lfg">${F.map(([k,lab])=>`<label class="ecday">${lab}<input data-lv="${k}" type="number" inputmode="decimal" step="0.1" min="0"></label>`).join("")}</div>
+      <button class="danger" id="${id}u">Utiliser ce produit</button></div>`;
+    const msg=$(id+"m"),val=k=>{const v=parseFloat(String(qb.querySelector(`[data-lv="${k}"]`).value).replace(",","."));return isNaN(v)?null:v};
+    $(id+"f").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;msg.textContent="Lecture de l'étiquette… (la première fois, l'outil se télécharge)";
+      try{const o=parseLabel(await readLabel(file,p=>msg.textContent="Lecture de l'étiquette… "+p+" %"));let c=0;F.forEach(([k])=>{if(o[k]!=null){qb.querySelector(`[data-lv="${k}"]`).value=o[k];c++}});
+        msg.textContent=c?`${c} valeur${c>1?"s":""} lue${c>1?"s":""} sur la photo : vérifie-les et corrige si besoin.`:"Je n'ai pas réussi à lire les valeurs : reprends la photo bien à plat et nette, ou saisis-les à la main."}
+      catch(err){msg.textContent="La lecture de photo n'est pas disponible ici : saisis les valeurs à la main."}};
+    $(id+"u").onclick=()=>{const nm=$(id+"n").value.trim(),k=val("k");if(!nm){msg.textContent="Indique le nom du produit.";$(id+"n").focus();return}if(k==null){msg.textContent="Indique au moins l'énergie en kcal.";return}
+      const v=[k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0];pickProd({code:"lbl:"+Date.now().toString(36),name:nm,v,g:100})};
+    setTimeout(()=>$(id+"n").focus(),50)};
   setTimeout(()=>inp.focus(),50);
 }
 function openItem(i,m,ref){
