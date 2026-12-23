@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 53</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 54</span></span></footer>
 </div></main>
 
 <style>
@@ -456,6 +456,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .pb i{position:relative;display:block;width:100%;max-width:22px;height:38px;background:light-dark(#eef2f1,#22302f);border-radius:5px;overflow:hidden}
 .pb i u{position:absolute;left:0;right:0;bottom:0;border-radius:5px;background:#e11d48}.pb.lo i u{background:#f59e0b}.pb.sn i u{background:light-dark(#f4a3b5,#8a3247)}
 .pb i b{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed light-dark(#0f172a66,#ffffff88)}.pb.sn i b{display:none}
+.drynote{background:light-dark(#fff7e6,#3a2a10);color:light-dark(#7c3d00,#fcd34d);border-radius:10px;padding:8px 10px;margin-top:8px}
 .pb small{font-size:9px;letter-spacing:-.2px;color:var(--mut);font-weight:700;white-space:nowrap}.kv-p b{color:#be123c}.kv-p em u{background:#e11d48}
 .ecday{display:grid;gap:4px;font-size:13.5px;color:var(--mut);margin-top:12px}
 .ecday select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);font-size:16px;color:var(--ink)}
@@ -1102,7 +1103,7 @@ function fill5(menu,i,skip){const key=menu.join("|")+"#"+i+"#"+(st.dislikes||[])
   for(const [m,c] of skip?[...plan,[3,"v"],[1,"f"],[4,"v"],[0,"f"]]:plan){if(flOf(out)>=5)break;if(!out[m]||/^Repas libre/i.test(out[m])||(skip&&skip(m)))continue;const L=c==="f"?F:V;if(!L.length)continue;const it=L[(i+k++)%L.length][1];out[m]=out[m].replace(/\s*$/,"")+", "+it}
   const add=[];out.forEach((t,m)=>{if(t!==menu[m])add.push({m,it:splitParts(t).slice(splitParts(menu[m]).length).join(", ")})});out.__added=add;F5C.set(key,out);return out}
 const SALT_RULES=[
-  [/blé cuit/,p=>!/sachet/.test(p.toLowerCase())?null:(()=>{const g=(p.match(/(\d+)\s?g\b/)||[])[1]||250;return g+" g de blé à cuire sans sel ajouté"})()],
+  [/blé cuit/,p=>!/sachet/.test(p.toLowerCase())?null:(()=>{const g=(p.match(/(\d+)\s?g\b/)||[])[1]||250;return g+" g de blé cuit maison sans sel ajouté (poids cuit)"})()],
   [/jambon/,(p,dis)=>{const n=+((p.match(/^(\d+|½)/)||[])[1]==="½"?.5:(p.match(/^(\d+)/)||[])[1]||2);return Math.round(n*50)+" g de filet de "+(dis.has("dinde")?"poulet":"dinde")}],
   [/knacki|saucisse|lardons|chorizo|saucisson|rillettes|pâté/,(p,dis)=>"100 g de filet de "+(dis.has("dinde")?"poulet":"dinde")],
   [/crevettes/,p=>p.replace(/crevettes( cuites| décortiquées)*/,"poisson blanc")],
@@ -2058,7 +2059,9 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
       qty(label,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,cnt?countText(gk,q):q+" g",(d,set)=>{if(set)q=set;else if(cnt){const s0=gk==="avocat"?.5:1;q=Math.max(s0,Math.min(6,q+d*s0))}else q=Math.max(10,Math.min(800,q+d*10));draw()},!cnt,q);emit(it)};
     draw()};
   const pickProd=p=>{inp.value=p.name;sg.innerHTML="";let q=p.g||100;
-    const draw=()=>{const it={...p,g:q,t:undefined},n=itemNut(it);qty(p.name,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);emit(it)};draw()};
+    const dry=/bl[eé]|\briz\b|p[aâ]tes|quinoa|semoule|boulgour|lentille|pois chiche|haricot|flocon|avoine|couscous|polenta|ebly/i.test(p.name)&&p.v&&p.v[0]>=300;
+    const draw=()=>{const it={...p,g:q,t:undefined},n=itemNut(it);qty(p.name,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
+      if(dry)qb.insertAdjacentHTML("beforeend",`<p class="scmsg drynote">⚠ Ces valeurs (${Math.round(p.v[0])} kcal pour 100 g) sont celles du produit <b>sec</b>. Indique le poids <b>avant cuisson</b> : environ ${Math.round(q/2.5/5)*5} g sec pour ${q} g cuits.</p>`);emit(it)};draw()};
   inp.oninput=()=>{const v=norm2(inp.value.trim());if(!v){sg.innerHTML="";return}const l=GEN.filter(([,n])=>norm2(n).includes(v)).sort((a,b)=>norm2(a[1]).indexOf(v)-norm2(b[1]).indexOf(v)).slice(0,8);
     sg.innerHTML=l.length?l.map(([k,n])=>`<button data-gk="${k}">${esc(n)}</button>`).join(""):`<p class="scmsg">Aucun aliment trouvé : essaie un autre mot, ou scanne le produit.</p>`;
     sg.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>pickGen(b.dataset.gk,b.textContent))};
