@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 54</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 55</span></span></footer>
 </div></main>
 
 <style>
@@ -307,7 +307,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
     <ul class="foods" id="dFoods"></ul>
     <div id="dMods"></div>
     <div id="dNut"></div>
-    <div class="tip" id="dTip"></div>
+    <div id="dBad"></div><div class="tip" id="dTip"></div>
     <button class="coachb" id="dCoach"><span>💬</span><b>Une question sur ce repas ?</b><small>Demande au coach</small></button>
     <div class="swap" id="dSwap"></div>
   </div>
@@ -456,6 +456,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .pb i{position:relative;display:block;width:100%;max-width:22px;height:38px;background:light-dark(#eef2f1,#22302f);border-radius:5px;overflow:hidden}
 .pb i u{position:absolute;left:0;right:0;bottom:0;border-radius:5px;background:#e11d48}.pb.lo i u{background:#f59e0b}.pb.sn i u{background:light-dark(#f4a3b5,#8a3247)}
 .pb i b{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed light-dark(#0f172a66,#ffffff88)}.pb.sn i b{display:none}
+.mwarn{display:block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:800;color:light-dark(#9a4a00,#fcd34d)}.pbad{border:1px solid light-dark(#f8d49a,#6b4a12);background:light-dark(#fff7e6,#3a2a10);border-radius:14px;padding:12px;margin:12px 0;display:grid;gap:10px}.pbad p{margin:0;font-size:14px;line-height:1.4}
 .drynote{background:light-dark(#fff7e6,#3a2a10);color:light-dark(#7c3d00,#fcd34d);border-radius:10px;padding:8px 10px;margin-top:8px}
 .pb small{font-size:9px;letter-spacing:-.2px;color:var(--mut);font-weight:700;white-space:nowrap}.kv-p b{color:#be123c}.kv-p em u{background:#e11d48}
 .ecday{display:grid;gap:4px;font-size:13.5px;color:var(--mut);margin-top:12px}
@@ -765,6 +766,10 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
     <button class="coachb" id="biCoach"><span>💬</span><b>Discuter avec le coach</b><small>Pose tes questions sur ta journée</small></button>
   </div>
 </div>
+<div class="ov" id="pfOv" role="dialog" aria-modal="true" aria-labelledby="pfTitle">
+  <div class="sheet"><div class="sh"><div><h3 id="pfTitle">Corriger un produit</h3><p id="pfSub"></p></div><button id="pfClose" aria-label="Fermer">×</button></div>
+  <div class="pkb" id="pfBody"></div></div>
+</div>
 <div class="ov" id="coachOv" role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="sheet cchat">
     <div class="sh"><div class="cid"><span class="cav" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span><div><h3 id="coTitle">Ton coach</h3><p id="coSub"></p></div></div><div class="crow"><button id="coReset" class="cbt" aria-label="Nouvelle conversation" title="Nouvelle conversation">↺</button><button id="coClose" aria-label="Fermer">×</button></div></div>
@@ -1030,7 +1035,7 @@ function verdict(id,pk){
   if(INTEGR.includes(f.c)||f.c==="oeuf")return{v:"ok",r:"Adapté : intégré à tes menus."};
   return{v:"ok",r:"Adapté : tu peux en manger dans les quantités prévues par les menus."};
 }
-const splitParts=t=>t.split(/,\s*(?![^()]*\))/).map(p=>p.trim()).filter(Boolean);
+const splitParts=t=>t.split(/,(?!\d)\s*(?![^()]*\))/).map(p=>p.trim()).filter(Boolean);
 function detect(p){const q=p.toLowerCase();if(SKIP.test(q))return null;for(const f of CATALOG)if(f.re&&f.re.test(q))return f;return null}
 const grp=c=>c;
 function r5(v){return v>=100?Math.round(v/10)*10:Math.max(5,Math.round(v/5)*5)}
@@ -1078,6 +1083,11 @@ function gramsOf(p,k){
   if(NUTVEG.has(k))return 150;
   return unit||100;
 }
+function vCalc(v){return 4*(v[1]||0)+4*(v[2]||0)+9*(v[3]||0)+2*(v[4]||0)}
+function fixV(v){v=v.slice();const c=vCalc(v);if(c>20&&v[0]>c*1.6&&Math.abs(v[0]/4.184-c)/c<.3)v[0]=Math.round(v[0]/4.184);return v}
+function vBad(v){if(!v)return null;const c=vCalc(v),mac=(v[1]||0)+(v[2]||0)+(v[3]||0);if(v[0]>900)return"kcal";if(mac===0&&v[0]>60)return"incomplet";if(c>20&&(v[0]>c*1.5+40||v[0]<c*.6-40))return"incoherent";return null}
+function fixProducts(){let ch=0;Object.values(st.products||{}).forEach(p=>{if(!p.v)return;const nv=fixV(p.v);if(nv[0]!==p.v[0]){p.v=nv;ch=1}});return ch}
+function mealBadProds(txt){const PR=st.products||{},out=[];splitParts(txt).forEach(p=>{const pm=p.match(/^(\d+) g (?:de |d')(.+)$/);if(!pm)return;const e=Object.entries(PR).find(([,x])=>x.n===pm[2]);if(e&&vBad(e[1].v))out.push({c:e[0],n:e[1].n,why:vBad(e[1].v)})});return out}
 function mealNut(txt){
   if(/^Repas libre/i.test(txt))return null;
   const items=[],tot=new Array(10).fill(0);let miss=[];
@@ -1459,7 +1469,7 @@ function renderWeek(){
   $("navTitle").textContent="Semaine "+(week+1);
   $("days").innerHTML=Array.from({length:7},(_,k)=>{
     const i=s+k,d=dayInfo(i);
-    return `<article class="day${d.t?" t":""}${i===ti?" today":""}${isFold(i)?" fold":""}" data-day="${i}"><div class="dh" data-fold="${i}"><button class="dfold" data-fold="${i}" aria-expanded="${!isFold(i)}" aria-label="Replier ou déplier la journée"><i aria-hidden="true">▾</i></button><h3>${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</h3><span class="dsum">${(()=>{const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0);return n===MEALS.length?"✓ 5/5":n+"/"+MEALS.length})()}</span><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}<em class="mfait" aria-hidden="true"><i>✓</i>Fait</em></small><span>${esc(txt)}</span><b class="mrib" aria-hidden="true">Mangé</b></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
+    return `<article class="day${d.t?" t":""}${i===ti?" today":""}${isFold(i)?" fold":""}" data-day="${i}"><div class="dh" data-fold="${i}"><button class="dfold" data-fold="${i}" aria-expanded="${!isFold(i)}" aria-label="Replier ou déplier la journée"><i aria-hidden="true">▾</i></button><h3>${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</h3><span class="dsum">${(()=>{const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0);return n===MEALS.length?"✓ 5/5":n+"/"+MEALS.length})()}</span><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}<em class="mfait" aria-hidden="true"><i>✓</i>Fait</em></small><span>${esc(txt)}</span>${mealBadProds(txt).length?`<i class="mwarn">⚠ Valeurs à vérifier : touche le repas</i>`:""}<b class="mrib" aria-hidden="true">Mangé</b></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
   return `<div class="kch"><span class="tag">Total du jour</span>${q.free?`<span class="kfree">+ repas libre</span>`:""}</div>
   <div class="kvals"><div class="kv kv-f"><span><b>${String(Math.round(q.fl*2)/2).replace(".",",")}</b><small>portion${q.fl>=1.5?"s":""} de fruits et légumes</small><span class="oms">Recommandation OMS : au moins 5 par jour</span></span><em class="seg">${[0,1,2,3,4].map(k=>`<u class="${k<fl?"on":""}"></u>`).join("")}</em></div>
   <div class="kv kv-r"><small class="kt">repères du jour</small><ul class="rep">
@@ -1505,13 +1515,28 @@ function countTo(id,to,f){const el=$(id),from=SHOWN[id];if(from===to&&ANIM[id])r
 function openOv(id){lastFocus=document.activeElement;$(id).classList.add("on");const b=$(id).querySelector("button");b&&b.focus()}
 function closeOv(id){$(id).classList.remove("on");lastFocus&&lastFocus.focus&&lastFocus.focus()}
 
+function openProdFix(c,i,m){const p=(st.products||{})[c];if(!p)return;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides (g)"],["f","Fibres (g)"],["se","Sel (g)"]],ix={k:0,p:1,gl:2,l:3,f:4,s:5,se:6};
+  $("pfSub").textContent=p.n;closeOv("detail");
+  $("pfBody").innerHTML=`<div class="lblf pl"><div class="pkg">Valeurs pour 100 g, comme sur l'étiquette</div>
+    <label class="photob big"><input id="pfFile" type="file" accept="image/*" capture="environment" hidden><span>📷 Photographier le tableau nutritionnel</span></label>
+    <p class="scmsg" id="pfMsg">${(p.v[1]+p.v[2]+p.v[3])===0&&p.v[0]>300?`Les ${Math.round(p.v[0])} « kcal » enregistrées ressemblent à des kJ : ça ferait environ <b>${Math.round(p.v[0]/4.184)} kcal</b>. `:""}Corrige les valeurs à la main, ou prends le tableau en photo. Si le produit se cuit (blé, riz, pâtes…), prends les valeurs du produit tel que tu le pèses.</p>
+    <div class="lfg">${F.map(([k,lab])=>`<label class="ecday">${lab}<input data-pf="${k}" type="number" inputmode="decimal" step="0.1" min="0" value="${p.v[ix[k]]||(k==="k"?"":0)}"></label>`).join("")}</div>
+    <button class="danger" id="pfSave">Enregistrer</button></div>`;
+  const msg=$("pfMsg"),val=k=>{const v=parseFloat(String($("pfBody").querySelector(`[data-pf="${k}"]`).value).replace(",","."));return isNaN(v)?null:v};
+  $("pfFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;msg.textContent="Lecture de l'étiquette…";try{const o=parseLabel(await readLabel(file,q=>msg.textContent="Lecture de l'étiquette… "+q+" %"));let n=0;F.forEach(([k])=>{if(o[k]!=null){$("pfBody").querySelector(`[data-pf="${k}"]`).value=o[k];n++}});msg.textContent=n?n+" valeurs lues : vérifie-les puis enregistre.":"Lecture impossible : saisis les valeurs à la main."}catch(err){msg.textContent="Lecture impossible ici : saisis les valeurs à la main."}};
+  $("pfSave").onclick=()=>{const k=val("k");if(k==null){msg.textContent="Indique l'énergie en kcal.";return}let v=fixV([k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0]);const b=vBad(v);
+    if(b&&!$("pfBody").dataset.force){$("pfBody").dataset.force="1";msg.textContent=b==="incomplet"?"Les protéines, glucides et lipides sont à 0 : vérifie-les, ou enregistre à nouveau pour confirmer.":`L'énergie ne colle pas avec les autres valeurs (≈ ${Math.round(vCalc(v))} kcal attendues). Vérifie, ou enregistre à nouveau pour confirmer.`;return}
+    st.products=Object.assign({},st.products);st.products[c]={...p,v};save();closeOv("pfOv");render();if(i!=null)showDetail(i,m)};
+  openOv("pfOv")}
 function showDetail(i,m){
   DT_CTX=[i,m];const d=dayInfo(i),txt=d.menu[m];
   $("dHead").className="sh"+(d.t?" t":"");
   $("dTitle").textContent=MEALS[m];
   $("dSub").textContent=fmt(d.date,{weekday:"long",day:"numeric",month:"long"})+(d.t?" · jour de séance":" · jour de repos");
-  const parts=txt.split(/,\s*(?![^()]*\))/).map(p=>p.trim()).filter(Boolean);
+  const parts=txt.split(/,(?!\d)\s*(?![^()]*\))/).map(p=>p.trim()).filter(Boolean);
   $("dFoods").innerHTML=parts.map(p=>{const q=p.toLowerCase().replace(/\(.*?\)/g,"");const f=FOODS.find(([r])=>r.test(q));return `<li><b>${esc(p.charAt(0).toUpperCase()+p.slice(1))}</b><span>${esc(f?f[2]:"Complète le repas.")}</span></li>`}).join("");
+  const bad=mealBadProds(txt);$("dBad").innerHTML=bad.map(b=>`<div class="pbad"><p><b>⚠ ${esc(b.n)}</b><br>${b.why==="incomplet"?"Les protéines, glucides et lipides de ce produit sont vides : ses calories sont sans doute fausses.":b.why==="kcal"?"Plus de 900 kcal pour 100 g : la valeur est impossible.":"Ses calories ne collent pas avec ses protéines, glucides et lipides."}</p><button class="danger" data-fixp="${esc(b.c)}">Corriger les valeurs</button></div>`).join("");
+  $("dBad").querySelectorAll("[data-fixp]").forEach(x=>x.onclick=()=>openProdFix(x.dataset.fixp,i,m));
   $("dTip").textContent=TIPS[m];
   renderSwap(i,m);
   openOv("detail");
@@ -1620,7 +1645,7 @@ $("gCancel").addEventListener("click",()=>closeOv("goal"));
 $("gApplyTop").addEventListener("click",()=>$("gApply").click());
 $("gClose").addEventListener("click",()=>closeOv("goal"));
 $("goal").addEventListener("click",e=>{if(e.target.id==="goal")closeOv("goal")});
-addEventListener("keydown",e=>{if(e.key==="Escape"){if($("scan").classList.contains("on"))stopCam();["goal","shop","stats","scan","src","mineOv","itemOv","bilan","coachOv"].forEach(closeOv)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("scan").classList.contains("on"))stopCam();["goal","shop","stats","scan","src","mineOv","itemOv","bilan","coachOv","pfOv"].forEach(closeOv)}});
 const RAYONS=["Viandes, poissons, œufs","Produits laitiers","Féculents et pain","Fruits et légumes","Épicerie et divers"];
 const MISC=[[/blé cuit/,"Blé cuit en sachet",2],[/huile d'olive/,"Huile d'olive",4],[/huile de colza/,"Huile de colza",4],[/whey|protéine/,"Protéine en poudre (whey)",4],[/crème high protein/,"Crème High Protein chocolat",1],[/sauce tomate/,"Sauce tomate",4],[/vinaigrette/,"Vinaigrette",4],[/miel/,"Miel",4],[/confiture/,"Confiture",4],[/lait de coco/,"Lait de coco léger",4],[/beurre de cacahuète/,"Beurre de cacahuète",4],[/galettes de riz/,"Galettes de riz",2],[/flocons d'avoine/,"Flocons d'avoine",2],[/muesli|granola/,"Muesli ou granola sans sucre ajouté",2],[/lait/,"Lait",1],[/jus d'orange/,"Jus d'orange",4],[/fruits secs/,"Fruits secs",4],[/barre de céréales/,"Barres de céréales",4],[/tartines craquantes/,"Tartines craquantes complètes",2],[/blé cuit/,"Blé cuit en sachet",2],[/ratatouille/,"Ratatouille",3],[/légumes/,"Légumes variés",3],[/houmous/,"Houmous",4],[/olive/,"Olives",4],[/pesto/,"Pesto",4],[/cannelle|cumin|curry|herbes|\bail\b|citron|persil|câpres|oignon/,"Épices, herbes, citron",4]];
 function rayonOf(f){if(!f)return 4;const t=f.t||"";if(f.c==="prot"||f.c==="oeuf"||/viande|poisson/.test(t))return 0;if(f.c==="lait"||/fromage/.test(t)||f.id==="lait")return 1;if(f.c==="starch"||f.c==="leg"||f.id==="pain"||f.id==="painblanc")return 2;if(f.c==="veg"||f.c==="fruit"||f.id==="salade")return 3;return 4}
@@ -1806,7 +1831,7 @@ function renderProduct(){
   };
   $("scAddShop").onclick=()=>{saveProduct();st.shopx=Object.assign({},st.shopx);const w="w"+week;const l=(st.shopx[w]||[]).filter(x=>x.c!==code);st.shopx[w]=[...l,{c:code,n:name}];save();$("scForm").innerHTML=`<p class="okmsg">Ajouté à la liste de courses de la semaine ${week+1}.</p>`};
 }
-function saveProduct(){const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]={n:prodName(pr),v:[n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0]}}
+function saveProduct(){const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]={n:prodName(pr),v:fixV([n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0])}}
 function modText(md){if(md.t)return md.t;const p=(st.products||{})[md.c];return p?md.g+" g "+gde(p.n)+p.n:null}
 function applyMods(i,menu){const M=st.mods||{};return menu.map((txt,m)=>{const l=M[i+"-"+m];if(!l||!l.length||/^Repas libre/.test(txt))return txt;let parts=splitParts(txt);l.filter(x=>x.rep>=0).forEach(x=>{if(x.del){if(parts[x.rep]!=null)parts[x.rep]=null;return}const t=modText(x);if(t&&parts[x.rep]!=null)parts[x.rep]=t});parts=parts.filter(p=>p!=null);l.filter(x=>x.rep<0).forEach(x=>{const t=modText(x);if(t)parts.push(t)});return parts.length?parts.join(", "):"Rien (repas retiré)"})}
 function mealMap(i,m){const base=splitParts(dayInfo(i).base[m]),l=(st.mods||{})[i+"-"+m]||[],out=base.map((p,b)=>({b,txt:p}));l.forEach((x,j)=>{if(x.rep>=0&&out[x.rep]){if(x.del)out[x.rep].del=j;else{const t=modText(x);if(t){out[x.rep].txt=t;out[x.rep].mj=j}}}});const shown=out.filter(o=>o.del===undefined);l.forEach((x,j)=>{if(x.rep<0){const t=modText(x);if(t)shown.push({a:j,txt:t})}});return{shown,removed:out.filter(o=>o.del!==undefined)}}
@@ -1876,7 +1901,7 @@ function mineSuggest(i,m,rep,it){
 }
 function applyMine(i,m,mods){
   st.products=Object.assign({},st.products);st.mods=Object.assign({},st.mods);const key=i+"-"+m;let l=(st.mods[key]||[]).slice();
-  mods.forEach(({it,rep})=>{st.products[it.code]={n:it.name,v:it.v};if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
+  mods.forEach(({it,rep})=>{st.products[it.code]={n:it.name,v:fixV(it.v)};if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
   st.mods[key]=l;save();render();showDetail(i,m);
 }
 function openMine(i,m){
@@ -2080,7 +2105,11 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
         msg.textContent=c?`${c} valeur${c>1?"s":""} lue${c>1?"s":""} sur la photo : vérifie-les et corrige si besoin.`:"Je n'ai pas réussi à lire les valeurs : reprends la photo bien à plat et nette, ou saisis-les à la main."}
       catch(err){msg.textContent="La lecture de photo n'est pas disponible ici : saisis les valeurs à la main."}};
     $(id+"u").onclick=()=>{const nm=$(id+"n").value.trim(),k=val("k");if(!nm){msg.textContent="Indique le nom du produit.";$(id+"n").focus();return}if(k==null){msg.textContent="Indique au moins l'énergie en kcal.";return}
-      const v=[k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0];pickProd({code:"lbl:"+Date.now().toString(36),name:nm,v,g:100})};
+      if(val("p")==null&&val("gl")==null&&val("l")==null){msg.textContent="Indique aussi les protéines, les glucides et les lipides (0 si le tableau indique 0) : sans eux, les calculs seraient faux.";return}
+      let v=[k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0];const v2=fixV(v);
+      if(v2[0]!==v[0]){qb.querySelector('[data-lv="k"]').value=v2[0];msg.textContent=`J'ai corrigé l'énergie : ${k} correspond aux kJ, soit ${v2[0]} kcal. Vérifie puis valide à nouveau.`;return}
+      const bad=vBad(v);if(bad&&!qb.dataset.force){qb.dataset.force="1";msg.textContent=bad==="kcal"?"Plus de 900 kcal pour 100 g, c'est impossible : vérifie l'énergie (kcal et non kJ).":`L'énergie (${k} kcal) ne colle pas avec les protéines, glucides et lipides (≈ ${Math.round(vCalc(v))} kcal). Vérifie les valeurs, ou valide à nouveau pour garder ces chiffres.`;return}
+      pickProd({code:"lbl:"+Date.now().toString(36),name:nm,v,g:100})};
     setTimeout(()=>$(id+"n").focus(),50)};
   setTimeout(()=>inp.focus(),50);
 }
@@ -2213,6 +2242,8 @@ setTimeout(()=>document.querySelector("header h1").classList.add("introdone"),27
 function shineTargets(){const t=document.querySelector(".targets");t.classList.remove("shn");void t.offsetWidth;t.classList.add("shn")}
 shineTargets();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){shineTargets();if(todayIdx()!==LAST_DAY||Date.now()-LAST_SEEN>30*60000)goToday(true)}else LAST_SEEN=Date.now()});
+$("pfClose").addEventListener("click",()=>closeOv("pfOv"));$("pfOv").addEventListener("click",e=>{if(e.target.id==="pfOv")closeOv("pfOv")});
+if(fixProducts())save();
 render();goToday(true);
 
 (async()=>{
