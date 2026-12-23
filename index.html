@@ -178,7 +178,11 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .day.t .dh{background:var(--g-rest)}
 .dh{cursor:pointer;gap:10px}.dh h3{flex:1;min-width:0}.dfold{flex:none;width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.dfold i{font-style:normal;font-size:16px;line-height:1;transition:transform .25s}
 .day.fold .dfold i{transform:rotate(-90deg)}.dsum{display:none;font-size:12.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 9px;white-space:nowrap}.day.fold .dsum{display:inline-block}
-.day.fold>:not(.dh){display:none!important}.day.fold{align-self:start}
+.day.fold>:not(.dh){display:none!important}
+.day.folding .dfold i{transform:rotate(-90deg)}
+.day.unfolding>:not(.dh){animation:dayIn .32s cubic-bezier(.2,.8,.2,1) both}.day.unfolding>:nth-child(3){animation-delay:.04s}.day.unfolding>:nth-child(4){animation-delay:.08s}.day.unfolding>:nth-child(n+5){animation-delay:.12s}
+.day.folding>:not(.dh){animation:dayOut .22s ease both}
+@keyframes dayIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}@keyframes dayOut{to{opacity:0;transform:translateY(-6px)}}.day.fold{align-self:start}
 .tag.r{background:#000;color:#c9b8f0}
 .dh h3{font-size:23px}
 .tag{font-size:15px;font-weight:700;color:#fff;background:#000;border-radius:999px;padding:6px 14px;line-height:1.2}
@@ -262,7 +266,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 44</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 45</span></span></footer>
 </div></main>
 
 <style>
@@ -1425,7 +1429,14 @@ function prog(){const n=total();$("progBar").style.width=(n/140*100)+"%";$("prog
 
 function isFold(i){const f=(st.fold||{})[i];return f!=null?!!f:i<todayIdx()}
 function toggleFold(i){st.fold=st.fold||{};const now=!isFold(i);const def=i<todayIdx();if(now===def)delete st.fold[i];else st.fold[i]=now?1:0;save();
-  const el=document.querySelector(`.day[data-day="${i}"]`);if(el){el.classList.toggle("fold",now);const b=el.querySelector(".dfold");if(b)b.setAttribute("aria-expanded",String(!now));if(!now)el.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+  const el=document.querySelector(`.day[data-day="${i}"]`);if(!el)return;const b=el.querySelector(".dfold");if(b)b.setAttribute("aria-expanded",String(!now));
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.toggle("fold",now);return}
+  if(el._anim){el._anim.cancel&&el._anim.cancel();}
+  const h0=el.offsetHeight;el.classList.toggle("fold",now);const h1=el.offsetHeight;
+  if(now){el.classList.remove("fold");el.classList.add("folding")}else el.classList.add("unfolding");
+  el.style.overflow="hidden";
+  const a=el.animate([{height:h0+"px"},{height:h1+"px"}],{duration:now?240:320,easing:"cubic-bezier(.2,.8,.2,1)"});el._anim=a;el.classList.add("chev");
+  a.onfinish=()=>{el.style.overflow="";el.classList.remove("folding","unfolding");if(now)el.classList.add("fold");el._anim=null;if(!now){const r=el.getBoundingClientRect();if(r.bottom>innerHeight)el.scrollIntoView({behavior:"smooth",block:"nearest"})}}}
 let LAST_SEEN=Date.now(),LAST_DAY=todayIdx();
 function goToday(force){const ti=todayIdx();if(ti<0||ti>=DAYS)return;const changed=ti!==LAST_DAY;LAST_DAY=ti;
   if(view==="week"&&(Math.floor(ti/7)!==week||changed||force)){week=Math.floor(ti/7);render()}
