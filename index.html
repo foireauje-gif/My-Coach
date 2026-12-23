@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 56</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 58</span></span></footer>
 </div></main>
 
 <style>
@@ -1435,7 +1435,7 @@ function calibF(menu,tgt,f0){
   if(sl>0){f=Math.min(1.6,Math.max(.7,1+(T-k1)/sl));f=Math.min(1.6,Math.max(.7,f+(T-kc(f))/sl))}
   if(CALC.size>600)CALC.clear();CALC.set(key,f);return f;
 }
-const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];let fin=applyMods(i,base),n4=[];if(fin.some((x,m)=>x!==base[m])&&flOf(fin)<5){fin=fill5(fin,i,m=>!!st.done[i+"-"+m]);n4=fin.__added||[]}
+const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];let fin=applyMods(i,base),n4=[];if(fin.some((x,m)=>x!==base[m])&&flOf(fin)<5){fin=fill5(fin,i,m=>!!st.done[i+"-"+m]||!!(st.nof5||{})[i+"-"+m]);n4=fin.__added||[]}
   return{t,adj,base,f,notes:{fl:[...n1,...n2,...n3,...n4],salt:sN},menu:fin,date:addD(start(),i)}};
 window.__di=i=>dayInfo(i);
 const idxOf=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start())/864e5);
@@ -2096,7 +2096,7 @@ renderSwap=function(i,m){const key=i+"-"+m,has=st.swap&&st.swap[key];$("dSwap").
 const _showDetail2=showDetail;
 showDetail=function(i,m){_showDetail2(i,m);const d=dayInfo(i);if(/^Repas libre/.test(d.menu[m])){$("dMods").innerHTML="";return}
   const mp=mealMap(i,m),key=i+"-"+m;
-  $("dFoods").querySelectorAll("li").forEach((li,k)=>{const o=mp.shown[k];if(!o)return;const box=document.createElement("div");box.className="itact";
+  $("dFoods").querySelectorAll("li").forEach((li,k)=>{const o=mp.shown[k];if(!o){if(/^Rien\b/.test((li.querySelector("b")||{}).textContent||""))return;const bx=document.createElement("div");bx.className="itact";const tr=document.createElement("button");tr.className="trash";tr.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" fill="currentColor"/></svg>';tr.setAttribute("aria-label","Supprimer "+((li.querySelector("b")||{}).textContent||""));tr.onclick=()=>{st.nof5=Object.assign({},st.nof5,{[key]:1});save();render();showDetail(i,m)};bx.appendChild(tr);li.classList.add("hasChg");li.appendChild(bx);return}const box=document.createElement("div");box.className="itact";
     if(o.b!=null){const b=document.createElement("button");b.className="chg";b.textContent="Changer";b.setAttribute("aria-label","Changer "+o.txt);b.onclick=()=>openItem(i,m,{b:o.b});box.appendChild(b)}
     const t=document.createElement("button");t.className="trash";t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" fill="currentColor"/></svg>';t.setAttribute("aria-label","Supprimer "+o.txt);
     t.onclick=()=>{st.mods=Object.assign({},st.mods);let l=(st.mods[key]||[]).slice();if(o.a!=null)l=l.filter((_,j)=>j!==o.a);else{l=l.filter(x=>x.rep!==o.b);l.push({rep:o.b,del:1})}if(l.length)st.mods[key]=l;else delete st.mods[key];save();render();showDetail(i,m)};
@@ -2189,7 +2189,7 @@ render();goToday(true);
     db=await window.claude?.use?.("db");
     if(!db){$("saveNote").textContent="Tes coches sont enregistrées sur cet appareil.";return}
     const snap=await db.doc("suivi/etat").get();
-    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold)}}
+    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5)}}
     ready=true;
     if(Object.keys(st.done).length||Object.keys(st.log).length||st.start!=="2027-01-04")save();
     render();
