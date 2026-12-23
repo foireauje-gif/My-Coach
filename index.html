@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 51</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 52</span></span></footer>
 </div></main>
 
 <style>
@@ -353,7 +353,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   <div class="sheet">
     <div class="sh"><div><h3 id="gTitle">Ton objectif</h3><p>Choisis un programme et renseigne ton profil : menus, calories et portions s'adaptent.</p></div><button id="gClose" aria-label="Fermer">×</button></div>
     <div class="gbody">
-      <div class="row" style="margin-top:12px"><button id="gApplyTop" class="danger">Appliquer</button></div>
+      <div class="row" style="margin-top:12px;display:none"><button id="gApplyTop" class="danger">Appliquer</button></div>
       <div class="gh4">Ton profil</div>
       <div class="pf">
         <label for="pSex">Sexe<select id="pSex"><option value="h">Homme</option><option value="f">Femme</option></select></label>
@@ -372,14 +372,15 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
       <div class="tl"><b>J'aime</b><ul id="likeL"></ul></div>
       <div class="tl"><b>J'évite</b><ul id="disL"></ul></div>
       <div class="gres" id="gRes" aria-live="polite"></div>
-      <div class="row"><button id="gCancel">Annuler</button><button id="gApply" class="danger">Appliquer</button></div>
       <p class="gnote">Repères généraux pour un adulte en bonne santé, pas un avis médical. En cas de problème de santé, de grossesse ou de traitement, demande conseil à un médecin ou à un diététicien.</p>
+      <div class="row gstick"><button id="gCancel">Annuler</button><button id="gApply" class="danger">Appliquer</button></div>
     </div>
   </div>
 </div>
 <style>
 #pick{z-index:20}
 .pkb{padding:4px 20px 20px}
+#goal .gbody{padding-bottom:0}.gstick{position:sticky;bottom:0;z-index:20;margin:14px -20px 0!important;padding:12px 20px max(12px,env(safe-area-inset-bottom))!important;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 24px -12px rgba(0,0,0,.25)}
 .pkg{display:inline-block;font-size:15px;font-weight:700;line-height:1.2;color:#fff;background:#000;border-radius:999px;padding:6px 14px;margin:18px 0 10px}
 .pkc{display:flex;flex-wrap:wrap;gap:8px}
 .pkc button{min-height:40px;border-radius:999px;padding:0 14px;font-size:14.5px;border:1px solid var(--line);background:var(--card)}
