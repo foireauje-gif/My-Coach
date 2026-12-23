@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 52</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 53</span></span></footer>
 </div></main>
 
 <style>
@@ -1918,22 +1918,63 @@ function applyEst(pr,k){const v=NUT[k];setNutr(pr,{k:v[0],p:v[1],gl:v[2],l:v[3],
 function noValues(pr){const n=offNut(pr);return n.k==null&&n.p==null}
 /* lecture de l'étiquette */
 function parseLabel(raw){
-  const L=raw.toLowerCase().replace(/,/g,".").replace(/[|]/g," ").split(/\n+/).map(x=>x.trim()).filter(Boolean),o={};
-  const numIn=t=>{const m=t.replace(/pour\s*100\s*m?[gl]|100\s*m?[gl]|\(\d+\s*g\)/g," ").match(/(\d+(?:\.\d+)?)\s*(mg|g)?/);if(!m)return null;let n=m[1];if(!m[2]&&/9$/.test(n)&&n.length>1&&((n.includes(".")&&n.split(".")[1].length>=2)||(!n.includes(".")&&parseFloat(n)>100)))n=n.slice(0,-1);return parseFloat(n)};
-  const all=L.join(" ");const mk=all.match(/(\d{2,4}(?:\.\d)?)\s*kcal/);if(mk)o.k=parseFloat(mk[1]);else{const mj=all.match(/(\d{3,4})\s*kj/);if(mj)o.k=Math.round(parseFloat(mj[1])/4.184)}
-  const KEYS=[["sat",/satur/],["s",/sucres|sugars/],["gl",/glucides|carbohydrate/],["l",/mati[eè]res?\s*grasses|lipides|\bfat\b/],["f",/fibres?|fibre alim/],["p",/prot[eé]?i?nes?|protein/],["se",/\bsel\b|\bsalt\b/]];
-  L.forEach((ln,ix)=>{for(const [k,r] of KEYS){if(o[k]!=null||!r.test(ln))continue;if(k==="l"&&/satur/.test(ln))continue;if(k==="gl"&&/sucres/.test(ln))continue;const after=ln.split(r)[1]||"";let v=numIn(after);if(v==null&&L[ix+1])v=numIn(L[ix+1]);if(v!=null&&((k==="f"&&v>40)||(k==="se"&&v>20)||(k==="sat"&&v>60)))v=v/10;if(v!=null&&v<=100)o[k]=v;break}});
-  return o;
-}
+  const res=String(raw).split(/\n@@\n/).map(parseLabel1),KS=["k","p","gl","s","l","sat","f","se"],C={};
+  KS.forEach(k=>{const m=new Map();res.forEach(r=>{const v=r[k];if(v!=null)m.set(v,(m.get(v)||0)+1)});res.forEach(r=>{if(k==="k"&&r.kj){const v=Math.round(r.kj/4.184);if(!m.has(v))m.set(v,.5)}});C[k]=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3)});
+  let best=null;const keys=KS.filter(k=>C[k].length);
+  const rec=(ix,cur,bonus)=>{if(ix===keys.length){let sc=bonus;const {k,p,gl,l,f,s:su,sat}=cur;
+      if(k!=null&&p!=null&&gl!=null&&l!=null){const calc=4*p+4*gl+9*l+2*(f||0);sc-=Math.min(3,Math.abs(calc-k)/Math.max(k,1)*6)}
+      if(su!=null&&gl!=null&&su>gl+.5)sc-=3;if(sat!=null&&l!=null&&sat>l+.5)sc-=3;if((p||0)+(gl||0)+(l||0)>105)sc-=3;if(k!=null&&(k<5||k>950))sc-=3;
+      if(!best||sc>best.sc)best={sc,o:{...cur}};return}
+    const k=keys[ix];for(const [v,n] of C[k])rec(ix+1,{...cur,[k]:v},bonus+n*.3)};
+  rec(0,{},0);const o=best?best.o:{};
+  if(o.k==null&&o.p!=null&&o.gl!=null&&o.l!=null)o.k=Math.round(o.p*4+o.gl*4+o.l*9+(o.f||0)*2);
+  if(o.s!=null&&o.gl!=null&&o.s>o.gl+.5)delete o.s;if(o.sat!=null&&o.l!=null&&o.sat>o.l+.5)delete o.sat;
+  return o}
+function parseLabel1(raw){
+  const clean=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[|\[\]{}]/g," ").replace(/(\d)o(?=[\d,.]|\b)/g,"$10").replace(/\bo([.,]\d)/g,"0$1").replace(/(\d)\s*[,·]\s*(\d)/g,"$1.$2");
+  const L=String(raw).split(/\n+/).map(x=>clean(x).trim()).filter(Boolean),o={};
+  const numIn=t=>{t=t.replace(/pour\s*100\s*m?[gl]|100\s*m?[gl]|\(\d+\s*g\)|\bpar\s*portion.*$/g," ");if(/\btraces?\b/.test(t)&&!/\d/.test(t))return 0;const m=t.match(/(<\s*)?(\d+(?:\.\d+)?)\s*(mg|g|9)?\b/);if(!m)return null;let n=m[2],v;
+    if(m[3]==="9"){v=parseFloat(n)}else{if(!m[3]&&/9$/.test(n)&&n.length>1&&((n.includes(".")&&n.split(".")[1].length>=2)||(!n.includes(".")&&parseFloat(n)>100)))n=n.slice(0,-1);v=parseFloat(n)}
+    if(m[3]==="mg")v=v/1000;if(m[1])v=v/2;return v};
+  const all=L.join(" ");
+  const mj=all.match(/(\d{3,4})\s*k\s*(?:j|\)|\]|\/|\b)(?!\s*c\s*a)/);if(mj)o.kj=parseFloat(mj[1]);
+  const kc=[...all.matchAll(/(\d{2,4}(?:\.\d)?)\s*k\s*c\s*a\s*[l1i]/g)].map(m=>parseFloat(m[1]));const ka=all.match(/k\s*c\s*a\s*[l1i]\s*[:\/]?\s*(\d{2,4}(?:\.\d)?)/);if(ka)kc.push(parseFloat(ka[1]));
+  const kd=all.match(/(?:k\s*[j)\]])\s*\/?\s*(\d{2,3})/);if(kd)kc.push(parseFloat(kd[1]));
+  if(o.kj){const t=o.kj/4.184;const ok=kc.filter(v=>Math.abs(v-t)/t<.08);o.k=ok.length?ok[0]:Math.round(t)}else if(kc.length)o.k=kc.find(v=>v>=10)||kc[0];
+  const KEYS=[["sat",/satur/],["s",/sucr|sugar/],["gl",/gl[uv]c[il1]d|carbohydr|hydrates? de carbone/],["l",/mat[il1]eres?\s*gras|lipid|graisses|\bfat\b/],["f",/f[il1]bre|fiber/],["p",/pr[o0]t[eo6]?[il1]?n|protein/],["se",/\bse[l1i]\b|\bsalt\b|sodium/]];
+  const lab=[];
+  L.forEach((ln,ix)=>{for(const [k,r] of KEYS){if(!r.test(ln))continue;if(k==="l"&&/satur/.test(ln))continue;if(k==="gl"&&/sucr/.test(ln))continue;lab.push([ix,k]);if(o[k]!=null)break;
+      const after=ln.split(r).slice(1).join(" ");let v=numIn(after.replace(/^[a-z\s]*?(?=[\d<]|$)/,""));if(v==null&&L[ix+1]&&!KEYS.some(([,r2])=>r2.test(L[ix+1])))v=numIn(L[ix+1]);
+      if(k==="se"&&/sodium/.test(ln)&&!/\bsel\b/.test(ln)&&v!=null)v=v*2.5;
+      if(v!=null&&((k==="f"&&v>40)||(k==="se"&&v>20)||(k==="sat"&&v>60)||(k==="s"&&v>100)))v=v/10;if(v!=null&&v<=100)o[k]=v;break}});
+  const miss=lab.filter(([,k])=>o[k]==null);
+  if(miss.length>=2){const nums=[];L.forEach(ln=>{if(KEYS.some(([,r])=>r.test(ln)))return;const m=ln.match(/^[<\s]*(\d+(?:\.\d+)?)\s*(g|mg)?\b/);if(m&&!/kj|kcal/.test(ln))nums.push(m[2]==="mg"?parseFloat(m[1])/1000:parseFloat(m[1]))});
+    const order=lab.map(([,k])=>k).filter((k,j,a)=>a.indexOf(k)===j);if(nums.length>=order.length-1){let j=nums.length>order.length?nums.length-order.length:0;order.forEach(k=>{const v=nums[j++];if(o[k]==null&&v!=null&&v<=100)o[k]=v})}}
+  return o}
 let ocrWorker=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function ocrPrep(file){let bm;try{bm=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){bm=await createImageBitmap(file)}
+  const sc=Math.min(3,2400/Math.max(bm.width,bm.height)),W=Math.round(bm.width*sc),H=Math.round(bm.height*sc);
+  const g=document.createElement("canvas");g.width=W;g.height=H;const x=g.getContext("2d",{willReadFrequently:true});x.drawImage(bm,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,n=W*H,gray=new Uint8ClampedArray(n),hist=new Array(256).fill(0);
+  for(let k=0,p=0;k<n;k++,p+=4){const v=(d[p]*299+d[p+1]*587+d[p+2]*114)/1000|0;gray[k]=v;hist[v]++}
+  let sum=0;for(let t=0;t<256;t++)sum+=t*hist[t];let sB=0,wB=0,best=0,th=128;for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=t*hist[t];const mB=sB/wB,mF=(sum-sB)/wF,b=wB*wF*(mB-mF)*(mB-mF);if(b>best){best=b;th=t}}
+  let dark=0;for(let k=0;k<n;k++)if(gray[k]<th)dark++;const inv=dark>n*.55;
+  const mk=mode=>{const c=document.createElement("canvas");c.width=W;c.height=H;const cx=c.getContext("2d");const o=cx.createImageData(W,H),q=o.data;
+    for(let k=0,p=0;k<n;k++,p+=4){let v=gray[k];if(mode==="bin")v=v>th?255:0;else v=Math.max(0,Math.min(255,(v-128)*1.7+128));if(inv)v=255-v;q[p]=q[p+1]=q[p+2]=v;q[p+3]=255}
+    cx.putImageData(o,0,0);return c};
+  return[mk("gray"),mk("bin")]}
 async function readLabel(file,onProg){
   const abs=p=>new URL(p,location.href).href,dir=new URL(".",location.href).href.replace(/\/$/,"");
   if(!window.Tesseract)await loadScript("tesseract.min.js");
-  if(!ocrWorker)ocrWorker=await Tesseract.createWorker("fra",1,{workerPath:abs("worker.min.js"),corePath:dir,langPath:dir,logger:m=>{if(m.status==="recognizing text"&&onProg)onProg(Math.round(m.progress*100))}});
-  const bm=await createImageBitmap(file),sc=Math.min(2,2000/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.6)";x.drawImage(bm,0,0,c.width,c.height);
-  await ocrWorker.setParameters({tessedit_pageseg_mode:"4",preserve_interword_spaces:"1"});
-  const r=await ocrWorker.recognize(c);return r.data.text||"";
+  let pass=0;const passes=3;
+  if(!ocrWorker)ocrWorker=await Tesseract.createWorker("fra",1,{workerPath:abs("worker.min.js"),corePath:dir,langPath:dir,logger:m=>{if(m.status==="recognizing text"&&onProg)onProg(Math.min(99,Math.round(((pass+m.progress)/passes)*100)))}});
+  const [cg,cb]=await ocrPrep(file),texts=[];
+  const run=async(c,psm)=>{await ocrWorker.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:"1"});const r=await ocrWorker.recognize(c);pass++;return r.data.text||""};
+  const enough=()=>Object.keys(parseLabel(texts.join("\n@@\n"))).filter(k=>k!=="sat").length>=7&&texts.some(t=>{const r=parseLabel1(t);return r.k!=null||r.kj!=null});
+  texts.push(await run(cg,"6"));if(enough())return texts.join("\n@@\n");
+  texts.push(await run(cb,"4"));if(enough())return texts.join("\n@@\n");
+  texts.push(await run(cb,"11"));return texts.join("\n@@\n");
 }
 function labelForm(needName){
   const pr=scanProd.pr,n=offNut(pr),f=(id,lab,v)=>`<label class="ecday">${lab}<input id="${id}" type="number" inputmode="decimal" step="0.1" min="0" value="${v==null?"":Math.round(v*10)/10}"></label>`;
