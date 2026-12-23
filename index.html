@@ -204,7 +204,17 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .mb.m4{background:linear-gradient(100deg,rgba(15,118,110,.11),rgba(15,118,110,0) 85%),light-dark(rgba(255,255,255,.6),rgba(18,34,36,.6))}
 .mb small{display:block;font-size:13px;font-weight:700;letter-spacing:.01em;margin-bottom:2px}
 .mb span{font-size:14.5px;color:var(--ink)}
-.mb.done span{text-decoration:line-through;color:var(--mut)}
+.mb.done span{text-decoration:none;color:light-dark(#0F6E56,#9FE1CB)}
+.mb{transition:background-color .35s ease,border-color .35s ease}
+.mb.done{background:light-dark(#E1F5EE,#0d2f28)!important;border-color:light-dark(#5DCAA5,#1D9E75)}
+.mb.done small{color:light-dark(#085041,#9FE1CB)!important}
+.mb>small{display:flex!important;align-items:center;gap:8px}
+.mfait{display:none;margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#0F6E56;border-radius:999px;padding:2px 9px 2px 3px;align-items:center;gap:5px;letter-spacing:0}
+.mfait i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#1D9E75;display:inline-grid;place-items:center;font-size:10px}
+.mb.done .mfait{display:inline-flex;animation:fIn .35s ease both}
+.mrib{display:none;position:absolute;right:-30px;bottom:9px;transform:rotate(-35deg);background:#0F6E56;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 32px;z-index:8;pointer-events:none}
+.mb.done .mrib{display:block;animation:ribIn .4s cubic-bezier(.2,.8,.2,1) both}.mb.done>span{padding-right:40px}.mb.done::before{background:none;box-shadow:none}
+@keyframes ribIn{from{transform:translate(30px,20px) rotate(-35deg);opacity:0}to{transform:rotate(-35deg);opacity:1}}@keyframes fIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .m0 small{color:var(--pdj)}.m1 small{color:var(--dej)}.m2 small{color:var(--col)}.m3 small{color:var(--din)}.m4 small{color:var(--soir)}
 .m0{border-left:4px solid var(--pdj)}.m1{border-left:4px solid var(--dej)}.m2{border-left:4px solid var(--col)}.m3{border-left:4px solid var(--din)}.m4{border-left:4px solid var(--soir)}
 .kc{padding:10px 16px;font-size:13px;font-weight:600;color:#fff;background:var(--g-rest);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -266,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 49</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 50</span></span></footer>
 </div></main>
 
 <style>
@@ -1447,7 +1457,7 @@ function renderWeek(){
   $("navTitle").textContent="Semaine "+(week+1);
   $("days").innerHTML=Array.from({length:7},(_,k)=>{
     const i=s+k,d=dayInfo(i);
-    return `<article class="day${d.t?" t":""}${i===ti?" today":""}${isFold(i)?" fold":""}" data-day="${i}"><div class="dh" data-fold="${i}"><button class="dfold" data-fold="${i}" aria-expanded="${!isFold(i)}" aria-label="Replier ou déplier la journée"><i aria-hidden="true">▾</i></button><h3>${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</h3><span class="dsum">${(()=>{const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0);return n===MEALS.length?"✓ 5/5":n+"/"+MEALS.length})()}</span><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}</small><span>${esc(txt)}</span></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
+    return `<article class="day${d.t?" t":""}${i===ti?" today":""}${isFold(i)?" fold":""}" data-day="${i}"><div class="dh" data-fold="${i}"><button class="dfold" data-fold="${i}" aria-expanded="${!isFold(i)}" aria-label="Replier ou déplier la journée"><i aria-hidden="true">▾</i></button><h3>${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</h3><span class="dsum">${(()=>{const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0);return n===MEALS.length?"✓ 5/5":n+"/"+MEALS.length})()}</span><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}<em class="mfait" aria-hidden="true"><i>✓</i>Fait</em></small><span>${esc(txt)}</span><b class="mrib" aria-hidden="true">Mangé</b></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
   return `<div class="kch"><span class="tag">Total du jour</span>${q.free?`<span class="kfree">+ repas libre</span>`:""}</div>
   <div class="kvals"><div class="kv kv-f"><span><b>${String(Math.round(q.fl*2)/2).replace(".",",")}</b><small>portion${q.fl>=1.5?"s":""} de fruits et légumes</small><span class="oms">Recommandation OMS : au moins 5 par jour</span></span><em class="seg">${[0,1,2,3,4].map(k=>`<u class="${k<fl?"on":""}"></u>`).join("")}</em></div>
   <div class="kv kv-r"><small class="kt">repères du jour</small><ul class="rep">
