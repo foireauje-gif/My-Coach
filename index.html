@@ -262,7 +262,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 43</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 44</span></span></footer>
 </div></main>
 
 <style>
@@ -1509,12 +1509,7 @@ function setDone(k,on,box){setTimeout(()=>{const i=+k.split("-")[0],art=box.clos
 }
 $("days").addEventListener("change",e=>{
   const k=e.target.dataset.k;if(!k)return;
-  if(e.target.checked){setDone(k,true,e.target);return}
-  e.target.checked=true;
-  const[i,m]=k.split("-").map(Number);
-  pending={k,box:e.target};
-  $("cText").textContent=["Le petit-déjeuner","Le déjeuner","La collation","Le dîner","Le repas du soir"][m]+" du "+fmt(dayInfo(i).date,{weekday:"long",day:"numeric",month:"long"})+" ne sera plus compté comme fait.";
-  openOv("confirm");
+  setDone(k,e.target.checked,e.target);
 });
 $("cYes").addEventListener("click",()=>{if(pending)setDone(pending.k,false,pending.box);pending=null;closeOv("confirm")});
 $("cNo").addEventListener("click",()=>{pending=null;closeOv("confirm")});
