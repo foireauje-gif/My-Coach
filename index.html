@@ -266,7 +266,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 45</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 46</span></span></footer>
 </div></main>
 
 <style>
@@ -1085,10 +1085,10 @@ function mealNut(txt){
 const FL_KEYS=new Set(["legumes","fruit","compote","brocolis","courgettes","hverts","epinards","carottes","champignons","poivrons","tomates","tomate_ronde","aubergines","choufleur","petitspois","poireaux","asperges","salade","radis","ratatouille","avocat","pomme","banane","orange","kiwi","poire","clementine","rouges","ananas","raisin","jus"]);
 function flOf(menu){let fl=0,jus=0;menu.forEach(t=>{const n=mealNut(t);if(!n)return;n.items.forEach(x=>{if(!FL_KEYS.has(x.key))return;if(x.key==="jus")jus+=x.g/80;else fl+=x.g/80})});return fl+Math.min(1,jus)}
 const F5C=new Map();
-function fill5(menu,i){const key=menu.join("|")+"#"+i+"#"+(st.dislikes||[]).join();if(F5C.has(key))return F5C.get(key);
+function fill5(menu,i,skip){const key=menu.join("|")+"#"+i+"#"+(st.dislikes||[]).join()+"#"+(skip?MEALS.map((_,m)=>skip(m)?1:0).join(""):"");if(F5C.has(key))return F5C.get(key);
   const dis=new Set(st.dislikes||[]),F=[["pomme","1 pomme"],["kiwi","1 kiwi"],["orange","1 orange"],["clementine","2 clémentines"],["poire","1 poire"]].filter(x=>!dis.has(x[0])),V=[["hverts","150 g de haricots verts"],["carottes","150 g de carottes râpées"],["tomates","150 g de tomates"],["courgettes","150 g de courgettes"]].filter(x=>!dis.has(x[0]));
   const out=menu.slice(),plan=[[2,"f"],[3,"v"],[1,"v"],[0,"f"],[4,"f"],[2,"f"]];let k=0;
-  for(const [m,c] of plan){if(flOf(out)>=5)break;if(!out[m]||/^Repas libre/i.test(out[m]))continue;const L=c==="f"?F:V;if(!L.length)continue;const it=L[(i+k++)%L.length][1];out[m]=out[m].replace(/\s*$/,"")+", "+it}
+  for(const [m,c] of skip?[...plan,[3,"v"],[1,"f"],[4,"v"],[0,"f"]]:plan){if(flOf(out)>=5)break;if(!out[m]||/^Repas libre/i.test(out[m])||(skip&&skip(m)))continue;const L=c==="f"?F:V;if(!L.length)continue;const it=L[(i+k++)%L.length][1];out[m]=out[m].replace(/\s*$/,"")+", "+it}
   const add=[];out.forEach((t,m)=>{if(t!==menu[m])add.push({m,it:splitParts(t).slice(splitParts(menu[m]).length).join(", ")})});out.__added=add;F5C.set(key,out);return out}
 const SALT_RULES=[
   [/blé cuit/,p=>!/sachet/.test(p.toLowerCase())?null:(()=>{const g=(p.match(/(\d+)\s?g\b/)||[])[1]||250;return g+" g de blé à cuire sans sel ajouté"})()],
@@ -1412,7 +1412,8 @@ function calibF(menu,tgt,f0){
   if(sl>0){f=Math.min(1.6,Math.max(.7,1+(T-k1)/sl));f=Math.min(1.6,Math.max(.7,f+(T-kc(f))/sl))}
   if(CALC.size>600)CALC.clear();CALC.set(key,f);return f;
 }
-const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];return{t,adj,base,f,notes:{fl:[...n1,...n2,...n3],salt:sN},menu:applyMods(i,base),date:addD(start(),i)}};
+const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];let fin=applyMods(i,base),n4=[];if(fin.some((x,m)=>x!==base[m])&&flOf(fin)<5){fin=fill5(fin,i,m=>!!st.done[i+"-"+m]);n4=fin.__added||[]}
+  return{t,adj,base,f,notes:{fl:[...n1,...n2,...n3,...n4],salt:sN},menu:fin,date:addD(start(),i)}};
 window.__di=i=>dayInfo(i);
 const idxOf=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start())/864e5);
 const todayIdx=()=>idxOf(new Date());
