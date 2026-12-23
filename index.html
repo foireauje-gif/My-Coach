@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 58</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 59</span></span></footer>
 </div></main>
 
 <style>
@@ -712,7 +712,7 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
       <section class="srcc"><ul>
         <li><b>Ce que c'est :</b> une base collaborative et à but non lucratif de produits alimentaires du monde entier, remplie à partir des étiquettes.</li>
         <li><b>Ce qu'on en tire :</b> le nom, la marque, les valeurs nutritionnelles, le Nutri-Score et le degré de transformation (NOVA) du produit scanné.</li>
-        <li><b>Si une fiche est incomplète :</b> l'appli estime les valeurs d'après l'aliment Ciqual le plus proche, et l'indique. Tu peux aussi photographier le tableau nutritionnel de l'étiquette ou saisir ses valeurs.</li>
+        <li><b>Si une fiche est incomplète :</b> l'appli estime les valeurs d'après l'aliment Ciqual le plus proche, et l'indique. Tu peux aussi saisir les valeurs de son tableau nutritionnel.</li>
         <li><b>Licence :</b> Open Database License (ODbL). Données : © les contributeurs d'Open Food Facts.</li>
       </ul></section>
 
@@ -1516,18 +1516,18 @@ function countTo(id,to,f){const el=$(id),from=SHOWN[id];if(from===to&&ANIM[id])r
 function openOv(id){lastFocus=document.activeElement;$(id).classList.add("on");const b=$(id).querySelector("button");b&&b.focus()}
 function closeOv(id){$(id).classList.remove("on");lastFocus&&lastFocus.focus&&lastFocus.focus()}
 
-function openProdFix(c,i,m){const p=(st.products||{})[c];if(!p)return;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides (g)"],["f","Fibres (g)"],["se","Sel (g)"]],ix={k:0,p:1,gl:2,l:3,f:4,s:5,se:6};
+function openProdFix(c,i,m){const p=(st.products||{})[c];if(!p)return;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides / matières grasses (g)"],["sat","dont acides gras saturés (g)"],["f","Fibres (g)"],["se","Sel (g)"]],ix={k:0,p:1,gl:2,l:3,f:4,s:5,se:6};
   $("pfSub").textContent=p.n;closeOv("detail");
   $("pfBody").innerHTML=`<div class="lblf pl"><div class="pkg">Valeurs pour 100 g, comme sur l'étiquette</div>
     
     <p class="scmsg" id="pfMsg">${(p.v[1]+p.v[2]+p.v[3])===0&&p.v[0]>300?`Les ${Math.round(p.v[0])} « kcal » enregistrées ressemblent à des kJ : ça ferait environ <b>${Math.round(p.v[0]/4.184)} kcal</b>. `:""}Recopie les valeurs « pour 100 g » de l'emballage. Si le produit se cuit (blé, riz, pâtes…), prends les valeurs du produit tel que tu le pèses.</p>
-    <div class="lfg">${F.map(([k,lab])=>`<label class="ecday">${lab}<input data-pf="${k}" type="number" inputmode="decimal" step="0.1" min="0" value="${p.v[ix[k]]||(k==="k"?"":0)}"></label>`).join("")}</div>
+    <div class="lfg">${F.map(([k,lab])=>`<label class="ecday">${lab}<input data-pf="${k}" type="number" inputmode="decimal" step="0.1" min="0" value="${k==="sat"?(p.sat!=null?p.sat:""):(p.v[ix[k]]||(k==="k"?"":0))}"></label>`).join("")}</div>
     <p class="scmsg verr" id="pfErr" aria-live="polite"></p><button class="danger" id="pfSave">Enregistrer</button></div>`;
   const msg=$("pfMsg"),val=k=>{const v=parseFloat(String($("pfBody").querySelector(`[data-pf="${k}"]`).value).replace(",","."));return isNaN(v)?null:v};
   const pErr=t=>{const e=$("pfErr");e.textContent=t;e.scrollIntoView({block:"nearest",behavior:"smooth"})};
   $("pfSave").onclick=()=>{const k=val("k");if(k==null){pErr("Indique l'énergie en kcal.");return}let v=fixV([k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0]);const b=vBad(v);
     if(b&&!$("pfBody").dataset.force){$("pfBody").dataset.force="1";pErr(b==="incomplet"?"Les protéines, glucides et lipides sont à 0 : vérifie-les, ou enregistre à nouveau pour confirmer.":`L'énergie ne colle pas avec les autres valeurs (≈ ${Math.round(vCalc(v))} kcal attendues). Vérifie, ou enregistre à nouveau pour confirmer.`);return}
-    st.products=Object.assign({},st.products);st.products[c]={...p,v};save();closeOv("pfOv");render();if(i!=null)showDetail(i,m)};
+    const sat=val("sat");st.products=Object.assign({},st.products);st.products[c]=Object.assign({...p,v},sat!=null?{sat}:{});save();closeOv("pfOv");render();if(i!=null)showDetail(i,m)};
   openOv("pfOv")}
 function showDetail(i,m){
   DT_CTX=[i,m];const d=dayInfo(i),txt=d.menu[m];
@@ -1832,7 +1832,7 @@ function renderProduct(){
   };
   $("scAddShop").onclick=()=>{saveProduct();st.shopx=Object.assign({},st.shopx);const w="w"+week;const l=(st.shopx[w]||[]).filter(x=>x.c!==code);st.shopx[w]=[...l,{c:code,n:name}];save();$("scForm").innerHTML=`<p class="okmsg">Ajouté à la liste de courses de la semaine ${week+1}.</p>`};
 }
-function saveProduct(){const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]={n:prodName(pr),v:fixV([n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0])}}
+function saveProduct(){const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]=Object.assign({n:prodName(pr),v:fixV([n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0])},n.sat!=null?{sat:n.sat}:{})}
 function modText(md){if(md.t)return md.t;const p=(st.products||{})[md.c];return p?md.g+" g "+gde(p.n)+p.n:null}
 function applyMods(i,menu){const M=st.mods||{};return menu.map((txt,m)=>{const l=M[i+"-"+m];if(!l||!l.length||/^Repas libre/.test(txt))return txt;let parts=splitParts(txt);l.filter(x=>x.rep>=0).forEach(x=>{if(x.del){if(parts[x.rep]!=null)parts[x.rep]=null;return}const t=modText(x);if(t&&parts[x.rep]!=null)parts[x.rep]=t});parts=parts.filter(p=>p!=null);l.filter(x=>x.rep<0).forEach(x=>{const t=modText(x);if(t)parts.push(t)});return parts.length?parts.join(", "):"Rien (repas retiré)"})}
 function mealMap(i,m){const base=splitParts(dayInfo(i).base[m]),l=(st.mods||{})[i+"-"+m]||[],out=base.map((p,b)=>({b,txt:p}));l.forEach((x,j)=>{if(x.rep>=0&&out[x.rep]){if(x.del)out[x.rep].del=j;else{const t=modText(x);if(t){out[x.rep].txt=t;out[x.rep].mj=j}}}});const shown=out.filter(o=>o.del===undefined);l.forEach((x,j)=>{if(x.rep<0){const t=modText(x);if(t)shown.push({a:j,txt:t})}});return{shown,removed:out.filter(o=>o.del!==undefined)}}
@@ -1902,7 +1902,7 @@ function mineSuggest(i,m,rep,it){
 }
 function applyMine(i,m,mods){
   st.products=Object.assign({},st.products);st.mods=Object.assign({},st.mods);const key=i+"-"+m;let l=(st.mods[key]||[]).slice();
-  mods.forEach(({it,rep})=>{st.products[it.code]={n:it.name,v:fixV(it.v)};if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
+  mods.forEach(({it,rep})=>{st.products[it.code]=Object.assign({n:it.name,v:fixV(it.v)},it.sat!=null?{sat:it.sat}:(st.products[it.code]&&st.products[it.code].sat!=null?{sat:st.products[it.code].sat}:{}));if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
   st.mods[key]=l;save();render();showDetail(i,m);
 }
 function openMine(i,m){
@@ -1950,7 +1950,7 @@ function labelForm(needName){
   return `<div class="lblf" id="lblF"><div class="pkg">Valeurs pour 100 g, d'après l'étiquette</div>
   ${needName?`<label class="ecday">Nom du produit<input id="lfName" autocomplete="off" placeholder="Ex. Galettes de maïs Bjorg"></label>`:""}
   
-  <div class="lfg">${f("lfK","Énergie (kcal)",n.k)}${f("lfP","Protéines (g)",n.p)}${f("lfGl","Glucides (g)",n.gl)}${f("lfS","dont sucres (g)",n.s)}${f("lfL","Lipides (g)",n.l)}${f("lfSat","dont saturés (g)",n.sat)}${f("lfF","Fibres (g)",n.f)}${f("lfSe","Sel (g)",n.se)}</div>
+  <div class="lfg">${f("lfK","Énergie (kcal)",n.k)}${f("lfP","Protéines (g)",n.p)}${f("lfGl","Glucides (g)",n.gl)}${f("lfS","dont sucres (g)",n.s)}${f("lfL","Lipides / matières grasses (g)",n.l)}${f("lfSat","dont acides gras saturés (g)",n.sat)}${f("lfF","Fibres (g)",n.f)}${f("lfSe","Sel (g)",n.se)}</div>
   <p class="scmsg verr" id="lfMsg" aria-live="polite"></p><button id="lfOk" class="danger">Valider ces valeurs</button></div>`;
 }
 function wireLabelForm(){
@@ -1967,7 +1967,7 @@ lookupProduct=async function(code){
   $("scMsg").textContent="Recherche du produit…";$("scRes").innerHTML="";let js;
   try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields="+OFF_FIELDS);js=await r.json()}
   catch(e){$("scMsg").textContent="Impossible de joindre Open Food Facts : vérifie ta connexion. Tu peux quand même saisir le produit.";scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=labelForm(true);wireLabelForm();return}
-  if(!js||js.status!==1||!js.product){$("scMsg").textContent="";scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=`<div class="mban low">⚠ Produit introuvable dans Open Food Facts (code ${esc(code)}).</div><p class="nsrc">Photographie son tableau nutritionnel ou saisis ses valeurs : l'appli fera le reste.</p>`+labelForm(true);wireLabelForm();return}
+  if(!js||js.status!==1||!js.product){$("scMsg").textContent="";scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=`<div class="mban low">⚠ Produit introuvable dans Open Food Facts (code ${esc(code)}).</div><p class="nsrc">Saisis les valeurs « pour 100 g » de son tableau nutritionnel : l'appli fera le reste.</p>`+labelForm(true);wireLabelForm();return}
   const pr=js.product;$("scMsg").textContent="";
   if(noValues(pr)){const k=ciqEstimate(pr);if(k)applyEst(pr,k)}
   scanProd={code,pr};renderProduct();
@@ -2033,7 +2033,7 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
     sg.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>pickGen(b.dataset.gk,b.textContent))};
   inp.onkeydown=e=>{if(e.key==="Enter"){const b=sg.querySelector("[data-gk]");if(b)b.click()}};
   $(id+"c").onclick=()=>openScan(p=>pickProd(p));
-  $(id+"l").onclick=()=>{sg.innerHTML="";if(ok)ok.disabled=true;cur=null;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides (g)"],["f","Fibres (g)"],["se","Sel (g)"]];
+  $(id+"l").onclick=()=>{sg.innerHTML="";if(ok)ok.disabled=true;cur=null;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides / matières grasses (g)"],["sat","dont acides gras saturés (g)"],["f","Fibres (g)"],["se","Sel (g)"]];
     qb.innerHTML=`<div class="lblf pl"><div class="pkg">Nouveau produit · valeurs pour 100 g</div>
       <label class="ecday">Nom du produit<input id="${id}n" autocomplete="off" placeholder="Ex. Galettes de maïs Bjorg" value="${esc(inp.value.trim())}"></label>
       
@@ -2044,10 +2044,10 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
     const err=t=>{const e=$(id+"e");e.textContent=t;e.scrollIntoView({block:"nearest",behavior:"smooth"})};
     $(id+"u").onclick=()=>{const nm=$(id+"n").value.trim(),k=val("k");if(!nm){err("Indique le nom du produit.");$(id+"n").focus();return}if(k==null){err("Indique au moins l'énergie en kcal.");return}
       if(val("p")==null&&val("gl")==null&&val("l")==null){err("Indique aussi les protéines, les glucides et les lipides (0 si le tableau indique 0) : sans eux, les calculs seraient faux.");return}
-      let v=[k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0];const v2=fixV(v);
+      let v=[k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0];const v2=fixV(v);const sat=val("sat");if(sat!=null&&val("l")!=null&&sat>val("l")){err("Les acides gras saturés ne peuvent pas dépasser les lipides : vérifie ces deux valeurs.");return}
       if(v2[0]!==v[0]){qb.querySelector('[data-lv="k"]').value=v2[0];err(`J'ai corrigé l'énergie : ${k} correspond aux kJ, soit ${v2[0]} kcal. Vérifie puis valide à nouveau.`);return}
       const bad=vBad(v);if(bad&&!qb.dataset.force){qb.dataset.force="1";err(bad==="kcal"?"Plus de 900 kcal pour 100 g, c'est impossible : vérifie l'énergie (kcal et non kJ).":`L'énergie (${k} kcal) ne colle pas avec les protéines, glucides et lipides (≈ ${Math.round(vCalc(v))} kcal). Vérifie les valeurs, ou valide à nouveau pour garder ces chiffres.`);return}
-      pickProd({code:"lbl:"+Date.now().toString(36),name:nm,v,g:100})};
+      pickProd({code:"lbl:"+Date.now().toString(36),name:nm,v,sat:sat==null?undefined:sat,g:100})};
     setTimeout(()=>$(id+"n").focus(),50)};
   setTimeout(()=>inp.focus(),50);
 }
