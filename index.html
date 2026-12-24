@@ -150,7 +150,8 @@ header p{margin:8px 0 0;color:#d6ecea;max-width:70ch}
 .shk b{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(61,255,217,.8) 35%,transparent 70%);animation:shkc .35s ease-out forwards}
 @keyframes shk{0%{opacity:1;transform:scale(.15);border-width:4px}100%{opacity:0;transform:scale(1.5);border-width:.5px}}
 @keyframes shkc{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
-@media (prefers-reduced-motion:reduce){.chk input.pop,.shk *,.day.garland{position:relative;animation:glow 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.chk input.pop,.shk *{animation:none}}
+.day.garland{position:relative;animation:glow 1s steps(1) infinite}
 .day.garland::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:8px;pointer-events:none;z-index:5;
 background:radial-gradient(circle,#ff3b3b 0 3.5px,transparent 4.5px) 0 0/28px 28px,radial-gradient(circle,#ffd21f 0 3.5px,transparent 4.5px) 14px 0/28px 28px,radial-gradient(circle,#2fe06b 0 3.5px,transparent 4.5px) 0 14px/28px 28px,radial-gradient(circle,#3aa0ff 0 3.5px,transparent 4.5px) 14px 14px/28px 28px;
 background-position:-10px -10px,4px -10px,-10px 4px,4px 4px;
@@ -295,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 70</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 71</span></span></footer>
 </div></main>
 
 <style>
@@ -1858,7 +1859,7 @@ function renderProduct(){
   };
   $("scAddShop").onclick=()=>{saveProduct();st.shopx=Object.assign({},st.shopx);const w="w"+week;const l=(st.shopx[w]||[]).filter(x=>x.c!==code);st.shopx[w]=[...l,{c:code,n:name}];save();$("scForm").innerHTML=`<p class="okmsg">Ajouté à la liste de courses de la semaine ${week+1}.</p>`};
 }
-function saveProduct(){const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]=Object.assign({n:prodName(pr),v:fixV([n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0])},n.sat!=null?{sat:n.sat}:{})}
+function saveProduct(){shimmer();lastShim=performance.now();const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]=Object.assign({n:prodName(pr),v:fixV([n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0])},n.sat!=null?{sat:n.sat}:{})}
 function modText(md){if(md.t)return md.t;const p=(st.products||{})[md.c];return p?md.g+" g "+gde(p.n)+p.n:null}
 function applyMods(i,menu){const M=st.mods||{};return menu.map((txt,m)=>{const l=M[i+"-"+m];if(!l||!l.length||/^Repas libre/.test(txt))return txt;let parts=splitParts(txt);l.filter(x=>x.rep>=0).forEach(x=>{if(x.del){if(parts[x.rep]!=null)parts[x.rep]=null;return}const t=modText(x);if(t&&parts[x.rep]!=null)parts[x.rep]=t});parts=parts.filter(p=>p!=null);l.filter(x=>x.rep<0).forEach(x=>{const t=modText(x);if(t)parts.push(t)});return parts.length?parts.join(", "):"Rien (repas retiré)"})}
 function mealMap(i,m){const base=splitParts(dayInfo(i).base[m]),l=(st.mods||{})[i+"-"+m]||[],out=base.map((p,b)=>({b,txt:p}));l.forEach((x,j)=>{if(x.rep>=0&&out[x.rep]){if(x.del)out[x.rep].del=j;else{const t=modText(x);if(t){out[x.rep].txt=t;out[x.rep].mj=j}}}});const shown=out.filter(o=>o.del===undefined);l.forEach((x,j)=>{if(x.rep<0){const t=modText(x);if(t)shown.push({a:j,txt:t})}});return{shown,removed:out.filter(o=>o.del!==undefined)}}
@@ -1926,7 +1927,7 @@ function mineSuggest(i,m,rep,it){
   mineOpts=opts.map(o=>o.mods);
   return head+`<div class="mban ${vc}">${vc==="ok"?"✓ ":vc==="low"?"⚠ ":"ℹ "}${esc(verdict)}</div><div class="mopts">`+opts.map((o,k)=>`<button class="mopt${o.main?" main":""}${o.lite?" lite":""}" data-mo="${k}"><span class="mic2">${o.ic}</span><span><b>${esc(o.t)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:""}</span></button>`).join("")+`</div>`;
 }
-function applyMine(i,m,mods){
+function applyMine(i,m,mods){shimmer();lastShim=performance.now();
   st.products=Object.assign({},st.products);st.mods=Object.assign({},st.mods);const key=i+"-"+m;let l=(st.mods[key]||[]).slice();
   mods.forEach(({it,rep})=>{st.products[it.code]=Object.assign({n:it.name,v:fixV(it.v),q:it.g},it.sat!=null?{sat:it.sat}:(st.products[it.code]&&st.products[it.code].sat!=null?{sat:st.products[it.code].sat}:{}));if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
   st.mods[key]=l;save();render();showDetail(i,m);
@@ -2235,6 +2236,9 @@ function noise(c,t,d,v,type,f0,f1,att){const n=Math.ceil(c.sampleRate*(d+.05)),b
 function sndTick(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,620,t,.11,.28,"sine",170)}
 function sndUndo(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,130,t,.3,.55,"sine",45);noise(c,t,.12,.25,"lowpass",500)}
 function unreward(){if(sndOn())sndUndo()}
+function sndShimmer(){const c=ac();if(!c)return;const t=c.currentTime+.03;[1318.5,1568,1975.5,2637].forEach((f,k)=>tone(c,f,t+k*.06,.5,.035));for(let k=0;k<10;k++)tone(c,3000+Math.random()*2500,t+.08+k*.04,.22,.012)}
+function shimmer(){try{if(sndOn())sndShimmer()}catch(e){}}
+let lastShim=0;document.addEventListener("click",e=>{const b=e.target.closest('button,[role="button"],.mb,a[href],summary');if(!b||b.id==="sndBtn"||b.closest(".chk")||b.disabled)return;if(sndOn())setTimeout(()=>{if(performance.now()-lastShim>200)sndUndo()},0)},true);
 function buzz(p){try{if(sndOn()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="shk";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";d.innerHTML="<i></i><i></i><b></b>";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
 function reward(box,i){const full=MEALS.every((_,m)=>st.done[i+"-"+m]);
