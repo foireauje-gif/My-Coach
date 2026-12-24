@@ -146,6 +146,11 @@ header p{margin:8px 0 0;color:#d6ecea;max-width:70ch}
 @keyframes ckPop{0%{transform:scale(1)}35%{transform:scale(1.28)}100%{transform:scale(1)}}
 .shk{position:fixed;width:0;height:0;pointer-events:none;z-index:9999}
 .shk i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid #2fd6b5;box-shadow:0 0 10px rgba(47,214,181,.8),inset 0 0 8px rgba(47,214,181,.5);opacity:0;animation:shk .6s cubic-bezier(.15,.7,.3,1) forwards}
+.shk span{position:absolute;left:-1.25px;top:-1px;width:2.5px;height:15px;border-radius:2px;background:linear-gradient(#2fd6b5,#0e8d78);box-shadow:0 0 6px rgba(47,214,181,.8);transform-origin:50% 0;opacity:0;animation:shkl .6s cubic-bezier(.2,.7,.3,1) var(--d) forwards}
+@keyframes shkl{0%{opacity:1;transform:rotate(var(--a)) translateY(10px) scaleY(.4)}35%{opacity:1;transform:rotate(var(--a)) translateY(16px) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--r)) scaleY(.2)}}
+.shk em{position:absolute;left:-6.5px;top:-6.5px;width:13px;height:13px;background:#14b896;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transform:translate(var(--x),var(--y)) scale(0);animation:shkt .7s ease-out var(--d) forwards}
+.shk em.g{background:#e0a93a}
+@keyframes shkt{0%{transform:translate(var(--x),var(--y)) scale(0) rotate(0)}40%{transform:translate(var(--x),var(--y)) scale(1.25) rotate(45deg)}100%{transform:translate(var(--x),var(--y)) scale(0) rotate(90deg)}}
 .shk i+i{border-width:1px;animation-delay:.08s;animation-duration:.7s}
 .shk b{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(61,255,217,.8) 35%,transparent 70%);animation:shkc .35s ease-out forwards}
 @keyframes shk{0%{opacity:1;transform:scale(.15);border-width:4px}100%{opacity:0;transform:scale(1.5);border-width:.5px}}
@@ -236,7 +241,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .mb>small{display:flex!important;align-items:center;gap:8px}
 .mfait{display:none;margin-left:2px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#0F6E56;border-radius:999px;padding:2px 9px 2px 3px;align-items:center;gap:5px;letter-spacing:0}
 .mfait i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#1D9E75;display:inline-grid;place-items:center;font-size:10px}
-.mb.done .mfait{display:inline-flex}.mb.done.justdone .mfait{animation:fIn .35s ease .32s both}
+.mb.done .mfait{display:inline-flex}.mb.done.justdone .mfait{animation:fFlip .42s cubic-bezier(.3,1.2,.5,1) .32s both}
 .mrib{display:none;position:absolute;right:-30px;bottom:9px;transform:rotate(-35deg);background:linear-gradient(90deg,#000 0%,#000 35%,#4a4a4a 100%);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 32px;z-index:8;pointer-events:none}
 .mb.done .mrib{display:block}.mb.done.justdone .mrib{animation:ribStick .6s cubic-bezier(.25,.6,.3,1) .5s both}
 @keyframes ribStick{0%{opacity:0;transform:perspective(420px) translate(16px,-20px) rotate(-35deg) rotateX(38deg) rotateY(-26deg) scale(1.7);box-shadow:0 18px 22px rgba(0,0,0,.35)}
@@ -244,7 +249,8 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 68%{transform:perspective(420px) rotate(-35deg) scale(.93);box-shadow:0 1px 2px rgba(0,0,0,.45)}
 84%{transform:perspective(420px) rotate(-35deg) scale(1.035);box-shadow:0 2px 3px rgba(0,0,0,.3)}
 100%{opacity:1;transform:perspective(420px) rotate(-35deg) scale(1);box-shadow:0 1px 1px rgba(0,0,0,.22)}}.mb.done>span{padding-right:40px}.mb.done::before{background:none;box-shadow:none}
-@keyframes ribIn{from{transform:translate(30px,20px) rotate(-35deg);opacity:0}to{transform:rotate(-35deg);opacity:1}}@keyframes fIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes ribIn{from{transform:translate(30px,20px) rotate(-35deg);opacity:0}to{transform:rotate(-35deg);opacity:1}}@keyframes fFlip{0%{opacity:0;transform:perspective(220px) rotateY(-95deg) rotateX(20deg) scale(.7)}60%{opacity:1;transform:perspective(220px) rotateY(16deg) rotateX(-4deg) scale(1.06)}100%{opacity:1;transform:perspective(220px) rotateY(0) rotateX(0) scale(1)}}
+@keyframes fIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .m0 small{color:var(--pdj)}.m1 small{color:var(--dej)}.m2 small{color:var(--col)}.m3 small{color:var(--din)}.m4 small{color:var(--soir)}
 .m0{border-left:4px solid var(--pdj)}.m1{border-left:4px solid var(--dej)}.m2{border-left:4px solid var(--col)}.m3{border-left:4px solid var(--din)}.m4{border-left:4px solid var(--soir)}
 .kc{padding:10px 16px;font-size:13px;font-weight:600;color:#fff;background:var(--g-rest);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -306,7 +312,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 93</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 94</span></span></footer>
 </div></main>
 
 <style>
@@ -2338,14 +2344,17 @@ function sndShimmer(){const c=ac();if(!c)return;const t=c.currentTime+.03;[1318.
 function shimmer(){try{if(sndOn())sndShimmer()}catch(e){}}
 let lastShim=0;function scanSnd(){try{if(sndOn())sndUndo()}catch(e){}}function foundSnd(){try{if(sndOn())sndTick();buzz(30)}catch(e){}}
 function buzz(p){}
-function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="shk";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";d.innerHTML="<i></i><i></i><b></b>";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
+function vibFinal(){try{if(sndOn()&&navigator.vibrate)navigator.vibrate([120,70,220])}catch(e){}}
+function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="shk";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";let h="<i></i><i></i><b></b>";for(let k=0;k<10;k++){const a=k*36+(Math.random()*14-7),r=28+Math.random()*14;h+=`<span style="--a:${a}deg;--r:${r}px;--d:${(Math.random()*.06).toFixed(2)}s"></span>`}
+  for(let k=0;k<5;k++){const a=(k*72+20+Math.random()*30)*Math.PI/180,r=26+Math.random()*12;h+=`<em class="${k%2?"g":""}" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px;--d:${(.08+Math.random()*.18).toFixed(2)}s"></em>`}
+  d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function sndFait(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,1975.5,t,.08,.05);tone(c,2637,t+.045,.11,.035)}
-function sndStamp(){const c=ac();if(!c)return;const t=c.currentTime+.01;noise(c,t,.06,.3,"lowpass",2600);tone(c,170,t,.1,.24,"sine",80);noise(c,t+.012,.025,.07,"highpass",3500)}
+function sndStamp(){const c=ac();if(!c)return;const t=c.currentTime+.01;noise(c,t,.06,.21,"lowpass",2600);tone(c,170,t,.1,.168,"sine",80);noise(c,t+.012,.025,.049,"highpass",3500)}
 function reward(box,i){const full=MEALS.every((_,m)=>st.done[i+"-"+m]);
   if(sndOn()){sndTick();setTimeout(()=>{if(box.checked)sndFait()},320);setTimeout(()=>{if(box.checked)sndStamp()},920)}
-  buzz(45);if(full)setTimeout(()=>{if(box.checked)buzz([120,70,220])},1250);
+  if(full)setTimeout(()=>{if(box.checked)vibFinal()},1250);
   if(lessMotion())return;box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");shock(box)}
-function sndLabel(){const b=$("sndBtn");if(!b)return;b.textContent="Sons : "+(sndOn()?"activés":"coupés");b.setAttribute("aria-pressed",sndOn())}
+function sndLabel(){const b=$("sndBtn");if(!b)return;b.textContent="Sons et vibrations : "+(sndOn()?"activés":"coupés");b.setAttribute("aria-pressed",sndOn())}
 if($("sndBtn")){sndLabel();$("sndBtn").addEventListener("click",()=>{st.snd=sndOn()?0:1;save();sndLabel();if(sndOn()){sndTick();buzz(12)}})}
 
 }
