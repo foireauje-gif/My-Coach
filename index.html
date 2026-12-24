@@ -238,7 +238,12 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .mfait i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#1D9E75;display:inline-grid;place-items:center;font-size:10px}
 .mb.done .mfait{display:inline-flex}.mb.done.justdone .mfait{animation:fIn .35s ease .32s both}
 .mrib{display:none;position:absolute;right:-30px;bottom:9px;transform:rotate(-35deg);background:linear-gradient(90deg,#000 0%,#000 35%,#4a4a4a 100%);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 32px;z-index:8;pointer-events:none}
-.mb.done .mrib{display:block}.mb.done.justdone .mrib{animation:ribIn .4s cubic-bezier(.2,.8,.2,1) .7s both}.mb.done>span{padding-right:40px}.mb.done::before{background:none;box-shadow:none}
+.mb.done .mrib{display:block}.mb.done.justdone .mrib{animation:ribStick .6s cubic-bezier(.25,.6,.3,1) .5s both}
+@keyframes ribStick{0%{opacity:0;transform:perspective(420px) translate(16px,-20px) rotate(-35deg) rotateX(38deg) rotateY(-26deg) scale(1.7);box-shadow:0 18px 22px rgba(0,0,0,.35)}
+45%{opacity:1;transform:perspective(420px) translate(3px,-4px) rotate(-35deg) rotateX(14deg) rotateY(-9deg) scale(1.14);box-shadow:0 9px 12px rgba(0,0,0,.3)}
+68%{transform:perspective(420px) rotate(-35deg) scale(.93);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+84%{transform:perspective(420px) rotate(-35deg) scale(1.035);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+100%{opacity:1;transform:perspective(420px) rotate(-35deg) scale(1);box-shadow:0 1px 1px rgba(0,0,0,.22)}}.mb.done>span{padding-right:40px}.mb.done::before{background:none;box-shadow:none}
 @keyframes ribIn{from{transform:translate(30px,20px) rotate(-35deg);opacity:0}to{transform:rotate(-35deg);opacity:1}}@keyframes fIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .m0 small{color:var(--pdj)}.m1 small{color:var(--dej)}.m2 small{color:var(--col)}.m3 small{color:var(--din)}.m4 small{color:var(--soir)}
 .m0{border-left:4px solid var(--pdj)}.m1{border-left:4px solid var(--dej)}.m2{border-left:4px solid var(--col)}.m3{border-left:4px solid var(--din)}.m4{border-left:4px solid var(--soir)}
@@ -301,7 +306,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 92</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 93</span></span></footer>
 </div></main>
 
 <style>
@@ -1593,7 +1598,7 @@ $("startDate").addEventListener("change",e=>{if(!e.target.value)return;st.start=
 function setDone(k,on,box){setTimeout(()=>{const i=+k.split("-")[0],art=box.closest(".day"),kr=art&&art.querySelector(".krings");if(kr)morphRings(kr,dayRings(i,dayInfo(i)))},0);
   if(on)st.done[k]=1;else{delete st.done[k];if(st.mlock&&st.mlock[k]!=null){st.mlock=Object.assign({},st.mlock);delete st.mlock[k]}}
   box.checked=on;
-  const b=box.closest(".meal").querySelector(".mb");if(b){b.classList.toggle("done",on);b.classList.remove("justdone");if(on&&!lessMotion()){void b.offsetWidth;b.classList.add("justdone");setTimeout(()=>b.classList.remove("justdone"),1300)}}
+  const b=box.closest(".meal").querySelector(".mb");if(b){b.classList.toggle("done",on);b.classList.remove("justdone");if(on&&!lessMotion()){void b.offsetWidth;b.classList.add("justdone");setTimeout(()=>b.classList.remove("justdone"),1400)}}
   save();prog();
   try{on?reward(box,+k.split("-")[0]):unreward()}catch(e){}
   const mv=box.closest(".day")&&box.closest(".day").querySelector(".motiv");if(mv){const i=+k.split("-")[0],t=document.createElement("div");t.innerHTML=motivHTML(i);const nw=t.firstElementChild;mv.className=nw.className;mv.querySelector(".mtop").innerHTML=nw.querySelector(".mtop").innerHTML;[...mv.querySelectorAll(".mseg u")].forEach((u,j)=>u.className=nw.querySelectorAll(".mseg u")[j].className)}
@@ -1842,7 +1847,7 @@ async function startCam(){
   if(!detect){try{const Z=await loadZX(),hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);hints.set(Z.DecodeHintType.TRY_HARDER,true);const rd=new Z.MultiFormatReader();rd.setHints(hints);const cv=document.createElement("canvas");
     detect=async()=>{if(!v.videoWidth)return null;const w=Math.min(960,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cv.getContext("2d",{willReadFrequently:true}).drawImage(v,0,0,w,h);try{const bb=new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)));return rd.decode(bb).getText()}catch(e){return null}}}
     catch(e){msg.textContent="Lecture automatique indisponible : tape le numéro sous le code-barres.";return}}
-  let busy=false;scanTimer=setInterval(async()=>{if(busy||!scanStream)return;busy=true;try{const c=await detect();if(c&&/^\d{8,14}$/.test(c)){if(navigator.vibrate)navigator.vibrate(60);stopCam();$("scCode").value=c;lookupProduct(c)}}catch(e){}busy=false},350);
+  let busy=false;scanTimer=setInterval(async()=>{if(busy||!scanStream)return;busy=true;try{const c=await detect();if(c&&/^\d{8,14}$/.test(c)){stopCam();$("scCode").value=c;lookupProduct(c)}}catch(e){}busy=false},350);
 }
 async function offGet(code){let last="net";
   for(let k=0;k<3;k++){if(k)await new Promise(r=>setTimeout(r,k*1500));
@@ -2332,15 +2337,15 @@ let lastSlide=0;document.addEventListener("click",e=>{if(e.target.closest("#dAdd
 function sndShimmer(){const c=ac();if(!c)return;const t=c.currentTime+.03;[1318.5,1568,1975.5,2637].forEach((f,k)=>tone(c,f,t+k*.06,.5,.035));for(let k=0;k<10;k++)tone(c,3000+Math.random()*2500,t+.08+k*.04,.22,.012)}
 function shimmer(){try{if(sndOn())sndShimmer()}catch(e){}}
 let lastShim=0;function scanSnd(){try{if(sndOn())sndUndo()}catch(e){}}function foundSnd(){try{if(sndOn())sndTick();buzz(30)}catch(e){}}
-function buzz(p){try{if(sndOn()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function buzz(p){}
 function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="shk";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";d.innerHTML="<i></i><i></i><b></b>";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
 function sndFait(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,1975.5,t,.08,.05);tone(c,2637,t+.045,.11,.035)}
 function sndStamp(){const c=ac();if(!c)return;const t=c.currentTime+.01;noise(c,t,.06,.3,"lowpass",2600);tone(c,170,t,.1,.24,"sine",80);noise(c,t+.012,.025,.07,"highpass",3500)}
 function reward(box,i){const full=MEALS.every((_,m)=>st.done[i+"-"+m]);
-  if(sndOn()){sndTick();setTimeout(()=>{if(box.checked)sndFait()},320);setTimeout(()=>{if(box.checked)sndStamp()},700)}
-  buzz(45);if(full)setTimeout(()=>{if(box.checked)buzz([120,70,220])},1000);
+  if(sndOn()){sndTick();setTimeout(()=>{if(box.checked)sndFait()},320);setTimeout(()=>{if(box.checked)sndStamp()},920)}
+  buzz(45);if(full)setTimeout(()=>{if(box.checked)buzz([120,70,220])},1250);
   if(lessMotion())return;box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");shock(box)}
-function sndLabel(){const b=$("sndBtn");if(!b)return;b.textContent="Sons et vibrations : "+(sndOn()?"activés":"coupés");b.setAttribute("aria-pressed",sndOn())}
+function sndLabel(){const b=$("sndBtn");if(!b)return;b.textContent="Sons : "+(sndOn()?"activés":"coupés");b.setAttribute("aria-pressed",sndOn())}
 if($("sndBtn")){sndLabel();$("sndBtn").addEventListener("click",()=>{st.snd=sndOn()?0:1;save();sndLabel();if(sndOn()){sndTick();buzz(12)}})}
 
 }
