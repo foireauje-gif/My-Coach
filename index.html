@@ -276,7 +276,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 59</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 60</span></span></footer>
 </div></main>
 
 <style>
@@ -458,6 +458,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .pb i b{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed light-dark(#0f172a66,#ffffff88)}.pb.sn i b{display:none}
 .mwarn{display:block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:800;color:light-dark(#9a4a00,#fcd34d)}.pbad{border:1px solid light-dark(#f8d49a,#6b4a12);background:light-dark(#fff7e6,#3a2a10);border-radius:14px;padding:12px;margin:12px 0;display:grid;gap:10px}.pbad p{margin:0;font-size:14px;line-height:1.4}
 .scmsg.verr{color:light-dark(#b91c1c,#fca5a5)!important;font-weight:800;background:light-dark(#fef2f2,#3b1414);border-radius:10px;padding:8px 10px}.scmsg.verr:empty{display:none}
+.ivsug .sgh{flex-basis:100%;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:4px 2px 0}.ivsug button.mine{display:grid;border-radius:14px;padding:6px 14px;text-align:left;gap:1px;border-color:light-dark(#99e1d6,#1f5f57);background:light-dark(#effaf7,#12302b)}.ivsug button.mine small{font-size:11px;color:var(--mut);font-weight:600}
 .drynote{background:light-dark(#fff7e6,#3a2a10);color:light-dark(#7c3d00,#fcd34d);border-radius:10px;padding:8px 10px;margin-top:8px}
 .pb small{font-size:9px;letter-spacing:-.2px;color:var(--mut);font-weight:700;white-space:nowrap}.kv-p b{color:#be123c}.kv-p em u{background:#e11d48}
 .ecday{display:grid;gap:4px;font-size:13.5px;color:var(--mut);margin-top:12px}
@@ -1902,7 +1903,7 @@ function mineSuggest(i,m,rep,it){
 }
 function applyMine(i,m,mods){
   st.products=Object.assign({},st.products);st.mods=Object.assign({},st.mods);const key=i+"-"+m;let l=(st.mods[key]||[]).slice();
-  mods.forEach(({it,rep})=>{st.products[it.code]=Object.assign({n:it.name,v:fixV(it.v)},it.sat!=null?{sat:it.sat}:(st.products[it.code]&&st.products[it.code].sat!=null?{sat:st.products[it.code].sat}:{}));if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
+  mods.forEach(({it,rep})=>{st.products[it.code]=Object.assign({n:it.name,v:fixV(it.v),q:it.g},it.sat!=null?{sat:it.sat}:(st.products[it.code]&&st.products[it.code].sat!=null?{sat:st.products[it.code].sat}:{}));if(rep>=0)l=l.filter(x=>x.rep!==rep);l.push({c:it.code,g:it.g,rep,t:it.t})});
   st.mods[key]=l;save();render();showDetail(i,m);
 }
 function openMine(i,m){
@@ -2024,14 +2025,19 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
     const draw=()=>{const g=cnt?q*u:q,it=genItem(gk,label,g,cnt?countText(gk,q):undefined),n=itemNut(it);
       qty(label,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,cnt?countText(gk,q):q+" g",(d,set)=>{if(set)q=set;else if(cnt){const s0=gk==="avocat"?.5:1;q=Math.max(s0,Math.min(6,q+d*s0))}else q=Math.max(10,Math.min(800,q+d*10));draw()},!cnt,q);emit(it)};
     draw()};
-  const pickProd=p=>{inp.value=p.name;sg.innerHTML="";let q=p.g||100;
+  const pickProd=p=>{inp.value=p.name;sg.innerHTML="";
+    if(p.code&&p.v){const ex=(st.products||{})[p.code];st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},ex||{},{n:p.name,v:fixV(p.v)},p.sat!=null?{sat:p.sat}:{});if(!ex||JSON.stringify(ex.v)!==JSON.stringify(st.products[p.code].v))save()}
+    let q=p.g||((st.products||{})[p.code]||{}).q||100;
     const dry=/bl[eé]|\briz\b|p[aâ]tes|quinoa|semoule|boulgour|lentille|pois chiche|haricot|flocon|avoine|couscous|polenta|ebly/i.test(p.name)&&p.v&&p.v[0]>=300;
     const draw=()=>{const it={...p,g:q,t:undefined},n=itemNut(it);qty(p.name,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
       if(dry)qb.insertAdjacentHTML("beforeend",`<p class="scmsg drynote">⚠ Ces valeurs (${Math.round(p.v[0])} kcal pour 100 g) sont celles du produit <b>sec</b>. Indique le poids <b>avant cuisson</b> : environ ${Math.round(q/2.5/5)*5} g sec pour ${q} g cuits.</p>`);emit(it)};draw()};
   inp.oninput=()=>{const v=norm2(inp.value.trim());if(!v){sg.innerHTML="";return}const l=GEN.filter(([,n])=>norm2(n).includes(v)).sort((a,b)=>norm2(a[1]).indexOf(v)-norm2(b[1]).indexOf(v)).slice(0,8);
-    sg.innerHTML=l.length?l.map(([k,n])=>`<button data-gk="${k}">${esc(n)}</button>`).join(""):`<p class="scmsg">Aucun aliment trouvé : essaie un autre mot, ou scanne le produit.</p>`;
-    sg.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>pickGen(b.dataset.gk,b.textContent))};
-  inp.onkeydown=e=>{if(e.key==="Enter"){const b=sg.querySelector("[data-gk]");if(b)b.click()}};
+    const mine=v.length>=2?Object.entries(st.products||{}).filter(([,p])=>p&&p.n&&p.v&&norm2(p.n).includes(v)).sort((a,b)=>norm2(a[1].n).indexOf(v)-norm2(b[1].n).indexOf(v)).slice(0,5):[];
+    sg.innerHTML=(mine.length?`<div class="sgh">★ Mes produits enregistrés</div>`+mine.map(([c,p])=>`<button class="mine" data-pc="${esc(c)}"><span>${esc(p.n)}</span><small>${Math.round(p.v[0])} kcal · ${fmtN(p.v[1])} g prot. / 100 g</small></button>`).join("")+(l.length?`<div class="sgh">Aliments courants</div>`:""):"")
+      +(l.length?l.map(([k,n])=>`<button data-gk="${k}">${esc(n)}</button>`).join(""):(mine.length?"":`<p class="scmsg">Aucun aliment trouvé : essaie un autre mot, scanne le produit ou saisis-le.</p>`));
+    sg.querySelectorAll("[data-gk]").forEach(b=>b.onclick=()=>pickGen(b.dataset.gk,b.textContent));
+    sg.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{const c=b.dataset.pc,p=st.products[c];pickProd({code:c,name:p.n,v:p.v,sat:p.sat})})};
+  inp.onkeydown=e=>{if(e.key==="Enter"){const b=sg.querySelector("[data-pc],[data-gk]");if(b)b.click()}};
   $(id+"c").onclick=()=>openScan(p=>pickProd(p));
   $(id+"l").onclick=()=>{sg.innerHTML="";if(ok)ok.disabled=true;cur=null;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides / matières grasses (g)"],["sat","dont acides gras saturés (g)"],["f","Fibres (g)"],["se","Sel (g)"]];
     qb.innerHTML=`<div class="lblf pl"><div class="pkg">Nouveau produit · valeurs pour 100 g</div>
@@ -2047,7 +2053,7 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
       let v=[k,val("p")||0,val("gl")||0,val("l")||0,val("f")||0,val("s")||0,val("se")||0,0,0,0];const v2=fixV(v);const sat=val("sat");if(sat!=null&&val("l")!=null&&sat>val("l")){err("Les acides gras saturés ne peuvent pas dépasser les lipides : vérifie ces deux valeurs.");return}
       if(v2[0]!==v[0]){qb.querySelector('[data-lv="k"]').value=v2[0];err(`J'ai corrigé l'énergie : ${k} correspond aux kJ, soit ${v2[0]} kcal. Vérifie puis valide à nouveau.`);return}
       const bad=vBad(v);if(bad&&!qb.dataset.force){qb.dataset.force="1";err(bad==="kcal"?"Plus de 900 kcal pour 100 g, c'est impossible : vérifie l'énergie (kcal et non kJ).":`L'énergie (${k} kcal) ne colle pas avec les protéines, glucides et lipides (≈ ${Math.round(vCalc(v))} kcal). Vérifie les valeurs, ou valide à nouveau pour garder ces chiffres.`);return}
-      pickProd({code:"lbl:"+Date.now().toString(36),name:nm,v,sat:sat==null?undefined:sat,g:100})};
+      const same=Object.entries(st.products||{}).find(([,p])=>p&&p.n&&norm2(p.n)===norm2(nm));pickProd({code:same?same[0]:"lbl:"+Date.now().toString(36),name:nm,v,sat:sat==null?undefined:sat,g:100})};
     setTimeout(()=>$(id+"n").focus(),50)};
   setTimeout(()=>inp.focus(),50);
 }
