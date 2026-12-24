@@ -1,16 +1,16 @@
 // Relais « Photo de l'assiette » pour My Coach — Cloudflare Workers
-// Reçoit une photo depuis l'appli, ajoute la clé Mistral (gardée secrète
-// dans Cloudflare) et renvoie la liste des aliments avec leurs grammes.
+// Reçoit une photo depuis l'appli, ajoute la clé Google Gemini (gardée
+// secrète dans Cloudflare) et renvoie la liste des aliments avec leurs grammes.
 // La clé se règle dans Cloudflare : Settings > Variables and Secrets >
-// Add > Type « Secret », nom MISTRAL_API_KEY.
+// Add > Type « Secret », nom GEMINI_API_KEY.
 
-// Modèles Mistral qui lisent les images : si le premier est saturé, on essaie le suivant.
-const MODELES = ["mistral-small-latest", "ministral-14b-latest", "mistral-medium-latest"];
+// Modèles Gemini gratuits qui lisent les images : si le premier est saturé, on essaie le suivant.
+const MODELES = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const ORIGINES = [                         // sites autorisés à appeler le relais
   "https://foireauje-gif.github.io",
 ];
-const DELAI_MAX = 20000;                   // 20 s au plus pour Mistral
-const ESSAIS = 3;                          // 3 envois au plus si Mistral est saturé (429)
+const DELAI_MAX = 20000;                   // 20 s au plus pour Gemini
+const ESSAIS = 3;                          // 3 envois au plus si Gemini est saturé (429)
 const TAILLE_MAX = 1_800_000;              // photo de 1,8 Mo au plus (déjà réduite par l'appli)
 
 const CONSIGNE = `Tu es un assistant de nutrition. On te montre la photo d'une assiette ou d'un repas.
@@ -41,28 +41,25 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: entetes(origin) });
     if (req.method !== "POST") return reponse({ erreur: "methode" }, 405, origin);
     if (!ORIGINES.includes(origin)) return reponse({ erreur: "origine" }, 403, origin);
-    if (!env.MISTRAL_API_KEY) return reponse({ erreur: "cle", detail: "secret MISTRAL_API_KEY absent dans Cloudflare" }, 500, origin);
+    if (!env.GEMINI_API_KEY) return reponse({ erreur: "cle", detail: "secret GEMINI_API_KEY absent dans Cloudflare" }, 500, origin);
 
     let corps;
     try { corps = await req.json(); } catch { return reponse({ erreur: "format" }, 400, origin); }
     const image = String(corps.image || "");
-    if (!/^data:image\/(jpeg|png|webp);base64,/.test(image) || image.length > TAILLE_MAX)
-      return reponse({ erreur: "image" }, 400, origin);
+    const m = image.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+    if (!m || image.length > TAILLE_MAX) return reponse({ erreur: "image" }, 400, origin);
     const liste = (Array.isArray(corps.liste) ? corps.liste : []).slice(0, 800)
       .map((x) => String(x).slice(0, 80)).join("\n");
 
-    const demande = (model) => JSON.stringify({
-      model,
-      temperature: 0.2,
-      max_tokens: 700,
-      response_format: { type: "json_object" },
-      messages: [{
+    const demande = JSON.stringify({
+      contents: [{
         role: "user",
-        content: [
-          { type: "text", text: CONSIGNE + "\n\nLISTE :\n" + liste },
-          { type: "image_url", image_url: image },
+        parts: [
+          { text: CONSIGNE + "\n\nLISTE :\n" + liste },
+          { inline_data: { mime_type: m[1], data: m[2] } },
         ],
       }],
+      generationConfig: { temperature: 0.2, maxOutputTokens: 2048, responseMimeType: "application/json" },
     });
 
     const fin = Date.now() + DELAI_MAX;
@@ -75,30 +72,33 @@ export default {
       const minuteur = setTimeout(() => ctl.abort(), reste);
       let r;
       try {
-        r = await fetch("https://api.mistral.ai/v1/chat/completions", {
+        r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
           method: "POST",
-          headers: { "Authorization": "Bearer " + env.MISTRAL_API_KEY, "Content-Type": "application/json" },
-          body: demande(model),
+          headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
+          body: demande,
           signal: ctl.signal,
         });
       } catch (e) {
         clearTimeout(minuteur);
-        return reponse({ erreur: "occupe", detail: ctl.signal.aborted ? "Mistral n'a pas répondu à temps (" + model + ")" : "réseau : " + e }, 503, origin);
+        return reponse({ erreur: "occupe", detail: ctl.signal.aborted ? "Gemini n'a pas répondu à temps (" + model + ")" : "réseau : " + e }, 503, origin);
       }
       clearTimeout(minuteur);
-      if (r.status === 429 || r.status >= 500) {             // Mistral saturé : on réessaie avec le modèle suivant
-        detail = "Mistral " + r.status + " (" + model + ") : " + (await r.text().catch(() => "")).slice(0, 160);
+      if (r.status === 429 || r.status >= 500 || r.status === 404) {   // saturé, ou modèle indisponible : on essaie le suivant
+        detail = "Gemini " + r.status + " (" + model + ") : " + (await r.text().catch(() => "")).slice(0, 160);
         if (essai < ESSAIS) { await pause(1000 + Math.random() * 1000); continue; }
         return reponse({ erreur: "occupe", detail }, 503, origin);
       }
       if (!r.ok) {
-        const t = (await r.text().catch(() => "")).slice(0, 160);
-        const quoi = r.status === 401 ? "clé Mistral refusée : vérifie le secret MISTRAL_API_KEY" : "Mistral " + r.status + " (" + model + ") : " + t;
-        return reponse({ erreur: "mistral", detail: quoi }, 502, origin);
+        const t = (await r.text().catch(() => "")).slice(0, 200);
+        const quoi = /API_KEY|API key|PERMISSION_DENIED/i.test(t) || r.status === 401 || r.status === 403
+          ? "clé Gemini refusée : vérifie le secret GEMINI_API_KEY"
+          : "Gemini " + r.status + " (" + model + ") : " + t;
+        return reponse({ erreur: "gemini", detail: quoi }, 502, origin);
       }
       try {
         const js = await r.json();
-        const texte = js.choices?.[0]?.message?.content || "{}";
+        const parts = js.candidates?.[0]?.content?.parts || [];
+        const texte = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("") || "{}";
         const brut = JSON.parse(String(texte).replace(/^```(?:json)?|```$/g, "").trim());
         const items = (Array.isArray(brut.items) ? brut.items : []).slice(0, 12).map((x) => ({
           id: String(x.id || "").slice(0, 40),
@@ -107,7 +107,7 @@ export default {
         })).filter((x) => x.nom);
         return reponse({ items }, 200, origin);
       } catch {
-        return reponse({ erreur: "lecture", detail: "réponse de Mistral illisible (" + model + ")" }, 502, origin);
+        return reponse({ erreur: "lecture", detail: "réponse de Gemini illisible (" + model + ")" }, 502, origin);
       }
     }
     return reponse({ erreur: "occupe", detail: detail || "délai dépassé" }, 503, origin);

@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 80</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 81</span></span></footer>
 </div></main>
 
 <style>
@@ -2046,7 +2046,7 @@ function morphRings(oldC,html){
 }
 const norm2=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe");
 /* sélecteur d'aliment : saisie, nombre ou poids, scan ; confirm = bouton de validation */
-/* ===== Photo de l'assiette (relais Mistral) ===== */
+/* ===== Photo de l'assiette (relais Cloudflare) ===== */
 const PHOTO_API="https://mycoach-photo.foireauje.workers.dev";   // adresse du relais Cloudflare, ex. https://mycoach-photo.xxx.workers.dev
 const PL_TOK=t=>norm2(t).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(cuit|cuite|cuits|cuites|avec|sans|aux|des|les|une|grille|grillee|frais|fraiche|nature)$/.test(w)).map(w=>w.replace(/(es|s|x)$/,""));
 const PL_DRY={riz:2.7,pates:2.2,pates_std:2.2,quinoa:2.8,lentilles:2.5,semoule:2.5,boulgour:2.6};
