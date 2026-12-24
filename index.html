@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 73</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 74</span></span></footer>
 </div></main>
 
 <style>
@@ -1452,8 +1452,10 @@ function calibF(menu,tgt,f0){
   if(sl>0){f=Math.min(1.6,Math.max(.7,1+(T-k1)/sl));f=Math.min(1.6,Math.max(.7,f+(T-kc(f))/sl))}
   if(CALC.size>600)CALC.clear();CALC.set(key,f);return f;
 }
-const dayInfo=i=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,t=isTrain(i),wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];let fin=applyMods(i,base),n4=[];if(fin.some((x,m)=>x!==base[m])&&flOf(fin)<5){fin=fill5(fin,i,m=>!!st.done[i+"-"+m]||!!(st.nof5||{})[i+"-"+m]);n4=fin.__added||[]}
+const dayCore=(i,t)=>{const wd=i%7,pr=PROGS[st.prog]||PROGS.recompo,wt=tplDay(wd,t);const tp=tastePlan(st.prog);let menu=(Math.floor(i/7)%2?tp.B:tp.A)[wt];if(st.prog==="recompo"&&tp.A===pr.A&&wt===wd)menu=menu.map((x,m)=>OVR[i+"-"+m]||x);menu=menu.map((x,m)=>{const sw=st.swap&&st.swap[i+"-"+m];return sw&&(sw.w?tp.B:tp.A)[sw.d]?(sw.w?tp.B:tp.A)[sw.d][m]:x});if(wd===6&&tp.ideas.length)menu=menu.map(x=>/^Repas libre/.test(x)?x+" (idée : "+tp.ideas[Math.floor(i/7)%tp.ideas.length]+")":x);const adj=0;menu=fill5(menu,i);const n1=menu.__added||[];let sN=[];{const tg=(t?CUR.kT:CUR.kR),f0=calibF(menu,tg,Math.min(1.45,Math.max(.7,tg/(t?pr.refT:pr.refR))));menu=capSalt(menu,i,4.8/Math.max(.7,f0));sN=menu.__salt||[]}const f=calibF(menu,(t?CUR.kT:CUR.kR)-adj,Math.min(1.45,Math.max(.7,((t?CUR.kT:CUR.kR)-adj)/(t?pr.refT:pr.refR))));menu=fill5(menu,i);const n2=menu.__added||[];let base=menu.map(x=>scaleTxt(x,f));base=fill5(base,i+3);const n3=base.__added||[];let fin=applyMods(i,base),n4=[];if(fin.some((x,m)=>x!==base[m])&&flOf(fin)<5){fin=fill5(fin,i,m=>!!st.done[i+"-"+m]||!!(st.nof5||{})[i+"-"+m]);n4=fin.__added||[]}
   return{t,adj,base,f,notes:{fl:[...n1,...n2,...n3,...n4],salt:sN},menu:fin,date:addD(start(),i)}};
+const dayInfo=i=>{const t=isTrain(i),r=dayCore(i,t),lk=st.mlock||{};let alt=null;
+  r.menu=r.menu.map((x,m)=>{const k=i+"-"+m;if(st.done[k]&&lk[k]!=null&&!!lk[k]!==t){alt=alt||dayCore(i,!t);r.base=r.base.slice();r.base[m]=alt.base[m];return alt.menu[m]}return x});return r};
 window.__di=i=>dayInfo(i);
 const idxOf=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start())/864e5);
 const todayIdx=()=>idxOf(new Date());
@@ -1575,7 +1577,7 @@ $("next").addEventListener("click",()=>{if(view==="week")week=Math.min(3,week+1)
 $("startDate").addEventListener("change",e=>{if(!e.target.value)return;st.start=e.target.value;month=null;save();render()});
 
 function setDone(k,on,box){setTimeout(()=>{const i=+k.split("-")[0],art=box.closest(".day"),kr=art&&art.querySelector(".krings");if(kr)morphRings(kr,dayRings(i,dayInfo(i)))},0);
-  if(on)st.done[k]=1;else delete st.done[k];
+  if(on)st.done[k]=1;else{delete st.done[k];if(st.mlock&&st.mlock[k]!=null){st.mlock=Object.assign({},st.mlock);delete st.mlock[k]}}
   box.checked=on;
   const b=box.closest(".meal").querySelector(".mb");b&&b.classList.toggle("done",on);
   save();prog();
@@ -1957,7 +1959,7 @@ const _renderBase=render;let animOn=false;setTimeout(()=>animOn=true,2500);
 render=function(){const old=animOn&&view==="week"?snapMeals():null;if(old)flushTyping();_renderBase();if(old&&typeChanged(old))toastUpdate()};
 $("mvClose").addEventListener("click",()=>closeOv("mineOv"));
 $("mineOv").addEventListener("click",e=>{if(e.target.id==="mineOv")closeOv("mineOv")});
-$("days").addEventListener("click",e=>{const b=e.target.closest("[data-tg]");if(!b)return;e.stopPropagation();const i=+b.dataset.tg,nt=!isTrain(i);st.dtype=Object.assign({},st.dtype);if(nt===TRAIN.includes(i%7))delete st.dtype[i];else st.dtype[i]=nt?1:0;save();render()},true);
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-tg]");if(!b)return;e.stopPropagation();const i=+b.dataset.tg,nt=!isTrain(i);st.mlock=Object.assign({},st.mlock);MEALS.forEach((_,m)=>{const k=i+"-"+m;if(st.done[k]){if(st.mlock[k]==null)st.mlock[k]=nt?0:1;else if(!!st.mlock[k]===nt)delete st.mlock[k]}else delete st.mlock[k]});st.dtype=Object.assign({},st.dtype);if(nt===TRAIN.includes(i%7))delete st.dtype[i];else st.dtype[i]=nt?1:0;save();render()},true);
 /* ===== Produit sans valeurs : estimation Ciqual, photo de l'étiquette, saisie ===== */
 const CIQ_CAT=[[/skyr/,"skyr"],[/fromage.blanc/,"fblanc"],[/yaourt|yogurt|yoghurt/,"ynature"],[/pain.de.mie|sandwich.bread/,"pain"],[/biscuit|cookie|g[aâ]teau|cake|viennois/,"gateau"],[/chocolat.noir|dark.chocolate/,"chocnoir"],[/p[aâ]te.[aà].tartiner|spread/,"patetartiner"],[/chocolat|chocolate/,"choco"],[/muesli|granola|c[ée]r[ée]ales|cereal/,"muesli"],[/chips|crisps/,"chips"],[/jambon|\bham/,"jambon"],[/\bthon|tuna/,"thon"],[/saumon|salmon/,"saumon"],[/poulet|chicken/,"poulet"],[/dinde|turkey/,"dinde"],[/compote|apple.sauce/,"pomme"],[/p[aâ]tes|pasta/,"pates_std"],[/\briz\b|rice/,"riz"],[/lentille|lentil/,"lentilles_cuit"],[/pois.chiche|chickpea/,"poischiches"],[/houmous|hummus/,"houmous"],[/pizza/,"pizza"],[/glace|ice.cream/,"glace"],[/soda|cola/,"soda"],[/\bjus\b|juice/,"jus"],[/fromage|cheese/,"fromage"],[/\boeufs?|œufs?|\beggs?/,"oeuf"],[/\blait\b|milk/,"lait"],[/\bpain|bread/,"painblanc"],[/barre|bar\b/,"barre"],[/amande|almond/,"amandes"],[/noix|walnut|nuts/,"noix"]];
 function nutLabel(k){const g=GEN.find(x=>x[0]===k);if(g)return g[1];const c=CAT_BY_ID[k];return c?c.n:({tartine_craq:"tartines craquantes",galette_riz:"galettes de riz",pates_std:"pâtes",lentilles_cuit:"lentilles cuites",fruits_secs:"fruits secs"}[k]||String(k).replace(/_/g," "))}
@@ -2221,7 +2223,7 @@ render();goToday(true);
     db=await window.claude?.use?.("db");
     if(!db){$("saveNote").textContent="Tes coches sont enregistrées sur cet appareil.";return}
     const snap=await db.doc("suivi/etat").get();
-    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5)}}
+    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5),mlock:Object.assign({},r.mlock,local.mlock),snd:local.snd!=null?local.snd:r.snd}}
     ready=true;
     if(Object.keys(st.done).length||Object.keys(st.log).length||st.start!=="2027-01-04")save();
     render();
