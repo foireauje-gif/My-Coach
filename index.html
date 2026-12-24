@@ -129,6 +129,15 @@ header p{margin:8px 0 0;color:#d6ecea;max-width:70ch}
 </div></div>
 
 <style>
+.wkband{grid-column:1/-1;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid #000;box-shadow:0 6px 20px rgba(15,61,62,.08);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wkh{display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(120deg,#3d4b57,#5d6d7a);color:#fff}
+.wkh h3{flex:1;font-size:22px;line-height:1.15;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wkh h3 small{font-size:13.5px;font-weight:600;opacity:.85;margin-left:6px}
+.wkchev{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.18);font-size:15px;transition:transform .3s}.wkband:not(.open) .wkchev{transform:rotate(-90deg)}
+@media (max-width:480px){.wkdone em{display:none}.wkh{gap:8px;padding-left:12px;padding-right:12px}}.wkdone i{font-style:normal}.wkdone em{font-style:normal}
+.wkdone{font-size:12.5px;font-weight:800;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 10px}
+.wkstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 8px;text-align:center}.wkstats b{display:block;font-size:24px;color:#13312f}.wkstats b i{font-style:normal;font-size:14px;color:#6b7c7b;font-weight:600}.wkstats small{display:block;font-size:12.5px;line-height:1.25;color:#5d6d6c}
+.wkbar{height:8px;margin:4px 16px 0;border-radius:99px;background:#e3ebea;overflow:hidden}.wkbar i{display:block;height:100%;background:linear-gradient(90deg,#14a38b,#2cc5a8);border-radius:inherit}
+.wkhint{margin:0;padding:10px 16px 12px;text-align:center;font-size:13.5px;font-weight:700;color:#127e6d}.wkband.open .wkhint{padding:9px 16px}
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:8px}
 .day{border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 6px 20px rgba(15,61,62,.08);border:1px solid #000}
 .day{display:flex;flex-direction:column}.day>.meals{flex:1 0 auto}.day>.kc{margin-top:auto}
@@ -278,7 +287,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 63</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 64</span></span></footer>
 </div></main>
 
 <style>
@@ -1466,10 +1475,15 @@ addEventListener("load",()=>{try{goToday(true)}catch(e){}});
 function goToday(force){const ti=todayIdx();if(ti<0||ti>=DAYS)return;const changed=ti!==LAST_DAY;LAST_DAY=ti;
   if(view==="week"&&(Math.floor(ti/7)!==week||changed||force)){week=Math.floor(ti/7);render()}
   setTimeout(()=>{const el=document.querySelector(".day.today");if(el&&view==="week")el.scrollIntoView({behavior:"smooth",block:"start"})},force?900:300)}
+const SESS_WEEK=new Set();
+function weekBand(w,open){const s=w*7;let meals=0,full=0,se=0;for(let i=s;i<s+7;i++){const n=doneCount(i);meals+=n;if(n===MEALS.length)full++;if(dayInfo(i).t)se++}
+  const tot=7*MEALS.length,pc=Math.round(meals/tot*100);
+  return `<article class="wkband${open?" open":""}" data-wk="${w}" role="button" tabindex="0" aria-expanded="${open}" aria-label="Semaine ${w+1} terminée : ${open?"replier":"afficher"} les journées"><div class="wkh"><span class="wkchev" aria-hidden="true">▾</span><h3>Semaine ${w+1} <small>${(()=>{const a=addD(start(),s),b=addD(start(),s+6);return esc(a.getMonth()===b.getMonth()?a.getDate()+"–"+fmt(b,{day:"numeric",month:"short"}):fmt(a,{day:"numeric",month:"short"})+" – "+fmt(b,{day:"numeric",month:"short"}))})()}</small></h3><span class="wkdone"><i aria-hidden="true">✓</i><em> Terminée</em></span></div>${open?`<p class="wkhint">Touche ici pour replier la semaine</p>`:`<div class="wkstats"><div><b>${meals}<i>/${tot}</i></b><small>repas cochés</small></div><div><b>${full}<i>/7</i></b><small>journées complètes</small></div><div><b>${se}</b><small>séance${se>1?"s":""}</small></div></div><div class="wkbar"><i style="width:${pc}%"></i></div><p class="wkhint">Touche pour voir les 7 journées</p>`}</article>`}
 function renderWeek(){
   const s=week*7,ti=todayIdx();
   $("navTitle").textContent="Semaine "+(week+1);
-  $("days").innerHTML=Array.from({length:7},(_,k)=>{
+  const past=s+6<ti,wOpen=SESS_WEEK.has(week);
+  $("days").innerHTML=(past?weekBand(week,wOpen):"")+(past&&!wOpen?"":Array.from({length:7},(_,k)=>{
     const i=s+k,d=dayInfo(i);
     return `<article class="day${d.t?" t":""}${i===ti?" today":""}${isFold(i)?" fold":""}" data-day="${i}"><div class="dh" data-fold="${i}"><button class="dfold" data-fold="${i}" aria-expanded="${!isFold(i)}" aria-label="Replier ou déplier la journée"><i aria-hidden="true">▾</i></button><h3><span class="dl">${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</span><span class="ds">${esc(fmt(d.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span class="dx">${esc(fmt(d.date,{weekday:"short",day:"numeric"}))}</span></h3><span class="dsum">${(()=>{const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0);return n===MEALS.length?"✓ 5/5":n+"/"+MEALS.length})()}</span><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}<em class="mfait" aria-hidden="true"><i>✓</i>Fait</em></small><span>${esc(txt)}</span>${mealBadProds(txt).length?`<i class="mwarn">⚠ Valeurs à vérifier : touche le repas</i>`:""}<b class="mrib" aria-hidden="true">Mangé</b></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
   return `<div class="kch"><span class="tag">Total du jour</span>${q.free?`<span class="kfree">+ repas libre</span>`:""}</div>
@@ -1478,7 +1492,7 @@ function renderWeek(){
   <li><span>Eau</span><b>~${d.t?"2,5":"2"} L</b><small>${d.t?"repère EFSA + séance":"repère EFSA"}</small></li>
   <li class="${se<=5?"ok":se<=6?"mid":"hi"}"><span>Sel</span><b>${String(Math.round(se*10)/10).replace(".",",")} g</b><small>maximum OMS (5 g)</small></li>
   <li><span>Journée</span><b>${d.t?"Séance":"Repos"}</b><small>${d.t?"bonne séance":"récupération"}</small></li></ul></div></div>${motivHTML(i)}`})()}</div></article>`
-  }).join("");
+  }).join(""));
   const l=st.log["w"+week]||{};
   $("logTitle").textContent="Suivi de la semaine "+(week+1);
   $("wPoids").value=l.p||"";$("wTaille").value=l.t||"";$("wNote").value=l.n||"";
@@ -1569,7 +1583,9 @@ document.querySelector(".targets").addEventListener("click",e=>{const b=e.target
 $("dClose").addEventListener("click",()=>closeOv("detail"));
 for(const id of["detail","confirm"])$(id).addEventListener("click",e=>{if(e.target.id===id){if(id==="confirm")pending=null;closeOv(id)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){pending=null;closeOv("detail");closeOv("confirm")}});
-$("grid").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;week=Math.floor(+c.dataset.i/7);setView("week")});
+$("grid").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;const i=+c.dataset.i;week=Math.floor(i/7);if(i<todayIdx()){SESS_WEEK.add(week);SESS_FOLD.set(i,false)}setView("week");setTimeout(()=>{const el=document.querySelector('.day[data-day="'+i+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)});
+$("days").addEventListener("keydown",e=>{const b=e.target.closest("[data-wk]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();b.click()}});
+$("days").addEventListener("click",e=>{const wb=e.target.closest("[data-wk]");if(!wb)return;const w=+wb.dataset.wk;if(SESS_WEEK.has(w))SESS_WEEK.delete(w);else SESS_WEEK.add(w);render();setTimeout(()=>{const t=document.querySelector(".wkband");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},60)});
 for(const [id,key] of [["wPoids","p"],["wTaille","t"],["wNote","n"]])$(id).addEventListener("input",e=>{const k="w"+week;st.log[k]=Object.assign({},st.log[k],{[key]:e.target.value});save()});
 
 let gSel=null,gLikes=[],gDis=[];
