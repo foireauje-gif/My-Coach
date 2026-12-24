@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 75</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 76</span></span></footer>
 </div></main>
 
 <style>
@@ -620,6 +620,11 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .estban.ok{background:rgba(34,197,94,.14)}.estbt{margin-top:8px}
 .lblf{display:grid;gap:8px;margin-top:12px}
 .lfg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.platb{border-style:solid!important;background:light-dark(#dff4ee,#123029)!important}
+.plq{gap:8px}.plrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(15,118,110,.18)}.plrow.off{opacity:.45}
+.plchk input{width:22px;height:22px;accent-color:#0f766e}.plmain{display:grid;gap:4px;min-width:0}.plnom{font-weight:800;font-size:14.5px}.plmain select{font:inherit;font-size:13px;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;max-width:100%}
+.pldry{font-size:12px;color:light-dark(#5d6d6c,#9fb7b4)}.plg{display:flex;align-items:center;gap:4px;font-weight:700}.plg input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
+.plspin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(15,118,110,.25);border-top-color:#0f766e;vertical-align:-3px;margin-right:6px;animation:plsp .8s linear infinite}@keyframes plsp{to{transform:rotate(360deg)}}
 .photob{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:2px dashed #0f766e;color:light-dark(#0f5e57,#9fe7d8);font-weight:800;cursor:pointer;background:light-dark(#eef8f5,#16302b)}
 .foods li.hasChg{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
 .foods li.hasChg>b,.foods li.hasChg>span{grid-column:1}.foods li.hasChg>.chg{grid-column:2;grid-row:1 / span 2}
@@ -1895,7 +1900,7 @@ const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const COUNT={oeuf:["œuf","œufs",""],pomme:["pomme","pommes",""],banane:["banane","bananes",""],orange:["orange","oranges",""],kiwi:["kiwi","kiwis",""],poire:["poire","poires",""],clementine:["clémentine","clémentines",""],pain:["tranche","tranches"," de pain complet"],painblanc:["tranche","tranches"," de pain blanc"],skyr:["skyr","skyrs"," nature"],ygrec:["yaourt grec 0 %","yaourts grecs 0 %",""],ynature:["yaourt nature","yaourts nature",""],jambon:["tranche","tranches"," de jambon blanc"],knacki:["knacki","knacki",""],galette_riz:["galette","galettes"," de riz"],tartine_craq:["tartine craquante","tartines craquantes",""],avocat:["avocat","avocats",""]};
 function countText(k,n){const c=COUNT[k];if(!c)return null;const nn=n===.5?"½":String(n);return nn+" "+(n>1?c[1]:c[0])+c[2]}
 function genItem(key,label,g,t){const v=NUT[key].slice(0,10),code="gen:"+key;return{code,key,name:lc(label.replace(/\s*\(.*?\)\s*/g," ").replace(/,.*$/,"").trim()),v,g,t}}
-const gde=n=>/^[aeiouyhéèêâàîôœ]/i.test(n)?"d'":"de ";
+const gde=n=>/^h(aricot|achis|areng|omard|amburger|ot\b|ot-dog)/i.test(n)?"de ":/^[aeiouyhéèêâàîôœ]/i.test(n)?"d'":"de ";
 function itemTxt(it){return it.t||(it.g+" g "+gde(it.name)+it.name)}
 function itemNut(it){return{k:it.v[0]*it.g/100,p:it.v[1]*it.g/100}}
 function r5g(g){return Math.max(5,Math.round(g/5)*5)}
@@ -2041,9 +2046,48 @@ function morphRings(oldC,html){
 }
 const norm2=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe");
 /* sélecteur d'aliment : saisie, nombre ou poids, scan ; confirm = bouton de validation */
+/* ===== Photo de l'assiette (relais Mistral) ===== */
+const PHOTO_API="";   // adresse du relais Cloudflare, ex. https://mycoach-photo.xxx.workers.dev
+const PL_TOK=t=>norm2(t).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(cuit|cuite|cuits|cuites|avec|sans|aux|des|les|une|grille|grillee|frais|fraiche|nature)$/.test(w)).map(w=>w.replace(/(es|s|x)$/,""));
+const PL_DRY={riz:2.7,pates:2.2,pates_std:2.2,quinoa:2.8,lentilles:2.5,semoule:2.5,boulgour:2.6};
+function plDry(k){if(PL_DRY[k])return PL_DRY[k];const g=GEN.find(([x])=>x===k),n=g?norm2(g[1]):"";return NUT[k]&&NUT[k][0]>=300&&!/cuit|avoine|flocon|muesli|granola|pain|biscotte|cracker|galette/.test(n)&&/\briz\b|pate|quinoa|semoule|boulgour|lentille|pois chiche|haricot|couscous|ble\b|polenta/.test(n)?2.5:0}
+function plMatch(name){const a=new Set(PL_TOK(name));if(!a.size)return[];return GEN.map(([k,n])=>{const b=PL_TOK(n);let sc=0;b.forEach(w=>{if(a.has(w))sc+=2;else if([...a].some(x=>x.startsWith(w)||w.startsWith(x)))sc+=1});return[k,n,sc-b.length*.15]}).filter(x=>x[2]>.5).sort((x,y)=>y[2]-x[2]).slice(0,5)}
+function plShrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1024,r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.75))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
+function platePhoto(qb,sg,reset,addAll){
+  scanSnd();sg.innerHTML="";reset();
+  const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.setAttribute("capture","environment");
+  fi.onchange=async()=>{const file=fi.files&&fi.files[0];if(!file)return;
+    const msg=(t,cls)=>{qb.innerHTML=`<div class="ivq plq"><p class="scmsg ${cls||""}" aria-live="polite">${t}</p></div>`};
+    if(!PHOTO_API){msg("La photo d'assiette n'est pas encore branchée : il manque l'adresse du relais.","verr");return}
+    msg(`<span class="plspin" aria-hidden="true"></span> Analyse en cours…`);
+    let img;try{img=await plShrink(file)}catch(e){msg("Impossible de lire cette photo. Essaie avec une autre.","verr");return}
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);let js=null,code=0;
+    try{const r=await fetch(PHOTO_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:img,liste:GEN.map(([k,n])=>k+"|"+n)}),signal:ctl.signal});code=r.status;js=await r.json().catch(()=>null)}catch(e){code=-1}
+    clearTimeout(tm);
+    if(code===503||code===429||code===-1){msg("Service occupé, réessaie dans un instant.","verr");return}
+    if(!js||!Array.isArray(js.items)){msg("L'analyse n'a pas abouti. Réessaie, ou ajoute les aliments à la main.","verr");return}
+    if(!js.items.length){msg("Je ne vois pas d'aliment sur cette photo. Essaie de cadrer l'assiette de plus près.","verr");return}
+    const rows=js.items.map(x=>{const opts=[];if(x.id&&NUT[x.id]){const g=GEN.find(([k])=>k===x.id);opts.push([x.id,g?g[1]:x.nom])}plMatch(x.nom).forEach(([k,n])=>{if(!opts.some(o=>o[0]===k))opts.push([k,n])});return{nom:x.nom,g:x.g||100,opts:opts.slice(0,5),off:!opts.length}});
+    rows.forEach(r=>{if(!r.k&&r.opts[0])r.k=r.opts[0][0]});
+    const draw=()=>{qb.innerHTML=`<div class="ivq plq"><div class="ivqh"><b>Aliments trouvés sur la photo</b><small>Vérifie chaque ligne : les quantités sont estimées.</small></div>
+      ${rows.map((r,i)=>`<div class="plrow${r.off?" off":""}"><label class="plchk"><input type="checkbox" data-pc="${i}"${r.off?"":" checked"} aria-label="Garder ${esc(r.nom)}"></label><div class="plmain"><span class="plnom">${esc(r.nom)}</span>${r.k&&plDry(r.k)?`<small class="pldry">Poids cuit : converti en poids cru pour le calcul</small>`:""}${r.opts.length?`<select data-ps="${i}" aria-label="Aliment Ciqual pour ${esc(r.nom)}">${r.opts.map(([k,n])=>`<option value="${k}"${k===r.k?" selected":""}>${esc(n)}</option>`).join("")}</select>`:`<small class="verr">Pas d'équivalent : décoche-le et ajoute-le à la main.</small>`}</div><label class="plg"><input type="number" inputmode="numeric" min="5" max="1500" step="5" data-pg="${i}" value="${r.g}" aria-label="Grammes de ${esc(r.nom)}"><span>g</span></label></div>`).join("")}
+      <p class="scmsg verr" id="plErr" aria-live="polite"></p><div class="fprow"><button class="photob" id="plNo">Annuler</button><button class="danger fpok" id="plOk">Ajouter ces aliments</button></div></div>`;
+      rows.forEach((r,i)=>{if(!r.k&&r.opts[0])r.k=r.opts[0][0]});
+      qb.querySelectorAll("[data-pc]").forEach(c=>c.onchange=()=>{rows[+c.dataset.pc].off=!c.checked;c.closest(".plrow").classList.toggle("off",!c.checked)});
+      qb.querySelectorAll("[data-ps]").forEach(c=>c.onchange=()=>{rows[+c.dataset.ps].k=c.value;draw()});
+      qb.querySelectorAll("[data-pg]").forEach(c=>c.oninput=()=>{rows[+c.dataset.pg].g=parseFloat(String(c.value).replace(",","."))});
+      $("plNo").onclick=()=>{qb.innerHTML=""};
+      $("plOk").onclick=()=>{const keep=rows.filter(r=>!r.off);const e=$("plErr");
+        if(!keep.length){e.textContent="Coche au moins un aliment.";return}
+        const bad=keep.find(r=>!r.k||!NUT[r.k]);if(bad){e.textContent=`« ${bad.nom} » n'a pas d'équivalent : décoche-le.`;return}
+        const badg=keep.find(r=>!(r.g>=5&&r.g<=1500));if(badg){e.textContent=`Indique un poids entre 5 et 1500 g pour « ${badg.nom} ».`;return}
+        const lab=k=>{const g=GEN.find(([x])=>x===k);return g?g[1]:k};
+        qb.innerHTML="";addAll(keep.map(r=>{const f=plDry(r.k),L=lab(r.k);if(!f)return genItem(r.k,L,Math.round(r.g));const dry=Math.max(5,Math.round(r.g/f/5)*5),it=genItem(r.k,L,dry);it.t=`${dry} g ${gde(it.name)}${it.name} (poids cru, ≈ ${Math.round(r.g)} g cuits)`.replace(/\s+/g," ");return it}))}};
+    draw()};
+  fi.click()}
 function foodPicker(box,onItem,ph,confirm,onPreview){
   const id="fp"+Math.random().toString(36).slice(2,7);
-  box.innerHTML=`<input id="${id}i" class="ivin" autocomplete="off" placeholder="${ph||"Tape un aliment : œuf, poulet, skyr…"}" aria-label="Aliment"><div class="ivsug" id="${id}s"></div><div id="${id}q"></div><div class="fprow"><button class="photob" id="${id}c">▥ Scanner le code-barres</button><button class="photob" id="${id}l">✎ Saisir un produit</button>${confirm?`<button class="danger fpok" id="${id}k" disabled>${confirm}</button>`:""}</div>`;
+  box.innerHTML=`<input id="${id}i" class="ivin" autocomplete="off" placeholder="${ph||"Tape un aliment : œuf, poulet, skyr…"}" aria-label="Aliment"><div class="ivsug" id="${id}s"></div><div id="${id}q"></div><div class="fprow">${confirm?`<button class="photob platb" id="${id}p">📷 Photo de l'assiette</button>`:""}<button class="photob" id="${id}c">▥ Scanner le code-barres</button><button class="photob" id="${id}l">✎ Saisir un produit</button>${confirm?`<button class="danger fpok" id="${id}k" disabled>${confirm}</button>`:""}</div>`;
   const inp=$(id+"i"),sg=$(id+"s"),qb=$(id+"q"),ok=confirm?$(id+"k"):null;let cur=null;
   const emit=it=>{cur=it;if(ok){ok.disabled=false;if(onPreview)onPreview(it)}else onItem(it)};
   if(ok)ok.onclick=()=>{if(cur)onItem(cur)};
@@ -2067,6 +2111,7 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
     sg.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{const c=b.dataset.pc,p=st.products[c];pickProd({code:c,name:p.n,v:p.v,sat:p.sat})})};
   inp.onkeydown=e=>{if(e.key==="Enter"){const b=sg.querySelector("[data-pc],[data-gk]");if(b)b.click()}};
   $(id+"c").onclick=()=>openScan(p=>pickProd(p));
+  if(confirm)$(id+"p").onclick=()=>platePhoto(qb,sg,()=>{if(ok)ok.disabled=true;cur=null},list=>list.forEach(it=>onItem(it)));
   $(id+"l").onclick=()=>{sg.innerHTML="";if(ok)ok.disabled=true;cur=null;const F=[["k","Énergie (kcal)"],["p","Protéines (g)"],["gl","Glucides (g)"],["s","dont sucres (g)"],["l","Lipides / matières grasses (g)"],["sat","dont acides gras saturés (g)"],["f","Fibres (g)"],["se","Sel (g)"]];
     qb.innerHTML=`<div class="lblf pl"><div class="pkg">Nouveau produit · valeurs pour 100 g</div>
       <label class="ecday">Nom du produit<input id="${id}n" autocomplete="off" placeholder="Ex. Galettes de maïs Bjorg" value="${esc(inp.value.trim())}"></label>
