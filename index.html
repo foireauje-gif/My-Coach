@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 71</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 72</span></span></footer>
 </div></main>
 
 <style>
@@ -1808,7 +1808,7 @@ function isDenseNatural(pr,n,nova){const nm=(prodName(pr)+" "+(pr.categories_tag
   const nat=/noix|pécan|pecan|amande|noisette|cajou|pistache|macadamia|graines?|seeds|en:nuts|nut-|cacahu|arachide|peanut|huile d.olive|olive-oil|avocat|beurre de cacahu/.test(nm);
   return n.k!=null&&n.k>400&&(nat||(nova&&nova<=2&&(n.s==null||n.s<=10)&&(n.sat==null||n.sat<=10)))}
 function fmtN(v){return String(Math.round(v*10)/10).replace(".",",")}
-function openScan(){
+function openScan(){scanSnd();
   scanProd=null;$("scRes").innerHTML="";$("scCode").value="";$("scMsg").textContent="";
   openOv("scan");startCam();
 }
@@ -1835,7 +1835,7 @@ async function lookupProduct(code){
   try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields="+OFF_FIELDS);js=await r.json()}
   catch(e){$("scMsg").textContent="Impossible de joindre Open Food Facts : vérifie ta connexion. Dans la version Claude, l'accès peut être bloqué : utilise la version GitHub.";return}
   if(!js||js.status!==1||!js.product){$("scMsg").textContent="Produit introuvable dans Open Food Facts (code "+code+"). Tu peux l'ajouter avec leur appli gratuite.";return}
-  $("scMsg").textContent="";scanProd={code,pr:js.product};renderProduct();
+  $("scMsg").textContent="";scanProd={code,pr:js.product};foundSnd();renderProduct();
 }
 function renderProduct(){
   const {code,pr}=scanProd,n=offNut(pr),vd=offVerdict(pr,st.prog),name=prodName(pr);
@@ -1997,7 +1997,7 @@ lookupProduct=async function(code){
   if(!js||js.status!==1||!js.product){$("scMsg").textContent="";scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=`<div class="mban low">⚠ Produit introuvable dans Open Food Facts (code ${esc(code)}).</div><p class="nsrc">Saisis les valeurs « pour 100 g » de son tableau nutritionnel : l'appli fera le reste.</p>`+labelForm(true);wireLabelForm();return}
   const pr=js.product;$("scMsg").textContent="";
   if(noValues(pr)){const k=ciqEstimate(pr);if(k)applyEst(pr,k)}
-  scanProd={code,pr};renderProduct();
+  scanProd={code,pr};foundSnd();renderProduct();
 };
 const _renderProductO=renderProduct;
 renderProduct=function(){
@@ -2238,7 +2238,7 @@ function sndUndo(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,13
 function unreward(){if(sndOn())sndUndo()}
 function sndShimmer(){const c=ac();if(!c)return;const t=c.currentTime+.03;[1318.5,1568,1975.5,2637].forEach((f,k)=>tone(c,f,t+k*.06,.5,.035));for(let k=0;k<10;k++)tone(c,3000+Math.random()*2500,t+.08+k*.04,.22,.012)}
 function shimmer(){try{if(sndOn())sndShimmer()}catch(e){}}
-let lastShim=0;document.addEventListener("click",e=>{const b=e.target.closest('button,[role="button"],.mb,a[href],summary');if(!b||b.id==="sndBtn"||b.closest(".chk")||b.disabled)return;if(sndOn())setTimeout(()=>{if(performance.now()-lastShim>200)sndUndo()},0)},true);
+let lastShim=0;function scanSnd(){try{if(sndOn())sndUndo()}catch(e){}}function foundSnd(){try{if(sndOn())sndTick();buzz(30)}catch(e){}}
 function buzz(p){try{if(sndOn()&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="shk";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";d.innerHTML="<i></i><i></i><b></b>";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
 function reward(box,i){const full=MEALS.every((_,m)=>st.done[i+"-"+m]);
