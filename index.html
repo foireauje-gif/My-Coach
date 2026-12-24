@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 81</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 82</span></span></footer>
 </div></main>
 
 <style>
@@ -623,7 +623,7 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .platb{border-style:solid!important;background:light-dark(#dff4ee,#123029)!important}
 .plq{gap:8px}.plrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(15,118,110,.18)}.plrow.off{opacity:.45}
 .plchk input{width:22px;height:22px;accent-color:#0f766e}.plmain{display:grid;gap:4px;min-width:0}.plnom{font-weight:800;font-size:14.5px}.plmain select{font:inherit;font-size:13px;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;max-width:100%}
-.plcam{aspect-ratio:4/3;margin-top:0}.pldet{display:block;margin-top:4px;font-weight:600;opacity:.8}.pldry{font-size:12px;color:light-dark(#5d6d6c,#9fb7b4)}.plg{display:flex;align-items:center;gap:4px;font-weight:700}.plg input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
+.plcam{aspect-ratio:4/3;margin-top:0}.pldet{display:block;margin-top:4px;font-weight:600;opacity:.8}.plnin{font:inherit;font-weight:800;font-size:14.5px;padding:7px 9px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;min-width:0;width:100%}.pladd{min-height:46px;font-size:14px;margin-top:4px}.pldry{font-size:12px;color:light-dark(#5d6d6c,#9fb7b4)}.plg{display:flex;align-items:center;gap:4px;font-weight:700}.plg input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
 .plspin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(15,118,110,.25);border-top-color:#0f766e;vertical-align:-3px;margin-right:6px;animation:plsp .8s linear infinite}@keyframes plsp{to{transform:rotate(360deg)}}
 .photob{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:2px dashed #0f766e;color:light-dark(#0f5e57,#9fe7d8);font-weight:800;cursor:pointer;background:light-dark(#eef8f5,#16302b)}
 .foods li.hasChg{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
@@ -2051,6 +2051,10 @@ const PHOTO_API="https://mycoach-photo.foireauje.workers.dev";   // adresse du r
 const PL_TOK=t=>norm2(t).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(cuit|cuite|cuits|cuites|avec|sans|aux|des|les|une|grille|grillee|frais|fraiche|nature)$/.test(w)).map(w=>w.replace(/(es|s|x)$/,""));
 const PL_DRY={riz:2.7,pates:2.2,pates_std:2.2,quinoa:2.8,lentilles:2.5,semoule:2.5,boulgour:2.6};
 function plDry(k){if(PL_DRY[k])return PL_DRY[k];const g=GEN.find(([x])=>x===k),n=g?norm2(g[1]):"";return NUT[k]&&NUT[k][0]>=300&&!/cuit|avoine|flocon|muesli|granola|pain|biscotte|cracker|galette/.test(n)&&/\briz\b|pate|quinoa|semoule|boulgour|lentille|pois chiche|haricot|couscous|ble\b|polenta/.test(n)?2.5:0}
+function plOpts(name,id){const out=[],add=(k,n)=>{if(k&&NUT[k]&&!out.some(o=>o[0]===k))out.push([k,n])};
+  if(id&&NUT[id]){const g=GEN.find(([k])=>k===id);add(id,g?g[1]:name)}
+  const v=norm2(String(name||"").trim());if(v.length>=2)GEN.filter(([,n])=>norm2(n).includes(v)).sort((a,b)=>norm2(a[1]).indexOf(v)-norm2(b[1]).indexOf(v)).forEach(([k,n])=>add(k,n));
+  plMatch(name).forEach(([k,n])=>add(k,n));return out.slice(0,6)}
 function plMatch(name){const a=new Set(PL_TOK(name));if(!a.size)return[];return GEN.map(([k,n])=>{const b=PL_TOK(n);let sc=0;b.forEach(w=>{if(a.has(w))sc+=2;else if([...a].some(x=>x.startsWith(w)||w.startsWith(x)))sc+=1});return[k,n,sc-b.length*.15]}).filter(x=>x[2]>.5).sort((x,y)=>y[2]-x[2]).slice(0,5)}
 function plShrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1024,r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.75))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
 let plStream=null;const plStop=()=>{if(plStream){plStream.getTracks().forEach(t=>t.stop());plStream=null}};
@@ -2073,19 +2077,24 @@ function platePhoto(qb,sg,reset,addAll){
     if(code===503||code===429){msg("Service occupé, réessaie dans un instant."+det,"verr",again);wire();return}
     if(!js||!Array.isArray(js.items)){msg("L'analyse n'a pas abouti. Réessaie, ou ajoute les aliments à la main."+(det||` <small class="pldet">(code ${code})</small>`),"verr",again);wire();return}
     if(!js.items.length){msg("Je ne vois pas d'aliment sur cette photo. Essaie de cadrer l'assiette de plus près.","verr",again);wire();return}
-    const rows=js.items.map(x=>{const opts=[];if(x.id&&NUT[x.id]){const g=GEN.find(([k])=>k===x.id);opts.push([x.id,g?g[1]:x.nom])}plMatch(x.nom).forEach(([k,n])=>{if(!opts.some(o=>o[0]===k))opts.push([k,n])});return{nom:x.nom,g:x.g||100,opts:opts.slice(0,5),off:!opts.length}});
-    rows.forEach(r=>{if(!r.k&&r.opts[0])r.k=r.opts[0][0]});
-    const draw=()=>{qb.innerHTML=`<div class="ivq plq"><div class="ivqh"><b>Aliments trouvés sur la photo</b><small>Vérifie chaque ligne : les quantités sont estimées.</small></div>
-      ${rows.map((r,i)=>`<div class="plrow${r.off?" off":""}"><label class="plchk"><input type="checkbox" data-pc="${i}"${r.off?"":" checked"} aria-label="Garder ${esc(r.nom)}"></label><div class="plmain"><span class="plnom">${esc(r.nom)}</span>${r.k&&plDry(r.k)?`<small class="pldry">Poids cuit : converti en poids cru pour le calcul</small>`:""}${r.opts.length?`<select data-ps="${i}" aria-label="Aliment Ciqual pour ${esc(r.nom)}">${r.opts.map(([k,n])=>`<option value="${k}"${k===r.k?" selected":""}>${esc(n)}</option>`).join("")}</select>`:`<small class="verr">Pas d'équivalent : décoche-le et ajoute-le à la main.</small>`}</div><label class="plg"><input type="number" inputmode="numeric" min="5" max="1500" step="5" data-pg="${i}" value="${r.g}" aria-label="Grammes de ${esc(r.nom)}"><span>g</span></label></div>`).join("")}
+    const rows=js.items.map(x=>{const opts=plOpts(x.nom,x.id);return{nom:x.nom,g:x.g||100,opts,k:opts[0]?opts[0][0]:null,off:!opts.length}});
+    const zone=(r,i)=>`${r.k&&plDry(r.k)?`<small class="pldry">Poids cuit : converti en poids cru pour le calcul</small>`:""}${r.opts.length?`<select data-ps="${i}" aria-label="Équivalent Ciqual pour la ligne ${i+1}">${r.opts.map(([k,n])=>`<option value="${k}"${k===r.k?" selected":""}>${esc(n)}</option>`).join("")}</select>`:`<small class="verr">${r.nom.trim()?"Pas d'équivalent : essaie un autre nom, ou décoche la ligne.":"Écris le nom de l'aliment."}</small>`}`;
+    const wireZone=i=>{const c=qb.querySelector(`[data-ps="${i}"]`);if(c)c.onchange=()=>{rows[i].k=c.value;qb.querySelector(`[data-pz="${i}"]`).innerHTML=zone(rows[i],i);wireZone(i)}};
+    const draw=(focus)=>{qb.innerHTML=`<div class="ivq plq"><div class="ivqh"><b>Aliments trouvés sur la photo</b><small>Vérifie chaque ligne : tu peux corriger le nom et les grammes, qui sont estimés.</small></div>
+      ${rows.map((r,i)=>`<div class="plrow${r.off?" off":""}"><label class="plchk"><input type="checkbox" data-pc="${i}"${r.off?"":" checked"} aria-label="Garder la ligne ${i+1}"></label><div class="plmain"><input class="plnin" data-pn="${i}" value="${esc(r.nom)}" placeholder="Nom de l'aliment" autocomplete="off" aria-label="Nom de l'aliment, ligne ${i+1}"><div data-pz="${i}">${zone(r,i)}</div></div><label class="plg"><input type="number" inputmode="numeric" min="5" max="1500" step="5" data-pg="${i}" value="${r.g}" aria-label="Grammes, ligne ${i+1}"><span>g</span></label></div>`).join("")}
+      <button class="photob pladd" id="plAdd">＋ Ajouter un aliment absent de la photo</button>
       <p class="scmsg verr" id="plErr" aria-live="polite"></p><div class="fprow"><button class="photob" id="plNo">Annuler</button><button class="danger fpok" id="plOk">Ajouter ces aliments</button></div></div>`;
-      rows.forEach((r,i)=>{if(!r.k&&r.opts[0])r.k=r.opts[0][0]});
       qb.querySelectorAll("[data-pc]").forEach(c=>c.onchange=()=>{rows[+c.dataset.pc].off=!c.checked;c.closest(".plrow").classList.toggle("off",!c.checked)});
-      qb.querySelectorAll("[data-ps]").forEach(c=>c.onchange=()=>{rows[+c.dataset.ps].k=c.value;draw()});
+      rows.forEach((_,i)=>wireZone(i));
+      qb.querySelectorAll("[data-pn]").forEach(c=>{let t=0;c.oninput=()=>{const i=+c.dataset.pn;rows[i].nom=c.value;clearTimeout(t);t=setTimeout(()=>{const r=rows[i];r.opts=plOpts(c.value);r.k=r.opts[0]?r.opts[0][0]:null;if(r.opts.length&&r.off&&c.value.trim()){r.off=false;const cb=qb.querySelector(`[data-pc="${i}"]`);cb.checked=true;cb.closest(".plrow").classList.remove("off")}qb.querySelector(`[data-pz="${i}"]`).innerHTML=zone(r,i);wireZone(i)},250)}});
       qb.querySelectorAll("[data-pg]").forEach(c=>c.oninput=()=>{rows[+c.dataset.pg].g=parseFloat(String(c.value).replace(",","."))});
+      $("plAdd").onclick=()=>{rows.push({nom:"",g:100,opts:[],k:null,off:false});draw(rows.length-1)};
+      if(focus!=null){const el=qb.querySelector(`[data-pn="${focus}"]`);if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}}
       $("plNo").onclick=()=>{qb.innerHTML=""};
       $("plOk").onclick=()=>{const keep=rows.filter(r=>!r.off);const e=$("plErr");
         if(!keep.length){e.textContent="Coche au moins un aliment.";return}
-        const bad=keep.find(r=>!r.k||!NUT[r.k]);if(bad){e.textContent=`« ${bad.nom} » n'a pas d'équivalent : décoche-le.`;return}
+        const vide=keep.find(r=>!r.nom.trim());if(vide){e.textContent="Une ligne cochée n'a pas de nom : écris-le, ou décoche la ligne.";return}
+        const bad=keep.find(r=>!r.k||!NUT[r.k]);if(bad){e.textContent=`« ${bad.nom} » n'a pas d'équivalent : essaie un autre nom, ou décoche la ligne.`;return}
         const badg=keep.find(r=>!(r.g>=5&&r.g<=1500));if(badg){e.textContent=`Indique un poids entre 5 et 1500 g pour « ${badg.nom} ».`;return}
         const lab=k=>{const g=GEN.find(([x])=>x===k);return g?g[1]:k};
         qb.innerHTML="";addAll(keep.map(r=>{const f=plDry(r.k),L=lab(r.k);if(!f)return genItem(r.k,L,Math.round(r.g));const dry=Math.max(5,Math.round(r.g/f/5)*5),it=genItem(r.k,L,dry);it.t=`${dry} g ${gde(it.name)}${it.name} (poids cru, ≈ ${Math.round(r.g)} g cuits)`.replace(/\s+/g," ");return it}))}};
