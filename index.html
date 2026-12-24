@@ -278,7 +278,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 62</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 63</span></span></footer>
 </div></main>
 
 <style>
@@ -399,6 +399,9 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 </div>
 <style>
 .shoprow{display:flex;justify-content:center;flex-wrap:nowrap;gap:6px;margin:0 0 14px}
+#scanBtn{display:none!important}
+.goalrow{display:none!important}
+.shoprow .shopb{min-height:54px;font-size:15.5px;max-width:260px}
 .shopb{flex:1 1 0;max-width:200px;white-space:nowrap;border:1px solid light-dark(#bfe6da,#2c5a50);color:light-dark(#0f5e57,#bdf2e4);background:light-dark(#e6f6f0,#1d3a34);font-weight:700;border-radius:999px;padding:0 8px;font-size:14px;line-height:1.15}
 .coach .swb{margin-top:8px}
 .shopb:active{background:light-dark(#d4efe6,#24463f)}
@@ -1447,8 +1450,9 @@ function save(){
 }
 function prog(){const n=total();$("progBar").style.width=(n/140*100)+"%";$("progTxt").textContent=n+" / 140 repas"}
 
-function isFold(i){const f=(st.fold||{})[i];return f!=null?!!f:i<todayIdx()}
-function toggleFold(i){st.fold=st.fold||{};const now=!isFold(i);const def=i<todayIdx();if(now===def)delete st.fold[i];else st.fold[i]=now?1:0;save();
+const SESS_FOLD=new Map();
+function isFold(i){const ti=todayIdx();if(i<=ti)return SESS_FOLD.has(i)?SESS_FOLD.get(i):i<ti;const f=(st.fold||{})[i];return f!=null?!!f:false}
+function toggleFold(i){st.fold=st.fold||{};const now=!isFold(i);if(i<=todayIdx())SESS_FOLD.set(i,now);else{if(!now)delete st.fold[i];else st.fold[i]=1;save()}
   const el=document.querySelector(`.day[data-day="${i}"]`);if(!el)return;const b=el.querySelector(".dfold");if(b)b.setAttribute("aria-expanded",String(!now));
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.toggle("fold",now);return}
   if(el._anim){el._anim.cancel&&el._anim.cancel();}
@@ -1458,6 +1462,7 @@ function toggleFold(i){st.fold=st.fold||{};const now=!isFold(i);const def=i<toda
   const a=el.animate([{height:h0+"px"},{height:h1+"px"}],{duration:now?540:1020,easing:"cubic-bezier(.2,.8,.2,1)"});el._anim=a;el.classList.add("chev");
   a.onfinish=()=>{el.style.overflow="";el.classList.remove("folding","unfolding");if(now)el.classList.add("fold");el._anim=null;if(!now){const r=el.getBoundingClientRect();if(r.bottom>innerHeight)el.scrollIntoView({behavior:"smooth",block:"nearest"})}}}
 let LAST_SEEN=Date.now(),LAST_DAY=todayIdx();
+addEventListener("load",()=>{try{goToday(true)}catch(e){}});
 function goToday(force){const ti=todayIdx();if(ti<0||ti>=DAYS)return;const changed=ti!==LAST_DAY;LAST_DAY=ti;
   if(view==="week"&&(Math.floor(ti/7)!==week||changed||force)){week=Math.floor(ti/7);render()}
   setTimeout(()=>{const el=document.querySelector(".day.today");if(el&&view==="week")el.scrollIntoView({behavior:"smooth",block:"start"})},force?900:300)}
