@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 78</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 79</span></span></footer>
 </div></main>
 
 <style>
@@ -2058,6 +2058,7 @@ function platePhoto(qb,sg,reset,addAll){
   scanSnd();sg.innerHTML="";reset();plStop();
   const msg=(t,cls,extra)=>{qb.innerHTML=`<div class="ivq plq"><p class="scmsg ${cls||""}" aria-live="polite">${t}</p>${extra||""}</div>`;qb.scrollIntoView({block:"nearest",behavior:"smooth"})};
   if(!PHOTO_API){msg("La photo d'assiette n'est pas encore branchée : il manque l'adresse du relais.","verr");return}
+  if(location.protocol!=="file:"&&!/\.github\.io$/.test(location.hostname)){msg("La photo d'assiette fonctionne seulement dans l'appli installée sur ton téléphone (version GitHub), pas dans cette version.","verr");return}
   const gallery=()=>{const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.onchange=async()=>{const file=fi.files&&fi.files[0];if(!file)return;try{analyse(await plShrink(file))}catch(e){msg("Impossible de lire cette photo. Essaie avec une autre.","verr")}};fi.click()};
   const again=`<div class="fprow"><button class="photob" data-plre>📷 Reprendre une photo</button></div>`;
   const wire=()=>{const r=qb.querySelector("[data-plre]");if(r)r.onclick=()=>platePhoto(qb,sg,reset,addAll)};
