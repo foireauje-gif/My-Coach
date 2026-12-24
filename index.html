@@ -296,7 +296,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 82</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 83</span></span></footer>
 </div></main>
 
 <style>
@@ -1835,12 +1835,21 @@ async function startCam(){
     catch(e){msg.textContent="Lecture automatique indisponible : tape le numéro sous le code-barres.";return}}
   let busy=false;scanTimer=setInterval(async()=>{if(busy||!scanStream)return;busy=true;try{const c=await detect();if(c&&/^\d{8,14}$/.test(c)){if(navigator.vibrate)navigator.vibrate(60);stopCam();$("scCode").value=c;lookupProduct(c)}}catch(e){}busy=false},350);
 }
+async function offGet(code){let last="net";
+  for(let k=0;k<3;k++){if(k)await new Promise(r=>setTimeout(r,k*1500));
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+    try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields="+OFF_FIELDS,{signal:ctl.signal});clearTimeout(tm);
+      if(r.status===404){try{return{js:await r.json()}}catch(e){return{js:{status:0}}}}
+      if(!r.ok){last="down";continue}
+      try{return{js:await r.json()}}catch(e){last="down";continue}}
+    catch(e){clearTimeout(tm);last=navigator.onLine===false?"offline":(ctl.signal.aborted?"down":"net")}}
+  return{err:last}}
+const offMsg=e=>e==="offline"?"Pas de connexion internet : vérifie ton réseau, puis réessaie.":e==="down"?"Open Food Facts est momentanément indisponible (panne de leur côté, souvent quelques minutes).":"Impossible de joindre Open Food Facts pour le moment.";
 async function lookupProduct(code){
   code=String(code).replace(/\D/g,"");if(code.length<8){$("scMsg").textContent="Le numéro doit faire 8 à 13 chiffres.";return}
   $("scMsg").textContent="Recherche du produit…";$("scRes").innerHTML="";
   let js;
-  try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields="+OFF_FIELDS);js=await r.json()}
-  catch(e){$("scMsg").textContent="Impossible de joindre Open Food Facts : vérifie ta connexion. Dans la version Claude, l'accès peut être bloqué : utilise la version GitHub.";return}
+  {const o=await offGet(code);if(o.err){$("scMsg").textContent=offMsg(o.err)+" Réessaie dans un instant.";return}js=o.js}
   if(!js||js.status!==1||!js.product){$("scMsg").textContent="Produit introuvable dans Open Food Facts (code "+code+"). Tu peux l'ajouter avec leur appli gratuite.";return}
   $("scMsg").textContent="";scanProd={code,pr:js.product};foundSnd();renderProduct();
 }
@@ -1999,8 +2008,7 @@ const _lookupProduct=lookupProduct;
 lookupProduct=async function(code){
   code=String(code).replace(/\D/g,"");if(code.length<8){$("scMsg").textContent="Le numéro doit faire 8 à 13 chiffres.";return}
   $("scMsg").textContent="Recherche du produit…";$("scRes").innerHTML="";let js;
-  try{const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields="+OFF_FIELDS);js=await r.json()}
-  catch(e){$("scMsg").textContent="Impossible de joindre Open Food Facts : vérifie ta connexion. Tu peux quand même saisir le produit.";scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=labelForm(true);wireLabelForm();return}
+  {const o=await offGet(code);if(o.err){$("scMsg").innerHTML=esc(offMsg(o.err))+` <button class="srclink" id="scRetry">Réessayer</button><br>Tu peux aussi saisir le produit avec les valeurs de l'emballage.`;const rb=$("scRetry");if(rb)rb.onclick=()=>lookupProduct(code);scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=labelForm(true);wireLabelForm();return}js=o.js}
   if(!js||js.status!==1||!js.product){$("scMsg").textContent="";scanProd={code,pr:{product_name:""}};$("scRes").innerHTML=`<div class="mban low">⚠ Produit introuvable dans Open Food Facts (code ${esc(code)}).</div><p class="nsrc">Saisis les valeurs « pour 100 g » de son tableau nutritionnel : l'appli fera le reste.</p>`+labelForm(true);wireLabelForm();return}
   const pr=js.product;$("scMsg").textContent="";
   if(noValues(pr)){const k=ciqEstimate(pr);if(k)applyEst(pr,k)}
