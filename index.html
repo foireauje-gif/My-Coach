@@ -244,6 +244,13 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .day:not(.t) .mb.done.justdone::after{background-image:linear-gradient(115deg,transparent 32%,rgba(60,140,255,.28) 43%,rgba(255,255,255,.85) 50%,rgba(60,140,255,.28) 57%,transparent 68%)}
 @keyframes silkSheen{0%{background-position:115% 0;opacity:1}80%{opacity:1}100%{background-position:-30% 0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.mb.done.justdone,.mb.done.justdone::after{animation:none}.mb.done.justdone::after{opacity:0}}
+.day.dflash{--fg:rgba(30,200,150,.6);animation:dfHalo 1.3s ease-in-out both}.day.dflash:not(.t){--fg:rgba(60,140,255,.6)}
+@keyframes dfHalo{0%,100%{box-shadow:0 6px 20px rgba(15,61,62,.08)}40%{box-shadow:0 0 0 2px var(--fg),0 0 34px 6px var(--fg)}}
+.day.dflash>.dh,.day.dflash>.kc{animation:dfBand .9s ease-in-out both}.day.dflash>.kc{animation-delay:.34s}
+@keyframes dfBand{0%,100%{filter:brightness(1) saturate(1)}45%{filter:brightness(1.42) saturate(1.12)}}
+.day.dflash .meal>.mb::after{opacity:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%) 115% 0/260% 100% no-repeat,rgba(255,255,255,.4);box-shadow:inset 0 0 18px rgba(255,255,255,.9),inset 0 0 0 1px var(--fg);animation:dfCard .8s ease-in-out .05s both}
+.day.dflash .meal:nth-child(2)>.mb::after{animation-delay:.11s}.day.dflash .meal:nth-child(3)>.mb::after{animation-delay:.17s}.day.dflash .meal:nth-child(4)>.mb::after{animation-delay:.23s}.day.dflash .meal:nth-child(5)>.mb::after{animation-delay:.29s}
+@keyframes dfCard{0%{opacity:0;background-position:115% 0}45%{opacity:1}100%{opacity:0;background-position:-30% 0}}
 .mb.done{background:light-dark(#E1F5EE,#0d2f28)!important;border-color:light-dark(#5DCAA5,#1D9E75)}
 .mb.done small{color:light-dark(#085041,#9FE1CB)!important}
 .mb>small{display:flex!important;align-items:center;gap:8px}
@@ -320,7 +327,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 102</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 103</span></span></footer>
 </div></main>
 
 <style>
@@ -408,7 +415,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
       <div class="gh4">Comment construire ton programme ?</div>
       <div class="gmodes">
         <button class="gmode" data-gm="auto" aria-pressed="false"><span class="gmi" aria-hidden="true">✦</span><span><b>My Coach choisit pour moi</b><small>Un programme recommandé selon ton profil, avec les menus d'origine.</small></span></button>
-        <button class="gmode" data-gm="gouts" aria-pressed="false"><span class="gmi" aria-hidden="true">♥</span><span><b>My Coach compose avec mes goûts</b><small>Choisis ton programme : My Coach y intègre ce que tu aimes et retire ce que tu évites.</small></span></button>
+        <button class="gmode" data-gm="gouts" aria-pressed="false"><span class="gmi" aria-hidden="true">♥</span><span><b>My Coach compose en partie avec mes goûts</b><small>Choisis ton programme : My Coach y intègre ce que tu aimes et retire ce que tu évites.</small></span></button>
       </div>
       <p class="greco" id="gReco" aria-live="polite"></p>
       <div class="gh4">Programme</div>
@@ -2512,6 +2519,7 @@ function sndShimmer(){const c=ac();if(!c)return;const t=c.currentTime+.03;[1318.
 function shimmer(){try{if(sndOn())sndShimmer()}catch(e){}}
 let lastShim=0;function scanSnd(){try{if(sndOn())sndUndo()}catch(e){}}function foundSnd(){try{if(sndOn())sndTick();buzz(30)}catch(e){}}
 function buzz(p){}
+function dayFlash(box){if(lessMotion())return;const d=box.closest(".day");if(!d)return;d.querySelectorAll(".mb.justdone").forEach(b=>b.classList.remove("justdone"));d.classList.remove("dflash");void d.offsetWidth;d.classList.add("dflash");clearTimeout(d._dft);d._dft=setTimeout(()=>d.classList.remove("dflash"),1500)}
 function vibFinal(){try{if(sndOn()&&navigator.vibrate)navigator.vibrate([120,70,220])}catch(e){}}
 function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="shk";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";let h="<i></i><i></i><b></b>";for(let k=0;k<10;k++){const a=k*36+(Math.random()*14-7),r=28+Math.random()*14;h+=`<span style="--a:${a}deg;--r:${r}px;--d:${(Math.random()*.06).toFixed(2)}s"></span>`}
   d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
@@ -2519,7 +2527,7 @@ function sndFait(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,19
 function sndStamp(){const c=ac();if(!c)return;const t=c.currentTime+.01;noise(c,t,.06,.105,"lowpass",2600);tone(c,170,t,.1,.084,"sine",80);noise(c,t+.012,.025,.0245,"highpass",3500)}
 function reward(box,i){const full=MEALS.every((_,m)=>st.done[i+"-"+m]);
   if(sndOn()){sndTick();setTimeout(()=>{if(box.checked)sndStamp()},470)}
-  if(full)setTimeout(()=>{if(box.checked)vibFinal()},750);
+  if(full)setTimeout(()=>{if(box.checked){vibFinal();dayFlash(box)}},750);
   if(lessMotion())return;box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");shock(box)}
 const RGX={"c-k":["Calories","L'énergie totale de ta journée. Elle fait tourner ton corps au repos, ta digestion et tes séances. Un peu sous l'objectif, tu perds du gras ; au-dessus, tu prends du poids. Les jours de séance, l'objectif est plus haut pour couvrir l'effort.","kcal"],"c-p":["Protéines","Elles construisent et réparent tes muscles après l'entraînement, et rassasient longtemps. Réparties sur les repas (œufs, viande, poisson, skyr, légumineuses), elles aident à garder le muscle quand tu perds du gras. 1 g = 4 kcal.",""],"c-g":["Glucides","Le carburant principal de tes muscles et de ton cerveau, stocké dans les muscles pour l'effort. Ils donnent l'énergie des séances intenses et aident à récupérer. Privilégie les sources complètes : flocons d'avoine, riz, pain complet, fruits. 1 g = 4 kcal.",""],"c-f":["Fibres","Elles ralentissent la digestion, ce qui stabilise la glycémie et prolonge la satiété. Elles nourrissent la flore intestinale et facilitent le transit. Repère : environ 30 g par jour, avec légumes, fruits, légumineuses et céréales complètes.",""]};
 function rgToggle(rg){const k=rg.closest(".krings");if(!k)return;const was=rg.classList.contains("on");k.querySelectorAll(".rg.on").forEach(x=>x.classList.remove("on"));const old=k.querySelector(".rgexp");if(old)old.remove();if(was)return;const c=Object.keys(RGX).find(x=>rg.classList.contains(x));if(!c)return;void rg.offsetWidth;rg.classList.add("on");const p=document.createElement("div");p.className="rgexp";p.setAttribute("role","status");p.style.setProperty("--rc",getComputedStyle(rg).getPropertyValue("--rc"));const lab=(rg.getAttribute("aria-label")||"").replace(/^[^:]+:\s*/,"").replace(" sur "," / ").trim();p.innerHTML=`<b>${RGX[c][0]}</b>${RGX[c][1]}<em>Mangé aujourd'hui : ${esc(lab)}${RGX[c][2]?" "+RGX[c][2]:""}</em>`;k.appendChild(p)}
