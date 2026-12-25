@@ -320,7 +320,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 97</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 98</span></span></footer>
 </div></main>
 
 <style>
@@ -653,7 +653,7 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .plchk input{width:22px;height:22px;accent-color:#0f766e}.plmain{display:grid;gap:4px;min-width:0}.plnom{font-weight:800;font-size:14.5px}.plmain select{font:inherit;font-size:13px;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;max-width:100%}
 .plcam{aspect-ratio:4/3;margin-top:0}.pldet{display:block;margin-top:4px;font-weight:600;opacity:.8}.plnin{font:inherit;font-weight:800;font-size:14.5px;padding:7px 9px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;min-width:0;width:100%}.pladd{min-height:46px;font-size:14px;margin-top:4px}.pldry{font-size:12px;color:light-dark(#5d6d6c,#9fb7b4)}.plq2{display:grid;justify-items:end;gap:2px}.plstep{display:flex;align-items:center;gap:6px}.plstep button{width:32px;height:32px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;font:inherit;font-size:18px;font-weight:800;line-height:1}.plstep b{min-width:74px;text-align:center;font-size:14px}.plgu{font-size:11.5px;opacity:.7}.plg{display:flex;align-items:center;gap:4px;font-weight:700}.plg input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
 .plspin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(15,118,110,.25);border-top-color:#0f766e;vertical-align:-3px;margin-right:6px;animation:plsp .8s linear infinite}@keyframes plsp{to{transform:rotate(360deg)}}
-.ivunit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;font-weight:700}.ivunit input{width:64px;font:inherit;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
+.ivdef{flex-basis:100%;font-size:12px;font-weight:600;color:light-dark(#5d6d6c,#9fb7b4)}.ivunit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;font-weight:700}.ivunit input{width:64px;font:inherit;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
 .photob{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:2px dashed #0f766e;color:light-dark(#0f5e57,#9fe7d8);font-weight:800;cursor:pointer;background:light-dark(#eef8f5,#16302b)}
 .foods li.hasChg{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
 .foods li.hasChg>b,.foods li.hasChg>span{grid-column:1}.foods li.hasChg>.chg{grid-column:2;grid-row:1 / span 2}
@@ -2163,26 +2163,38 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
   if(ok)ok.onclick=()=>{if(cur)onItem(cur)};
   const qty=(label,sub,txt,onStep,pres,q)=>{qb.innerHTML=`<div class="ivq"><div class="ivqh"><b>${esc(label)}</b><small>${sub}</small></div><div class="ivst"><button data-q="-1" aria-label="Moins">−</button><output>${esc(txt)}</output><button data-q="1" aria-label="Plus">+</button></div>${pres?`<div class="ivpre">${[50,100,150,200,250].map(x=>`<button data-qs="${x}"${x===q?' aria-pressed="true"':""}>${x} g</button>`).join("")}</div>`:""}</div>`;
     qb.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>onStep(+b.dataset.q));qb.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>onStep(0,+b.dataset.qs))};
-  const pickGen=(gk,label)=>{sg.innerHTML="";inp.value=label;const u=NUT[gk][10],cnt=!!(COUNT[gk]&&u),DEFQ={amandes:30,noix:30,cacahuete:20,huile:10,colza:10,chocnoir:20,fromage:30,whey:30,avoine:40,muesli:40,houmous:40,pesto:20,olives:30,fruits_secs:30};let q=cnt?(gk==="oeuf"?2:1):(DEFQ[gk]||(u&&u<400?u:100));
-    const draw=()=>{const g=cnt?q*u:q,it=genItem(gk,label,g,cnt?countText(gk,q):undefined),n=itemNut(it);
-      qty(label,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,cnt?countText(gk,q):q+" g",(d,set)=>{if(set)q=set;else if(cnt){const s0=gk==="avocat"?.5:1;q=Math.max(s0,Math.min(6,q+d*s0))}else q=Math.max(10,Math.min(800,q+d*10));draw()},!cnt,q);emit(it)};
+  const pickGen=(gk,label)=>{sg.innerHTML="";inp.value=label;const u=NUT[gk][10],cnt=!!(COUNT[gk]&&u),DEFQ={amandes:30,noix:30,cacahuete:20,huile:10,colza:10,chocnoir:20,fromage:30,whey:30,avoine:40,muesli:40,houmous:40,pesto:20,olives:30,fruits_secs:30};
+    let mode=cnt?"u":"g",uw=cnt?((st.unitw||{})[gk]||u):0,q=cnt?(gk==="oeuf"?2:1):(DEFQ[gk]||(u&&u<400?u:100));
+    const draw=()=>{
+      if(mode==="u"){const g=Math.round(q*uw),t=countText(gk,q)+(uw!==u?` (${g} g)`:""),it=genItem(gk,label,g,t),n=itemNut(it),c=COUNT[gk];
+        qty(label,`${g} g · ${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,countText(gk,q),(d,set)=>{if(set)q=set;else{const s0=gk==="avocat"?.5:1;q=Math.max(s0,Math.min(12,q+d*s0))}draw()},false);
+        qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><label>1 ${c[0]} = <input type="number" inputmode="numeric" min="1" max="600" value="${uw}" aria-label="Poids d'une unité en grammes"> g</label><button class="srclink" data-um="g">Compter en grammes</button><small class="ivdef">${uw===u?`Poids moyen proposé par défaut : modifie-le si ${c[0]==="tranche"?"ta tranche":"le tien"} est plus gros ou plus petit.`:`Poids personnalisé (moyenne par défaut : ${u} g).`}</small></div>`);
+        const ui=qb.querySelector(".ivunit input");ui.onchange=()=>{const v=Math.round(parseFloat(String(ui.value).replace(",",".")));if(v===uw)return;if(v>=1&&v<=600){uw=v;st.unitw=Object.assign({},st.unitw);if(v===u)delete st.unitw[gk];else st.unitw[gk]=v;save();setTimeout(draw,0)}else ui.value=uw};
+        qb.querySelector('[data-um="g"]').onclick=()=>{mode="g";q=Math.round(q*uw);draw()};emit(it);return}
+      const it=genItem(gk,label,q),n=itemNut(it);
+      qty(label,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,q+" g",(d,set)=>{if(set)q=set;else q=Math.max(5,Math.min(800,q+d*10));draw()},true,q);
+      if(cnt){qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><button class="srclink" data-um="u">Compter en ${COUNT[gk][1]}</button></div>`);qb.querySelector('[data-um="u"]').onclick=()=>{mode="u";q=Math.max(1,Math.round(q/uw));draw()}}
+      emit(it)};
     draw()};
   const pickProd=p=>{inp.value=p.name;sg.innerHTML="";
     if(p.code&&p.v){const ex=(st.products||{})[p.code];st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},ex||{},{n:p.name,v:fixV(p.v)},p.sat!=null?{sat:p.sat}:{},p.u&&!(ex&&ex.u)?{u:p.u}:{});if(!ex||JSON.stringify(ex.v)!==JSON.stringify(st.products[p.code].v))save()}
     let q=p.g||((st.products||{})[p.code]||{}).q||100;
     const SLICE=/jambon|blanc de (poulet|dinde)|filet de (poulet|dinde)|bacon|\btranches?\b/i,pr0=(st.products||{})[p.code]||{};
-    let u=p.u||pr0.u||(SLICE.test(p.name)?40:0);const lab=SLICE.test(p.name)?["tranche","tranches"]:["portion","portions"];
-    let mode=u?"u":"g",n=pr0.qn||(lab[0]==="tranche"?2:1);
+    const UK=[[/\b(œ|oe)ufs?\b/i,"oeuf"],[/\bbananes?\b/i,"banane"],[/\bpommes?\b(?!\s+de\s+terre)/i,"pomme"],[/\bcl[ée]mentines?\b|\bmandarines?\b/i,"clementine"],[/\boranges?\b/i,"orange"],[/\bkiwis?\b/i,"kiwi"],[/\bpoires?\b/i,"poire"],[/\bavocats?\b/i,"avocat"]];
+    const uk=!SLICE.test(p.name)&&!/compote|jus|pur[ée]e|chips|sirop|confiture|s[ée]ch[ée]|dess[ée]ch|p[aâ]tes|nouilles|brioche|g[aâ]teau|biscuit|farine|poudre/i.test(p.name)?(UK.find(([r])=>r.test(p.name))||[])[1]:null;
+    const udef=SLICE.test(p.name)?40:uk?NUT[uk][10]:0;
+    let u=p.u||pr0.u||udef;const lab=SLICE.test(p.name)?["tranche","tranches"]:uk?[COUNT[uk][0],COUNT[uk][1]]:["portion","portions"];
+    let mode=u?"u":"g",n=pr0.qn||(lab[0]==="tranche"||uk==="oeuf"?2:1);
     const keep=(o)=>{if(p.code&&(st.products||{})[p.code]){st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},st.products[p.code],o);save()}};
     const dry=/bl[eé]|\briz\b|p[aâ]tes|quinoa|semoule|boulgour|lentille|pois chiche|haricot|flocon|avoine|couscous|polenta|ebly/i.test(p.name)&&p.v&&p.v[0]>=300;
     const draw=()=>{
       if(mode==="u"){const g=Math.round(n*u),it={...p,g,t:`${n} ${n>1?lab[1]:lab[0]} ${gde(p.name)}${p.name} (${g} g)`},nn=itemNut(it);
         qty(p.name,`${g} g · ${Math.round(nn.k)} kcal · ${fmtN(nn.p)} g de protéines`,`${n} ${n>1?lab[1]:lab[0]}`,d=>{n=Math.max(1,Math.min(20,n+d));keep({qn:n});draw()},false);
-        qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><label>1 ${lab[0]} = <input type="number" inputmode="numeric" min="1" max="500" value="${u}" aria-label="Poids d'une ${lab[0]} en grammes"> g</label><button class="srclink" data-um="g">Compter en grammes</button></div>`);
-        const ui=qb.querySelector(".ivunit input");ui.onchange=()=>{const v=Math.round(parseFloat(String(ui.value).replace(",",".")));if(v>=1&&v<=500){u=v;keep({u});draw()}else ui.value=u};
+        qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><label>1 ${lab[0]} = <input type="number" inputmode="numeric" min="1" max="600" value="${u}" aria-label="Poids d'une unité en grammes"> g</label><button class="srclink" data-um="g">Compter en grammes</button>${udef&&u===udef&&!pr0.u&&!p.u?`<small class="ivdef">Poids moyen proposé par défaut : modifie-le selon ton produit.</small>`:""}</div>`);
+        const ui=qb.querySelector(".ivunit input");ui.onchange=()=>{const v=Math.round(parseFloat(String(ui.value).replace(",",".")));if(v===u)return;if(v>=1&&v<=600){u=v;keep({u});setTimeout(draw,0)}else ui.value=u};
         qb.querySelector('[data-um="g"]').onclick=()=>{mode="g";q=Math.round(n*u);draw()};emit(it);return}
       const it={...p,g:q,t:undefined},n2=itemNut(it);qty(p.name,`${Math.round(n2.k)} kcal · ${fmtN(n2.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
-      if(u||SLICE.test(p.name))qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><button class="srclink" data-um="u">Compter en ${lab[1]}</button></div>`),qb.querySelector('[data-um="u"]').onclick=()=>{u=u||40;mode="u";draw()};
+      if(u||SLICE.test(p.name))qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><button class="srclink" data-um="u">Compter en ${lab[1]}</button></div>`),qb.querySelector('[data-um="u"]').onclick=()=>{u=u||udef||40;mode="u";draw()};
       if(dry)qb.insertAdjacentHTML("beforeend",`<p class="scmsg drynote">⚠ Ces valeurs (${Math.round(p.v[0])} kcal pour 100 g) sont celles du produit <b>sec</b>. Indique le poids <b>avant cuisson</b> : environ ${Math.round(q/2.5/5)*5} g sec pour ${q} g cuits.</p>`);emit(it)};draw()};
   inp.oninput=()=>{const v=norm2(inp.value.trim());if(!v){sg.innerHTML="";return}const l=GEN.filter(([,n])=>norm2(n).includes(v)).sort((a,b)=>norm2(a[1]).indexOf(v)-norm2(b[1]).indexOf(v)).slice(0,8);
     const mine=v.length>=2?Object.entries(st.products||{}).filter(([,p])=>p&&p.n&&p.v&&norm2(p.n).includes(v)).sort((a,b)=>norm2(a[1].n).indexOf(v)-norm2(b[1].n).indexOf(v)).slice(0,5):[];
@@ -2349,7 +2361,7 @@ render();goToday(true);
     db=await window.claude?.use?.("db");
     if(!db){$("saveNote").textContent="Tes coches sont enregistrées sur cet appareil.";return}
     const snap=await db.doc("suivi/etat").get();
-    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5),mlock:Object.assign({},r.mlock,local.mlock),snd:local.snd!=null?local.snd:r.snd}}
+    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5),mlock:Object.assign({},r.mlock,local.mlock),unitw:Object.assign({},r.unitw,local.unitw),snd:local.snd!=null?local.snd:r.snd}}
     ready=true;
     if(Object.keys(st.done).length||Object.keys(st.log).length||st.start!=="2027-01-04")save();
     render();
