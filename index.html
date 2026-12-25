@@ -320,7 +320,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 99</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 100</span></span></footer>
 </div></main>
 
 <style>
@@ -608,7 +608,12 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .lnk{border:0;background:none;color:light-dark(#0f766e,#4fd1c5);font-weight:700;text-decoration:underline;min-height:32px;padding:0}
 .ivadds{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ivadds:empty{display:none}
 .ivadds li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:light-dark(#eef6f4,#16302b)}
-.ivadds li b{display:block;font-size:14.5px}.ivadds li small{color:var(--mut)}.ivadds li button{width:36px;min-height:36px;padding:0;flex:none}
+.ivadds li b{display:block;font-size:14.5px}
+.ivadds .ived{flex:1;min-width:0;cursor:pointer;border-radius:8px}.ivadds .ived:focus-visible{outline:2px solid #14a38b;outline-offset:2px}
+.ivadds li.new{animation:addHi 1.1s ease-out}
+@keyframes addHi{0%{opacity:0;transform:translateY(-8px) scale(.97);background:light-dark(#bdf0e1,#1f5b4d);box-shadow:0 0 0 0 rgba(20,163,139,0)}20%{opacity:1;transform:none;background:light-dark(#bdf0e1,#1f5b4d);box-shadow:0 0 0 3px rgba(20,163,139,.5)}100%{box-shadow:0 0 0 0 rgba(20,163,139,0)}}
+.ivadds li.editing{outline:2px dashed #14a38b;outline-offset:-2px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.ivadds li.new{animation:none}}.ivadds li small{color:var(--mut)}.ivadds li button{width:36px;min-height:36px;padding:0;flex:none}
 .fprow{display:flex;flex-wrap:wrap;gap:8px}.fprow .photob{flex:1 1 140px;font-size:13.5px;min-height:46px}.fprow .fpok{flex:1 1 100%}.lblf.pl{display:grid;gap:10px;margin-top:10px}.lblf.pl .photob.big{min-height:56px}.fprow .photob{flex:1}.fpok{min-height:52px;padding:0 20px}.fpok:disabled{opacity:.45}
 .ivvalid{min-height:52px;font-size:16.5px;position:sticky;bottom:0;box-shadow:0 -6px 16px rgba(0,0,0,.08)}.ivvalid:disabled{opacity:.45}
 .ivhint{margin:0;color:var(--mut);font-size:14px}
@@ -2155,7 +2160,7 @@ function platePhoto(qb,sg,reset,addAll){
     try{plStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:960}},audio:false});v.srcObject=plStream;await v.play().catch(()=>{})}
     catch(e){plStop();er.textContent="L'appareil photo n'est pas accessible : autorise-le dans les réglages du navigateur, ou choisis une photo dans la galerie."}};
   shoot()}
-function foodPicker(box,onItem,ph,confirm,onPreview){
+function foodPicker(box,onItem,ph,confirm,onPreview,init){
   const id="fp"+Math.random().toString(36).slice(2,7);
   box.innerHTML=`<input id="${id}i" class="ivin" autocomplete="off" placeholder="${ph||"Tape un aliment : œuf, poulet, skyr…"}" aria-label="Aliment"><div class="ivsug" id="${id}s"></div><div id="${id}q"></div><div class="fprow">${confirm?`<button class="photob platb" id="${id}p">📷 Photo de l'assiette</button>`:""}<button class="photob" id="${id}c">▥ Scanner le code-barres</button><button class="photob" id="${id}l">✎ Saisir un produit</button>${confirm?`<button class="danger fpok" id="${id}k" disabled>${confirm}</button>`:""}</div>`;
   const inp=$(id+"i"),sg=$(id+"s"),qb=$(id+"q"),ok=confirm?$(id+"k"):null;let cur=null;
@@ -2163,15 +2168,16 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
   if(ok)ok.onclick=()=>{if(cur)onItem(cur)};
   const qty=(label,sub,txt,onStep,pres,q)=>{qb.innerHTML=`<div class="ivq"><div class="ivqh"><b>${esc(label)}</b><small>${sub}</small></div><div class="ivst"><button data-q="-1" aria-label="Moins">−</button><output>${esc(txt)}</output><button data-q="1" aria-label="Plus">+</button></div>${pres?`<div class="ivpre">${[50,100,150,200,250].map(x=>`<button data-qs="${x}"${x===q?' aria-pressed="true"':""}>${x} g</button>`).join("")}</div>`:""}</div>`;
     qb.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>onStep(+b.dataset.q));qb.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>onStep(0,+b.dataset.qs))};
-  const pickGen=(gk,label)=>{sg.innerHTML="";inp.value=label;const u=NUT[gk][10],cnt=!!(COUNT[gk]&&u),DEFQ={amandes:30,noix:30,cacahuete:20,huile:10,colza:10,chocnoir:20,fromage:30,whey:30,avoine:40,muesli:40,houmous:40,pesto:20,olives:30,fruits_secs:30};
+  const pickGen=(gk,label,ini)=>{sg.innerHTML="";inp.value=label;const u=NUT[gk][10],cnt=!!(COUNT[gk]&&u),DEFQ={amandes:30,noix:30,cacahuete:20,huile:10,colza:10,chocnoir:20,fromage:30,whey:30,avoine:40,muesli:40,houmous:40,pesto:20,olives:30,fruits_secs:30};
     let mode=cnt?"u":"g",uw=cnt?((st.unitw||{})[gk]||u):0,q=cnt?(gk==="oeuf"?2:1):(DEFQ[gk]||(u&&u<400?u:100));
+    if(ini){if(ini.um==="g"||!cnt){mode="g";q=Math.round(ini.g)||q}else{mode="u";q=ini.qn||Math.max(1,Math.round(ini.g/uw))}}
     const draw=()=>{
-      if(mode==="u"){const g=Math.round(q*uw),t=countText(gk,q)+(uw!==u?` (${g} g)`:""),it=genItem(gk,label,g,t),n=itemNut(it),c=COUNT[gk];
+      if(mode==="u"){const g=Math.round(q*uw),t=countText(gk,q)+(uw!==u?` (${g} g)`:""),it=Object.assign(genItem(gk,label,g,t),{qn:q,um:"u"}),n=itemNut(it),c=COUNT[gk];
         qty(label,`${g} g · ${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,countText(gk,q),(d,set)=>{if(set)q=set;else{const s0=gk==="avocat"?.5:1;q=Math.max(s0,Math.min(12,q+d*s0))}draw()},false);
         qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><label>1 ${c[0]} = <input type="number" inputmode="numeric" min="1" max="600" value="${uw}" aria-label="Poids d'une unité en grammes"> g</label><button class="srclink" data-um="g">Compter en grammes</button><small class="ivdef">${uw===u?`Poids moyen proposé par défaut : modifie-le si ${c[0]==="tranche"?"ta tranche":"le tien"} est plus gros ou plus petit.`:`Poids personnalisé (moyenne par défaut : ${u} g).`}</small></div>`);
         const ui=qb.querySelector(".ivunit input");ui.onchange=()=>{const v=Math.round(parseFloat(String(ui.value).replace(",",".")));if(v===uw)return;if(v>=1&&v<=600){uw=v;st.unitw=Object.assign({},st.unitw);if(v===u)delete st.unitw[gk];else st.unitw[gk]=v;save();setTimeout(draw,0)}else ui.value=uw};
         qb.querySelector('[data-um="g"]').onclick=()=>{mode="g";q=Math.round(q*uw);draw()};emit(it);return}
-      const it=genItem(gk,label,q),n=itemNut(it);
+      const it=Object.assign(genItem(gk,label,q),{um:"g"}),n=itemNut(it);
       qty(label,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,q+" g",(d,set)=>{if(set)q=set;else q=Math.max(5,Math.min(800,q+d*10));draw()},true,q);
       if(cnt){qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><button class="srclink" data-um="u">Compter en ${COUNT[gk][1]}</button></div>`);qb.querySelector('[data-um="u"]').onclick=()=>{mode="u";q=Math.max(1,Math.round(q/uw));draw()}}
       emit(it)};
@@ -2180,20 +2186,20 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
     if(p.code&&p.v){const ex=(st.products||{})[p.code];st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},ex||{},{n:p.name,v:fixV(p.v)},p.sat!=null?{sat:p.sat}:{},p.u&&!(ex&&ex.u)?{u:p.u}:{});if(!ex||JSON.stringify(ex.v)!==JSON.stringify(st.products[p.code].v))save()}
     let q=p.g||((st.products||{})[p.code]||{}).q||100;
     const SLICE=/jambon|blanc de (poulet|dinde)|filet de (poulet|dinde)|bacon|\btranches?\b/i,pr0=(st.products||{})[p.code]||{};
-    const UK=[[/\b(œ|oe)ufs?\b/i,"oeuf"],[/\bbananes?\b/i,"banane"],[/\bpommes?\b(?!\s+de\s+terre)/i,"pomme"],[/\bcl[ée]mentines?\b|\bmandarines?\b/i,"clementine"],[/\boranges?\b/i,"orange"],[/\bkiwis?\b/i,"kiwi"],[/\bpoires?\b/i,"poire"],[/\bavocats?\b/i,"avocat"]];
+    const UK=[[/(?:^|[^a-zà-ÿ])(œ|oe)ufs?(?![a-zà-ÿ])/i,"oeuf"],[/\bbananes?\b/i,"banane"],[/\bpommes?\b(?!\s+de\s+terre)/i,"pomme"],[/\bcl[ée]mentines?\b|\bmandarines?\b/i,"clementine"],[/\boranges?\b/i,"orange"],[/\bkiwis?\b/i,"kiwi"],[/\bpoires?\b/i,"poire"],[/\bavocats?\b/i,"avocat"]];
     const uk=!SLICE.test(p.name)&&!/compote|jus|pur[ée]e|chips|sirop|confiture|s[ée]ch[ée]|dess[ée]ch|p[aâ]tes|nouilles|brioche|g[aâ]teau|biscuit|farine|poudre/i.test(p.name)?(UK.find(([r])=>r.test(p.name))||[])[1]:null;
     const udef=SLICE.test(p.name)?40:uk?NUT[uk][10]:0;
     let u=p.u||pr0.u||udef;const lab=SLICE.test(p.name)?["tranche","tranches"]:uk?[COUNT[uk][0],COUNT[uk][1]]:["portion","portions"];
-    let mode=u?"u":"g",n=pr0.qn||(lab[0]==="tranche"||uk==="oeuf"?2:1);
+    let mode=p.um==="g"?"g":u?"u":"g",n=p.qn||pr0.qn||(lab[0]==="tranche"||uk==="oeuf"?2:1);
     const keep=(o)=>{if(p.code&&(st.products||{})[p.code]){st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},st.products[p.code],o);save()}};
     const dry=/bl[eé]|\briz\b|p[aâ]tes|quinoa|semoule|boulgour|lentille|pois chiche|haricot|flocon|avoine|couscous|polenta|ebly/i.test(p.name)&&p.v&&p.v[0]>=300;
     const draw=()=>{
-      if(mode==="u"){const g=Math.round(n*u),it={...p,g,t:`${n} ${n>1?lab[1]:lab[0]} ${gde(p.name)}${p.name} (${g} g)`},nn=itemNut(it);
+      if(mode==="u"){const g=Math.round(n*u),it={...p,g,qn:n,um:"u",t:uk?`${n} ${n>1?lab[1]:lab[0]} (${p.name}, ${g} g)`:`${n} ${n>1?lab[1]:lab[0]} ${gde(p.name)}${p.name} (${g} g)`},nn=itemNut(it);
         qty(p.name,`${g} g · ${Math.round(nn.k)} kcal · ${fmtN(nn.p)} g de protéines`,`${n} ${n>1?lab[1]:lab[0]}`,d=>{n=Math.max(1,Math.min(20,n+d));keep({qn:n});draw()},false);
         qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><label>1 ${lab[0]} = <input type="number" inputmode="numeric" min="1" max="600" value="${u}" aria-label="Poids d'une unité en grammes"> g</label><button class="srclink" data-um="g">Compter en grammes</button>${udef&&u===udef&&!pr0.u&&!p.u?`<small class="ivdef">Poids moyen proposé par défaut : modifie-le selon ton produit.</small>`:""}</div>`);
         const ui=qb.querySelector(".ivunit input");ui.onchange=()=>{const v=Math.round(parseFloat(String(ui.value).replace(",",".")));if(v===u)return;if(v>=1&&v<=600){u=v;keep({u});setTimeout(draw,0)}else ui.value=u};
         qb.querySelector('[data-um="g"]').onclick=()=>{mode="g";q=Math.round(n*u);draw()};emit(it);return}
-      const it={...p,g:q,t:undefined},n2=itemNut(it);qty(p.name,`${Math.round(n2.k)} kcal · ${fmtN(n2.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
+      const it={...p,g:q,qn:undefined,um:"g",t:undefined},n2=itemNut(it);qty(p.name,`${Math.round(n2.k)} kcal · ${fmtN(n2.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
       if(u||SLICE.test(p.name))qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><button class="srclink" data-um="u">Compter en ${lab[1]}</button></div>`),qb.querySelector('[data-um="u"]').onclick=()=>{u=u||udef||40;mode="u";draw()};
       if(dry)qb.insertAdjacentHTML("beforeend",`<p class="scmsg drynote">⚠ Ces valeurs (${Math.round(p.v[0])} kcal pour 100 g) sont celles du produit <b>sec</b>. Indique le poids <b>avant cuisson</b> : environ ${Math.round(q/2.5/5)*5} g sec pour ${q} g cuits.</p>`);emit(it)};draw()};
   inp.oninput=()=>{const v=norm2(inp.value.trim()).replace(/^[\d.,½¼¾\s]+(g|gr|grammes?|ml|cl|kg|tranches?|c\.? ?a ?s(oupe)?|c\.? ?a ?c(afe)?)?\s*(de |d')?/i,"").trim();if(!v){sg.innerHTML="";return}const l=GEN.filter(([,n])=>norm2(n).includes(v)).sort((a,b)=>norm2(a[1]).indexOf(v)-norm2(b[1]).indexOf(v)).slice(0,8);
@@ -2221,6 +2227,7 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
       const bad=vBad(v);if(bad&&!qb.dataset.force){qb.dataset.force="1";err(bad==="kcal"?"Plus de 900 kcal pour 100 g, c'est impossible : vérifie l'énergie (kcal et non kJ).":`L'énergie (${k} kcal) ne colle pas avec les protéines, glucides et lipides (≈ ${Math.round(vCalc(v))} kcal). Vérifie les valeurs, ou valide à nouveau pour garder ces chiffres.`);return}
       const same=Object.entries(st.products||{}).find(([,p])=>p&&p.n&&norm2(p.n)===norm2(nm));pickProd({code:same?same[0]:"lbl:"+Date.now().toString(36),name:nm,v,sat:sat==null?undefined:sat,g:100})};
     setTimeout(()=>$(id+"n").focus(),50)};
+  if(init){if(init.code&&String(init.code).startsWith("gen:")&&NUT[init.key]){const ge=GEN.find(([x])=>x===init.key);pickGen(init.key,ge?ge[1]:init.name,init)}else pickProd(init);if(ok){ok.disabled=false}return}
   setTimeout(()=>inp.focus(),50);
 }
 function openItem(i,m,ref){
@@ -2239,8 +2246,8 @@ function openItem(i,m,ref){
     <div class="ivsec"><div class="ivsech"><b>Ajouter en plus</b></div><ul class="ivadds" id="ivAdds"></ul><div id="ivAddP"></div><button class="mopt cus" id="ivAddB"><span class="mic2">✚</span><span><b>Ajouter un aliment</b><small>Tape-le ou scanne-le, au poids ou au nombre</small></span></button></div>
     <button class="danger ivvalid" id="ivValid" disabled>Valider les changements</button>
     ${addOnly?"":`<details class="ivmeal"><summary>Ou changer tout le repas</summary><div id="ivMeal"></div></details>`}`;
-  let pending=null;
-  const items=()=>[...(repl?[repl]:[]),...adds];
+  let pending=null,editIdx=-1,newIdx=-1;
+  const items=()=>[...(repl?[repl]:[]),...adds.filter((_,j)=>!(j===editIdx&&pending))];
   const draw=()=>{
     const P=mealNut(base.join(", "))||{k:0,p:0,g:0,f:0},C=mealNut(shown.join(", "))||P,N={k:C.k,p:C.p,g:C.g,f:C.f};
     if(repl){const o=mealNut(curTxt);if(o){N.k-=o.k;N.p-=o.p;N.g-=o.g;N.f-=o.f}}
@@ -2248,14 +2255,18 @@ function openItem(i,m,ref){
     const html=ringsPN(P,N),old=$("ivRings").firstElementChild;if(old)morphRings(old,html);else $("ivRings").innerHTML=html;
     const dk=N.k-P.k,dp=N.p-P.p,ch=items().length>0||!!pending;
     $("ivBan").innerHTML=(!ch&&Math.abs(dk)<=80&&dp>=-5)?`<p class="ivhint">Choisis un aliment de remplacement ou ajoute des aliments : les cercles se mettent à jour.</p>`:Math.abs(dk)<=80&&dp>=-5?`<div class="mban ok">✓ Équivalent au repas prévu.</div>`:dk<0||dp<-5?`<div class="mban low">⚠ Il manque environ ${Math.max(0,Math.round(-dk))} kcal${dp<-5?" et "+fmtN(-dp)+" g de protéines":""} : ajoute un aliment.</div>`:`<div class="mban high">ℹ C'est ${Math.round(dk)} kcal de plus que le repas prévu.</div>`;
-    $("ivAdds").innerHTML=adds.map((a,j)=>{const n=itemNut(a);return `<li><span><b>${esc(itemTxt(a))}</b><small>${Math.round(n.k)} kcal · ${fmtN(n.p)} g prot.</small></span><button data-rm="${j}" aria-label="Retirer">×</button></li>`}).join("");
-    $("ivAdds").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{adds.splice(+b.dataset.rm,1);draw()});
+    $("ivAdds").innerHTML=adds.map((a,j)=>{const n=itemNut(a);return `<li class="${j===newIdx?"new":""}${j===editIdx?" editing":""}"><span class="ived" data-ed="${j}" role="button" tabindex="0" aria-label="Modifier ${esc(itemTxt(a))}"><b>${esc(itemTxt(a))}</b><small>${Math.round(n.k)} kcal · ${fmtN(n.p)} g prot. · ${j===editIdx?"en cours de modification":"touche pour modifier"}</small></span><button data-rm="${j}" aria-label="Retirer">×</button></li>`}).join("");newIdx=-1;
+    $("ivAdds").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const r=+b.dataset.rm;adds.splice(r,1);if(editIdx===r){editIdx=-1;pending=null;$("ivAddP").innerHTML="";$("ivAddB").hidden=false}else if(editIdx>r)editIdx--;draw()});
+    $("ivAdds").querySelectorAll("[data-ed]").forEach(el=>{const go=()=>editAdd(+el.dataset.ed);el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
     if($("ivKeep"))$("ivKeep").hidden=!repl;$("ivValid").disabled=!(items().length>0||pending);
   };
   const replPicker=()=>foodPicker($("ivRepl"),it=>{repl=it;draw()},"Tape un aliment de remplacement…");
   if(!addOnly){replPicker();$("ivKeep").onclick=()=>{repl=null;replPicker();draw()}}
-  $("ivAddB").onclick=()=>{$("ivAddB").hidden=true;foodPicker($("ivAddP"),it=>{adds.push(it);pending=null;$("ivAddP").innerHTML="";$("ivAddB").hidden=false;draw()},"Ex. œuf, amandes, skyr, jambon…","Ajouter",it=>{pending=it;draw()})};
-  $("ivValid").onclick=()=>{const L=[];if(repl)L.push({it:repl,rep:k});adds.forEach(a=>L.push({it:a,rep:-1}));if(pending)L.push({it:pending,rep:-1});if(!L.length)return;done();applyMine(i,m,L)};
+  const editAdd=j=>{editIdx=j;pending=null;$("ivAddB").hidden=true;
+    foodPicker($("ivAddP"),it=>{adds[editIdx]=it;newIdx=editIdx;editIdx=-1;pending=null;$("ivAddP").innerHTML="";$("ivAddB").hidden=false;draw()},"Ex. œuf, amandes, skyr, jambon…","Mettre à jour",it=>{pending=it;draw()},adds[j]);
+    draw();$("ivAddP").scrollIntoView({block:"nearest",behavior:"smooth"})};
+  $("ivAddB").onclick=()=>{editIdx=-1;$("ivAddB").hidden=true;foodPicker($("ivAddP"),it=>{adds.push(it);newIdx=adds.length-1;pending=null;$("ivAddP").innerHTML="";$("ivAddB").hidden=false;draw()},"Ex. œuf, amandes, skyr, jambon…","Ajouter",it=>{pending=it;draw()})};
+  $("ivValid").onclick=()=>{if(editIdx>=0&&pending){adds[editIdx]=pending;pending=null;editIdx=-1}const L=[];if(repl)L.push({it:repl,rep:k});adds.forEach(a=>L.push({it:a,rep:-1}));if(pending)L.push({it:pending,rep:-1});if(!L.length)return;done();applyMine(i,m,L)};
   if(repMod)$("ivBack").onclick=()=>{st.mods=Object.assign({},st.mods);st.mods[key]=mods.filter(x=>x!==repMod);if(!st.mods[key].length)delete st.mods[key];save();done();render();showDetail(i,m)};
   if(addOnly)setTimeout(()=>$("ivAddB").click(),0);
   if(!addOnly)$("ivBody").querySelector(".ivmeal").addEventListener("toggle",e=>{if(!e.target.open||$("ivMeal").dataset.on)return;$("ivMeal").dataset.on=1;const o=swapOptions(i,m),has=st.swap&&st.swap[key];
