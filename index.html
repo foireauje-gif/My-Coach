@@ -320,7 +320,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 100</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 101</span></span></footer>
 </div></main>
 
 <style>
@@ -592,6 +592,15 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .krings{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 10px 8px;margin:0 10px;border-bottom:1px solid var(--line);color:var(--ink)}
 .krings .krl{color:light-dark(#000,#fff);opacity:1}
 .krings .rg .rbg{stroke:light-dark(#e3e9e7,#2a3a38)}.krings .rg b{color:var(--ink)}.krings .rg small{color:var(--mut);opacity:1}
+.krings .c-k{--rc:245,158,11}.krings .c-p{--rc:225,29,72}.krings .c-g{--rc:59,130,246}.krings .c-f{--rc:22,163,74}
+.krings .rg{cursor:pointer;border-radius:14px;padding:4px 0;-webkit-tap-highlight-color:transparent;transition:background .25s ease,box-shadow .25s ease}
+.krings .rg:focus-visible{outline:2px solid rgb(var(--rc));outline-offset:1px}
+.krings .rg.on{background:rgba(var(--rc),.12);box-shadow:0 0 0 1.5px rgba(var(--rc),.55),0 0 16px rgba(var(--rc),.35);animation:rgHi .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rgHi{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.rgexp{grid-column:1/-1;margin:6px 2px 2px;padding:10px 12px;border-radius:12px;background:rgba(var(--rc),.1);border:1px solid rgba(var(--rc),.4);font-size:13.5px;line-height:1.45;color:var(--ink);animation:rgIn .3s ease both}
+.rgexp b{display:block;font-size:14.5px;margin-bottom:2px}
+.rgexp em{display:block;font-style:normal;font-weight:700;color:var(--mut);font-size:12.5px;margin-top:6px}
+@keyframes rgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .krings .c-k .rfg{stroke:#f59e0b}.krings .c-p .rfg{stroke:#e11d48}.krings .c-g .rfg{stroke:#3b82f6}.krings .c-f .rfg{stroke:#16a34a}
 .krl{grid-column:1/-1;font-size:11.5px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.05em;margin:2px 0 2px 4px}
 .rg{position:relative;display:grid;justify-items:center;text-align:center}
@@ -888,6 +897,23 @@ const PROGS={
   ["200 g de fromage blanc 0 %, 1 banane","150 g de filet de poulet, 60 g de quinoa (cru), crudités","1 orange, bâtonnets de concombre","200 g de colin, 300 g de légumes rôtis","1 yaourt nature"],
   ["2 œufs au plat, 1 tranche de pain complet, 1 orange","Repas libre et raisonnable","1 fruit","Velouté de légumes, 2 œufs durs, 1 tranche de pain complet","1 skyr nature"]]},
 
+ seche:{name:"Sèche",short:"Sèche",desc:"Mini-sèche de 1 à 3 semaines : déficit modéré, protéines élevées, glucides surtout les jours de séance, moins de sel et d'aliments qui font gonfler.",adjT:-350,adjR:-450,pk:2.2,refT:1650,refR:1350,
+ A:[
+  ["3 œufs brouillés, 1 tranche de pain complet, 1 kiwi", "80 g de riz basmati (cru), 150 g de filet de poulet, 250 g de haricots verts, 1 c. à café d'huile d'olive", "30 g de whey, 1 banane", "180 g de cabillaud au four, 250 g de courgettes, 60 g de quinoa (cru), 1 c. à café d'huile d'olive", "1 skyr nature"],
+  ["1 skyr nature, 100 g de fruits rouges, 15 g d'amandes, 1 tranche de pain complet", "150 g de filet de dinde, 300 g de légumes vapeur, 150 g de patate douce, 1 c. à café d'huile d'olive", "1 yaourt grec 0 %, 1 pomme", "Omelette de 3 œufs aux champignons, 200 g d'épinards", "1 yaourt grec 0 %"],
+  ["2 œufs, 2 tranches de pain complet, 1 orange", "80 g de pâtes complètes (crues), 125 g de steak haché 5 %, sauce tomate maison, 200 g de courgettes", "30 g de whey, 1 banane", "150 g de saumon au four, 250 g de brocolis, 60 g de riz complet (cru)", "1 skyr nature"],
+  ["3 œufs durs, 1 tranche de pain complet, 1 kiwi", "150 g de thon au naturel, 250 g de haricots verts, 100 g de patate douce, 1 c. à café d'huile d'olive", "1 skyr nature, 15 g de noix", "200 g de colin, 300 g de fenouil et carottes, 1 c. à café d'huile d'olive", "1 yaourt grec 0 %"],
+  ["1 skyr nature, 40 g de flocons d'avoine, 1 banane", "80 g de riz basmati (cru), 150 g de crevettes, 250 g de légumes sautés au wok", "30 g de whey, 1 pomme", "150 g de filet de poulet, 250 g de courgettes et tomates rôties, 150 g de pommes de terre vapeur", "1 skyr nature"],
+  ["2 œufs au plat, 1 tranche de pain complet, 1 orange", "150 g de filet de poulet, 300 g de poêlée de légumes, 50 g de quinoa (cru), 1 c. à café d'huile d'olive", "1 yaourt grec 0 %, 100 g de fruits rouges", "180 g de cabillaud, 250 g d'épinards, 1 c. à café d'huile d'olive", "1 skyr nature"],
+  ["3 œufs brouillés, 1 kiwi", "150 g de filet de dinde, 250 g de haricots verts, 60 g de quinoa (cru)", "1 pomme, 15 g d'amandes", "Velouté de légumes maison, 150 g de saumon au four, 1 tranche de pain complet", "1 yaourt grec 0 %"]],
+ B:[
+  ["1 skyr nature, 40 g de flocons d'avoine, 1 kiwi", "80 g de quinoa (cru), 150 g de filet de dinde, 250 g de courgettes, 1 c. à café d'huile d'olive", "30 g de whey, 1 banane", "180 g de colin, 250 g de haricots verts, 60 g de riz basmati (cru)", "1 yaourt grec 0 %"],
+  ["3 œufs brouillés, 1 tranche de pain complet, 1 orange", "150 g de filet de poulet, 300 g de brocolis et carottes vapeur, 100 g de patate douce, 1 c. à café d'huile d'olive", "1 skyr nature, 100 g de fruits rouges", "150 g de saumon au four, 250 g d'épinards", "1 yaourt grec 0 %"],
+  ["2 œufs, 1 tranche de pain complet, 1 banane", "80 g de riz complet (cru), 150 g de filet de poulet, 250 g de haricots verts", "30 g de whey, 1 pomme", "150 g de crevettes, 250 g de légumes sautés au wok, 60 g de pâtes complètes (crues)", "1 skyr nature"],
+  ["1 skyr nature, 1 kiwi, 15 g d'amandes", "150 g de thon au naturel, 300 g de courgettes et tomates rôties, 50 g de riz basmati (cru), 1 c. à café d'huile d'olive", "1 yaourt grec 0 %, 1 poire", "Omelette de 3 œufs aux épinards, 200 g de haricots verts", "1 skyr nature"],
+  ["3 œufs brouillés, 2 tranches de pain complet, 1 kiwi", "80 g de pâtes complètes (crues), 150 g de filet de dinde, sauce tomate maison, 200 g de champignons", "30 g de whey, 1 banane", "180 g de cabillaud au four, 250 g de carottes et fenouil, 150 g de pommes de terre vapeur", "1 yaourt grec 0 %"],
+  ["1 skyr nature, 100 g de fruits rouges, 10 g de noix", "125 g de steak haché 5 %, 300 g de poêlée de légumes, 150 g de patate douce", "1 pomme, bâtonnets de concombre", "200 g de colin, 250 g de brocolis, 100 g de pommes de terre vapeur, 1 c. à café d'huile d'olive", "1 yaourt grec 0 %"],
+  ["2 œufs au plat, 1 tranche de pain complet, 1 orange", "150 g de filet de poulet, 250 g de haricots verts, 60 g de riz basmati (cru)", "1 skyr nature, 1 kiwi", "Velouté de légumes maison, 150 g de filet de dinde, 1 tranche de pain complet", "1 yaourt grec 0 %"]]},
  muscle:{name:"Prise de muscle",short:"Muscle",desc:"Musculation : léger surplus calorique, protéines à chaque repas, plus de féculents.",adjT:300,adjR:300,pk:2.0,refT:3000,refR:2800,
  A:[
   ["3 œufs brouillés, 2 tranches de pain complet, 1 banane, 250 ml de lait","120 g de riz (cru), 150 g de filet de poulet, 200 g de brocolis, 1 c. à soupe d'huile d'olive","30 g de whey dans du lait, 1 banane, 30 g d'amandes","100 g de pâtes complètes (crues), 150 g de saumon, 200 g de courgettes","1 skyr nature, 20 g de noix"],
@@ -980,7 +1006,7 @@ const PROGS={
   ["2 œufs, 2 tranches de pain complet, 1 kiwi","Chili sin carne : 200 g de haricots rouges cuits, 60 g de riz (cru), maïs","1 orange, 15 g de noix","200 g de poisson blanc, ratatouille, 60 g de boulgour (cru)","1 skyr nature"],
   ["2 tranches de pain complet, 2 œufs, 1 orange","Repas libre et raisonnable","1 fruit","Pizza maison sur pâte complète, légumes, 50 g de mozzarella, salade","1 yaourt nature"]]}
 };
-const PORDER=["recompo","muscle","endurance","mincir"];
+const PORDER=["recompo","muscle","endurance","mincir","seche"];
 const SKIP=/galettes de riz|beurre de cacahuète|lait de coco|jus d'orange|sauce tomate|huile|vinaigrette|crème high protein|whey|protéine|repas libre/;
 const CATALOG=[
  {id:"jambon",n:"Jambon blanc",s:"jambon,jambon blanc,jambon de dinde",re:/jambon/,c:"fix",t:"viande charcut",sub:"100 g de filet de dinde"},
@@ -2313,7 +2339,7 @@ function ring(v,t,lab,unit,cls){const pc=t>0?Math.min(1,v/t):0,R=21,C=2*Math.PI*
 function dayRings(i,d){
   const obj=(d.t?CUR.kT:CUR.kR)-d.adj,T={k:obj,p:CUR.p,g:Math.max(80,Math.round((obj*.72-CUR.p*4)/4)),f:30},E={k:0,p:0,g:0,f:0};
   d.menu.forEach((t,m)=>{if(!st.done[i+"-"+m])return;const n=mealNut(t);if(n){E.k+=n.k;E.p+=n.p;E.g+=n.g;E.f+=n.f}else{E.k+=700;E.p+=30;E.g+=80;E.f+=6}});
-  return `<div class="krings"><span class="krl">Mangé aujourd'hui</span>${ring(E.k,T.k,"kcal","","c-k")}${ring(E.p,T.p,"protéines","g","c-p")}${ring(E.g,T.g,"glucides","g","c-g")}${ring(E.f,T.f,"fibres","g","c-f")}</div>`;
+  return `<div class="krings"><span class="krl">Mangé aujourd'hui</span>${ring(E.k,T.k,"kcal","","c-k")}${ring(E.p,T.p,"protéines","g","c-p")}${ring(E.g,T.g,"glucides","g","c-g")}${ring(E.f,T.f,"fibres","g","c-f")}</div>`.replace(/<div class="rg /g,'<div tabindex="0" class="rg ');
 }
 function itemNut4(it){const v=it.v,g=it.g/100;return{k:v[0]*g,p:v[1]*g,g:v[2]*g,f:v[4]*g}}
 function ringsPN(P,N){const cl=(v,t)=>t<=0?"":v<t*.9?"low":v>t*1.12?"high":"ok";
@@ -2400,9 +2426,13 @@ function shock(el){const r=el.getBoundingClientRect(),d=document.createElement("
 function sndFait(){const c=ac();if(!c)return;const t=c.currentTime+.01;tone(c,1975.5,t,.08,.025);tone(c,2637,t+.045,.11,.0175)}
 function sndStamp(){const c=ac();if(!c)return;const t=c.currentTime+.01;noise(c,t,.06,.105,"lowpass",2600);tone(c,170,t,.1,.084,"sine",80);noise(c,t+.012,.025,.0245,"highpass",3500)}
 function reward(box,i){const full=MEALS.every((_,m)=>st.done[i+"-"+m]);
-  if(sndOn()){sndTick();setTimeout(()=>{if(box.checked)sndFait()},160);setTimeout(()=>{if(box.checked)sndStamp()},470)}
+  if(sndOn()){sndTick();setTimeout(()=>{if(box.checked)sndStamp()},470)}
   if(full)setTimeout(()=>{if(box.checked)vibFinal()},750);
   if(lessMotion())return;box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");shock(box)}
+const RGX={"c-k":["Calories","L'énergie totale de ta journée. Elle fait tourner ton corps au repos, ta digestion et tes séances. Un peu sous l'objectif, tu perds du gras ; au-dessus, tu prends du poids. Les jours de séance, l'objectif est plus haut pour couvrir l'effort.","kcal"],"c-p":["Protéines","Elles construisent et réparent tes muscles après l'entraînement, et rassasient longtemps. Réparties sur les repas (œufs, viande, poisson, skyr, légumineuses), elles aident à garder le muscle quand tu perds du gras. 1 g = 4 kcal.",""],"c-g":["Glucides","Le carburant principal de tes muscles et de ton cerveau, stocké dans les muscles pour l'effort. Ils donnent l'énergie des séances intenses et aident à récupérer. Privilégie les sources complètes : flocons d'avoine, riz, pain complet, fruits. 1 g = 4 kcal.",""],"c-f":["Fibres","Elles ralentissent la digestion, ce qui stabilise la glycémie et prolonge la satiété. Elles nourrissent la flore intestinale et facilitent le transit. Repère : environ 30 g par jour, avec légumes, fruits, légumineuses et céréales complètes.",""]};
+function rgToggle(rg){const k=rg.closest(".krings");if(!k)return;const was=rg.classList.contains("on");k.querySelectorAll(".rg.on").forEach(x=>x.classList.remove("on"));const old=k.querySelector(".rgexp");if(old)old.remove();if(was)return;const c=Object.keys(RGX).find(x=>rg.classList.contains(x));if(!c)return;void rg.offsetWidth;rg.classList.add("on");const p=document.createElement("div");p.className="rgexp";p.setAttribute("role","status");p.style.setProperty("--rc",getComputedStyle(rg).getPropertyValue("--rc"));const lab=(rg.getAttribute("aria-label")||"").replace(/^[^:]+:\s*/,"").replace(" sur "," / ").trim();p.innerHTML=`<b>${RGX[c][0]}</b>${RGX[c][1]}<em>Mangé aujourd'hui : ${esc(lab)}${RGX[c][2]?" "+RGX[c][2]:""}</em>`;k.appendChild(p)}
+document.addEventListener("click",e=>{const rg=e.target.closest&&e.target.closest(".krings .rg");if(rg)rgToggle(rg)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".krings .rg")){e.preventDefault();rgToggle(e.target)}});
 function sndLabel(){const b=$("sndBtn");if(!b)return;b.textContent="Sons et vibrations : "+(sndOn()?"activés":"coupés");b.setAttribute("aria-pressed",sndOn())}
 if($("sndBtn")){sndLabel();$("sndBtn").addEventListener("click",()=>{st.snd=sndOn()?0:1;save();sndLabel();if(sndOn()){sndTick();buzz(12)}})}
 
