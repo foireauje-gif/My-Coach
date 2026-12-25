@@ -236,6 +236,11 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .mb span{font-size:14.5px;color:var(--ink)}
 .mb.done span{text-decoration:none;color:light-dark(#0F6E56,#9FE1CB)}
 .mb{transition:background-color .35s ease,border-color .35s ease}
+.mb.done.justdone{animation:cardFlashG .75s cubic-bezier(.2,.6,.3,1) both}
+.day:not(.t) .mb.done.justdone{animation-name:cardFlashB}
+@keyframes cardFlashG{0%{box-shadow:inset 0 0 0 400px rgba(30,215,140,.92),0 0 18px rgba(30,215,140,.75)}25%{box-shadow:inset 0 0 0 400px rgba(30,215,140,.7),0 0 14px rgba(30,215,140,.55)}100%{box-shadow:inset 0 0 0 400px rgba(30,215,140,0),0 0 0 rgba(30,215,140,0)}}
+@keyframes cardFlashB{0%{box-shadow:inset 0 0 0 400px rgba(40,140,255,.92),0 0 18px rgba(40,140,255,.75)}25%{box-shadow:inset 0 0 0 400px rgba(40,140,255,.7),0 0 14px rgba(40,140,255,.55)}100%{box-shadow:inset 0 0 0 400px rgba(40,140,255,0),0 0 0 rgba(40,140,255,0)}}
+@media (prefers-reduced-motion:reduce){.mb.done.justdone{animation:none}}
 .mb.done{background:light-dark(#E1F5EE,#0d2f28)!important;border-color:light-dark(#5DCAA5,#1D9E75)}
 .mb.done small{color:light-dark(#085041,#9FE1CB)!important}
 .mb>small{display:flex!important;align-items:center;gap:8px}
@@ -312,7 +317,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 95</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 96</span></span></footer>
 </div></main>
 
 <style>
