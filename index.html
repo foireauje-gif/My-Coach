@@ -320,7 +320,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 101</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 102</span></span></footer>
 </div></main>
 
 <style>
@@ -405,15 +405,23 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
         <label for="pH">Taille (cm)<input id="pH" type="number" inputmode="numeric" min="130" max="220"></label>
         <label for="pS">Séances / sem.<input id="pS" type="number" inputmode="numeric" min="0" max="10"></label>
       </div>
+      <div class="gh4">Comment construire ton programme ?</div>
+      <div class="gmodes">
+        <button class="gmode" data-gm="auto" aria-pressed="false"><span class="gmi" aria-hidden="true">✦</span><span><b>My Coach choisit pour moi</b><small>Un programme recommandé selon ton profil, avec les menus d'origine.</small></span></button>
+        <button class="gmode" data-gm="gouts" aria-pressed="false"><span class="gmi" aria-hidden="true">♥</span><span><b>My Coach compose avec mes goûts</b><small>Choisis ton programme : My Coach y intègre ce que tu aimes et retire ce que tu évites.</small></span></button>
+      </div>
+      <p class="greco" id="gReco" aria-live="polite"></p>
       <div class="gh4">Programme</div>
       <div class="pgrid" id="pGrid"></div>
+      <div id="gTasteZone">
       <div class="gh4">Tes goûts</div>
-      <p class="gsub">Touche J'aime ou J'évite et choisis tes aliments. On te dit s'ils sont adaptés au programme choisi, et les aliments adaptés sont intégrés à tes menus.</p>
       <div class="taste">
-        <div class="tbtn"><button id="fLike" class="lk">J'aime</button><button id="fDis" class="dk">J'évite</button></div>
+        <button id="fTaste" class="tasteopen"><span><b>Ouvrir mes goûts</b><small id="tSum">Aucun aliment choisi</small></span><i aria-hidden="true">›</i></button>
+        <div class="tbtn" hidden><button id="fLike" class="lk">J'aime</button><button id="fDis" class="dk">J'évite</button></div>
       </div>
       <div class="tl"><b>J'aime</b><ul id="likeL"></ul></div>
       <div class="tl"><b>J'évite</b><ul id="disL"></ul></div>
+      </div>
       <div class="gres" id="gRes" aria-live="polite"></div>
       <p class="gnote">Repères généraux pour un adulte en bonne santé, pas un avis médical. En cas de problème de santé, de grossesse ou de traitement, demande conseil à un médecin ou à un diététicien.</p>
       <div class="row gstick"><button id="gCancel">Annuler</button><button id="gApply" class="danger">Appliquer</button></div>
@@ -422,6 +430,47 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 </div>
 <style>
 #pick{z-index:20}
+.gmodes{display:grid;gap:8px}
+.gmode{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);line-height:1.3;transition:border-color .2s,background .2s,transform .1s}
+.gmode:active{transform:scale(.98)}
+.gmode b{display:block;font-size:16px}.gmode small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.gmi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;color:#fff;background:linear-gradient(135deg,#000 35%,#4d4d4d)}
+.gmode[data-gm=gouts] .gmi{background:var(--g-rest)}
+.gmode[aria-pressed=true]{border-color:#0f766e;background:linear-gradient(135deg,rgba(15,118,110,.14),rgba(34,184,166,.04))}
+.greco{margin:8px 2px 0;font-size:13.5px;color:var(--mut)}.greco:empty{display:none}.greco b{color:var(--ink)}
+.pcard{position:relative}.pcard .rbadge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,#000 35%,#4d4d4d);border-radius:999px;padding:3px 8px}
+#gTasteZone[hidden]{display:none}
+.tasteopen{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid light-dark(#bfe6da,#2c5a50);background:light-dark(#e6f6f0,#1d3a34)}
+.tasteopen b{display:block;font-size:16px;color:light-dark(#0f5e57,#bdf2e4)}.tasteopen small{display:block;font-size:13px;color:var(--mut);margin-top:2px}.tasteopen i{font-style:normal;font-size:24px;color:#0f766e}
+#tastes{z-index:20}
+.tsheet{display:flex;flex-direction:column;max-height:92vh;padding:0;overflow:hidden}
+.tshead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 16px;color:#fff;background:linear-gradient(135deg,#000 0%,#1c1c1c 55%,#3d3d3d 100%)}
+.tshead h3{margin:0;font:800 26px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.01em}.tshead p{margin:4px 0 0;font-size:13.5px;opacity:.8}
+.tshead button{flex:none;width:36px;height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px}
+.tsseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 16px 4px;padding:4px;border-radius:16px;background:light-dark(#eef2f1,#1d2725)}
+.tsseg button{min-height:42px;border:0;border-radius:12px;background:none;font-weight:800;font-size:15px;color:var(--mut);transition:background .25s,color .25s}
+.tsseg button[data-tm="0"][aria-selected=true]{background:var(--g-rest);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.3)}
+.tsseg button[data-tm="1"][aria-selected=true]{background:linear-gradient(135deg,#000 35%,#4d4d4d);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.tsbody{flex:1;overflow:auto;padding:4px 16px 16px}
+.tscat{margin-top:14px;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.tscat h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 18px/1.1 "Barlow Condensed",sans-serif}
+.tscat h4 span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:light-dark(#eef6f4,#16302b)}
+.tschips{display:flex;flex-wrap:wrap;gap:7px}
+.tschip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px 0 10px;border-radius:999px;border:1px solid var(--line);background:light-dark(#fff,#13201e);font-size:14px;font-weight:600;color:var(--ink);transition:background .25s,color .25s,border-color .25s,transform .1s}
+.tschip:active{transform:scale(.95)}
+.tschip .em{font-size:17px;line-height:1}
+.tschip.like{background:var(--g-rest);color:#fff;border-color:transparent}
+.tschip.dis{background:linear-gradient(135deg,#000 35%,#4d4d4d);color:#fff;border-color:transparent}
+.tschip.dis .nm{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.55)}
+.tschip .st{font-size:12px;font-weight:900;margin-left:1px}
+.tschip.pop{animation:chipHi .7s ease-out}
+.tschip.dis.pop{animation-name:chipHiD}
+@keyframes chipHi{0%{box-shadow:0 0 0 0 rgba(20,163,139,0);filter:brightness(1.5)}25%{box-shadow:0 0 0 4px rgba(20,163,139,.45);filter:brightness(1.25)}100%{box-shadow:0 0 0 0 rgba(20,163,139,0);filter:none}}
+@keyframes chipHiD{0%{box-shadow:0 0 0 0 rgba(0,0,0,0);filter:brightness(2)}25%{box-shadow:0 0 0 4px rgba(0,0,0,.25);filter:brightness(1.4)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0);filter:none}}
+@media (prefers-reduced-motion:reduce){.tschip.pop{animation:none}}
+.tsfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.tsfoot span{font-size:14px;font-weight:700;color:var(--mut)}.tsfoot span b{color:var(--ink)}
+
 .pkb{padding:4px 20px 20px}
 #goal .gbody{padding-bottom:0}.gstick{position:sticky;bottom:0;z-index:20;margin:14px -20px 0!important;padding:12px 20px max(12px,env(safe-area-inset-bottom))!important;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 24px -12px rgba(0,0,0,.25)}
 .pkg{display:inline-block;font-size:15px;font-weight:700;line-height:1.2;color:#fff;background:#000;border-radius:999px;padding:6px 14px;margin:18px 0 10px}
@@ -432,6 +481,14 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .pkfoot{position:sticky;bottom:0;background:var(--card);padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pkfoot span{font-size:14px;color:var(--mut)}
 </style>
+<div class="ov" id="tastes" role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+  <div class="sheet tsheet">
+    <div class="tshead"><div><h3 id="tsTitle">Tes goûts</h3><p>Touche les aliments : My Coach construit tes menus avec.</p></div><button id="tsClose" aria-label="Fermer">×</button></div>
+    <div class="tsseg" role="tablist" aria-label="Mode"><button role="tab" data-tm="0" aria-selected="true"><span aria-hidden="true">♥</span> J'aime</button><button role="tab" data-tm="1" aria-selected="false"><span aria-hidden="true">✕</span> J'évite</button></div>
+    <div class="tsbody" id="tsBody"></div>
+    <div class="tsfoot"><span id="tsCount"></span><button id="tsOk" class="danger">Valider</button></div>
+  </div>
+</div>
 <div class="ov" id="pick" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
   <div class="sheet">
     <div class="sh" id="pkHead"><div><h3 id="pkTitle">Ce que j'aime</h3><p>Touche les aliments pour les sélectionner, puis valide.</p></div><button id="pkClose" aria-label="Fermer">×</button></div>
@@ -1349,7 +1406,7 @@ window.__nut={mealNut,dayNut};
 const PDEF={prot:["dinde","poulet","blanc","tofu"],protV:["tofu","tempeh"],starch:["riz","pates","semoule","pdt"],veg:["hverts","courgettes","brocolis","carottes"],fruit:["pomme","orange","banane","poire"],lait:["skyr","ygrec","ynature","fblanc"],leg:["lentilles","poischiches","haricots"]};
 let PLANC={k:"",v:null};
 function tastePlan(pk){
-  const pr=PROGS[pk]||PROGS.recompo,likes=st.likes||[],dis=st.dislikes||[];
+  const pr=PROGS[pk]||PROGS.recompo,auto=st.tasteMode==="auto",likes=auto?[]:st.likes||[],dis=auto?[]:st.dislikes||[];
   const key=pk+"|"+likes.join()+"|"+dis.join();
   if(PLANC.k===key)return PLANC.v;
   if(!likes.length&&!dis.length){PLANC={k:key,v:{A:pr.A,B:pr.B,ideas:[]}};return PLANC.v}
@@ -1699,6 +1756,41 @@ $("pkOk").addEventListener("click",()=>{
 $("pkClose").addEventListener("click",()=>$("pick").classList.remove("on"));
 $("pick").addEventListener("click",e=>{if(e.target.id==="pick")$("pick").classList.remove("on")});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("pick").classList.contains("on")){$("pick").classList.remove("on");e.stopImmediatePropagation()}},true);
+
+/* ===== Programme : choix par My Coach ou avec mes goûts, page des goûts ===== */
+let gMode="gouts",tsMode=0,tsL=[],tsD=[];
+const TEMO={jambon:"🍖",knacki:"🌭",charcut:"🥓",pane:"🐟",poulet:"🍗",dinde:"🦃",boeuf:"🥩",porc:"🥩",saumon:"🐟",blanc:"🐟",thon:"🐟",sardine:"🐟",crevette:"🦐",sushi:"🍣",oeuf:"🥚",lentilles:"🫘",poischiches:"🫘",haricots:"🫘",edamame:"🫛",nouilles:"🍜",riz:"🍚",pates:"🍝",semoule:"🥣",boulgour:"🌾",quinoa:"🌾",sarrasin:"🌾",patatedouce:"🍠",pdt:"🥔",pain:"🍞",painblanc:"🥖",brocolis:"🥦",courgettes:"🥒",hverts:"🫛",epinards:"🥬",carottes:"🥕",champignons:"🍄",poivrons:"🫑",tomates:"🍅",aubergines:"🍆",choufleur:"🥦",petitspois:"🫛",poireaux:"🧅",asperges:"🌱",salade:"🥗",pomme:"🍎",banane:"🍌",orange:"🍊",kiwi:"🥝",poire:"🍐",clementine:"🍊",rouges:"🍓",ananas:"🍍",raisin:"🍇",skyr:"🥛",ygrec:"🥛",ynature:"🥛",fblanc:"🥛",lait:"🥛",douxcremeux:"🧀",fromage:"🧀",avocat:"🥑",amandes:"🌰",noix:"🥜",cacahuete:"🥜",olive:"🫒",chocnoir:"🍫",miel:"🍯",jus:"🧃",choco:"🍫",bonbons:"🍬",gateau:"🍰",glace:"🍨",pizza:"🍕",burger:"🍔",frites:"🍟",chips:"🥔",kebab:"🌯",plats:"🍱",cereales:"🥣",soda:"🥤",alcool:"🍷"};
+const GEMO=["🥩","🥚","🍞","🥦","🍎","🧀","🥑","🍫"];
+function recoProg(P){const imc=P.w/Math.pow(P.h/100,2),t=imc.toFixed(1).replace(".",",");
+  if(imc>=27)return["mincir",`IMC ${t} : perdre du ventre en douceur, sans perdre de muscle.`];
+  if(imc<20)return["muscle",`IMC ${t} : prendre du muscle avec un léger surplus.`];
+  if(P.s>=5&&imc<25)return["endurance",`${P.s} séances par semaine : plus d'énergie pour tenir l'effort.`];
+  return["recompo",`IMC ${t} et ${P.s} séance${P.s>1?"s":""} par semaine : perdre du gras tout en gagnant du muscle.`]}
+function gModeSet(m,fromClick){gMode=m;document.querySelectorAll(".gmode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gm===m));
+  $("gTasteZone").hidden=m!=="gouts";
+  const P=readProf();$("pGrid").querySelectorAll(".rbadge").forEach(x=>x.remove());
+  if(m==="auto"&&profOk(P)){const [k,why]=recoProg(P);if(fromClick){gSel=k}const c=$("pGrid").querySelector(`[data-p="${k}"]`);if(c)c.insertAdjacentHTML("beforeend",'<span class="rbadge">Recommandé</span>');$("gReco").innerHTML=`My Coach te propose <b>${esc(PROGS[k].name)}</b> : ${esc(why)} Tes goûts ne sont pas pris en compte dans ce mode.`;gUpdate()}
+  else $("gReco").textContent=m==="gouts"?"":"Vérifie ton profil pour obtenir une recommandation."}
+document.querySelector(".gmodes").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(!b)return;gModeSet(b.dataset.gm,true);if(b.dataset.gm==="gouts")openTastes()});
+function tSumRender(){const l=gLikes.filter(x=>!x.startsWith("?")).length,d=gDis.filter(x=>!x.startsWith("?")).length;$("tSum").textContent=l||d?`♥ ${l} aimé${l>1?"s":""} · ✕ ${d} évité${d>1?"s":""}`:"Aucun aliment choisi"}
+function openTastes(){tsL=[...gLikes];tsD=[...gDis];tsMode=0;tsSeg();tsDraw();openOv("tastes")}
+function tsSeg(){document.querySelectorAll(".tsseg [data-tm]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.tm===tsMode))}
+function tsChip(f){const l=tsL.includes(f.id),d=tsD.includes(f.id);return`<button class="tschip${l?" like":d?" dis":""}" data-tf="${f.id}" aria-pressed="${l||d}" aria-label="${esc(f.n)}${l?", aimé":d?", évité":""}"><span class="em" aria-hidden="true">${TEMO[f.id]||"•"}</span><span class="nm">${esc(f.n)}</span>${l?'<span class="st" aria-hidden="true">♥</span>':d?'<span class="st" aria-hidden="true">✕</span>':""}</button>`}
+function tsDraw(){const used=new Set();
+  $("tsBody").innerHTML=PGROUPS.map(([g,fn],gi)=>{const items=CATALOG.filter(f=>!used.has(f.id)&&fn(f));items.forEach(f=>used.add(f.id));return items.length?`<section class="tscat"><h4><span aria-hidden="true">${GEMO[gi]||"•"}</span>${esc(g)}</h4><div class="tschips">${items.map(tsChip).join("")}</div></section>`:""}).join("");tsCount()}
+function tsCount(){const l=tsL.filter(x=>!x.startsWith("?")).length,d=tsD.filter(x=>!x.startsWith("?")).length;$("tsCount").innerHTML=`<b>♥ ${l}</b> aimé${l>1?"s":""} · <b>✕ ${d}</b> évité${d>1?"s":""}`}
+$("tsBody").addEventListener("click",e=>{const b=e.target.closest("[data-tf]");if(!b)return;const id=b.dataset.tf;
+  if(tsMode===0){if(tsL.includes(id))tsL=tsL.filter(x=>x!==id);else{tsL.push(id);tsD=tsD.filter(x=>x!==id)}}
+  else{if(tsD.includes(id))tsD=tsD.filter(x=>x!==id);else{tsD.push(id);tsL=tsL.filter(x=>x!==id)}}
+  const f=CATALOG.find(x=>x.id===id),tmp=document.createElement("div");tmp.innerHTML=tsChip(f);const nb=tmp.firstElementChild;b.replaceWith(nb);
+  if(!lessMotion()){void nb.offsetWidth;nb.classList.add("pop");setTimeout(()=>nb.classList.remove("pop"),750)}
+  try{if(sndOn())sndTick()}catch(x){}tsCount()});
+document.querySelector(".tsseg").addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;tsMode=+b.dataset.tm;tsSeg()});
+$("tsOk").addEventListener("click",()=>{gLikes=tsL;gDis=tsD;$("tastes").classList.remove("on");tasteRender();tSumRender()});
+$("tsClose").addEventListener("click",()=>$("tastes").classList.remove("on"));
+$("tastes").addEventListener("click",e=>{if(e.target.id==="tastes")$("tastes").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("tastes").classList.contains("on")){$("tastes").classList.remove("on");e.stopImmediatePropagation()}},true);
+$("fTaste").addEventListener("click",openTastes);
 $("fLike").addEventListener("click",()=>openPick(0));
 $("fDis").addEventListener("click",()=>openPick(1));
 document.querySelector(".tl").parentNode.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const id=b.dataset.rm;if(b.dataset.d==="1")gDis=gDis.filter(x=>x!==id);else gLikes=gLikes.filter(x=>x!==id);tasteRender()});
@@ -1717,15 +1809,15 @@ function openGoal(){
   $("pGrid").innerHTML=PORDER.map(k=>`<button class="pcard" data-p="${k}" aria-pressed="false"><b>${esc(PROGS[k].name)}</b><span>${esc(PROGS[k].desc)}</span></button>`).join("");
   const P=st.prof;$("pSex").value=P.sex;$("pAge").value=P.a;$("pW").value=P.w;$("pH").value=P.h;$("pS").value=P.s;
   gLikes=[...(st.likes||[])];gDis=[...(st.dislikes||[])];tasteRender();
-  gUpdate();openOv("goal");
+  gUpdate();gMode=st.tasteMode==="auto"?"auto":"gouts";gModeSet(gMode,false);tSumRender();openOv("goal");
 }
 $("goalBtn").addEventListener("click",openGoal);
 $("logoBtn").addEventListener("click",openGoal);
 $("progChip").addEventListener("click",openGoal);
 $("weeksChip").addEventListener("click",()=>{setView("month");const t=$("vMonth");t&&t.scrollIntoView({behavior:"smooth",block:"start"})});
 $("pGrid").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){gSel=b.dataset.p;gUpdate();tasteRender()}});
-for(const id of["pSex","pAge","pW","pH","pS"])$(id).addEventListener("input",gUpdate);
-$("gApply").addEventListener("click",()=>{const P=readProf();if(!profOk(P))return;const oldTxt=snapMeals();if(st.prog!==gSel)st.swap={};st.prog=gSel;st.prof=P;st.likes=gLikes;st.dislikes=gDis;save();render();closeOv("goal");shineTargets()});
+for(const id of["pSex","pAge","pW","pH","pS"])$(id).addEventListener("input",()=>{gUpdate();if(gMode==="auto")gModeSet("auto",false)});
+$("gApply").addEventListener("click",()=>{const P=readProf();if(!profOk(P))return;const oldTxt=snapMeals();if(st.prog!==gSel)st.swap={};st.prog=gSel;st.prof=P;st.likes=gLikes;st.dislikes=gDis;st.tasteMode=gMode;save();render();closeOv("goal");shineTargets()});
 function snapMeals(){const o={};document.querySelectorAll(".mb[data-i]").forEach(b=>{const sp=b.querySelector("span");if(sp)o[b.dataset.i+"-"+b.dataset.m]=sp.textContent});return o}
 let typeObs=null;
 function typeOut(sp){const full=sp.dataset.newTxt;if(full===undefined)return;delete sp.dataset.newTxt;const n=full.length,t0=performance.now(),dur=Math.min(635,158+n*5.55);sp.textContent="";sp.classList.add("typing");const step=now=>{if(!sp.isConnected)return;const c=Math.min(n,Math.ceil((now-t0)/dur*n));sp.textContent=full.slice(0,c);if(c<n)requestAnimationFrame(step);else setTimeout(()=>sp.classList.remove("typing"),280)};requestAnimationFrame(step)}
@@ -2398,7 +2490,7 @@ render();goToday(true);
     db=await window.claude?.use?.("db");
     if(!db){$("saveNote").textContent="Tes coches sont enregistrées sur cet appareil.";return}
     const snap=await db.doc("suivi/etat").get();
-    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5),mlock:Object.assign({},r.mlock,local.mlock),unitw:Object.assign({},r.unitw,local.unitw),snd:local.snd!=null?local.snd:r.snd}}
+    if(snap.exists){const r=snap.data(),local=st;st={start:r.start||local.start,done:Object.assign({},r.done,local.done),log:Object.assign({},r.log,local.log),prog:r.prog||local.prog,prof:r.prof||local.prof,likes:r.likes||local.likes||[],dislikes:r.dislikes||local.dislikes||[],shop:Object.assign({},r.shop,local.shop),swap:r.swap||local.swap||{},water:Object.assign({},r.water,local.water),ecarts:r.ecarts||local.ecarts||[],adj:r.adj||local.adj||{},products:Object.assign({},r.products,local.products),mods:r.mods||local.mods||{},shopx:r.shopx||local.shopx||{},dtype:r.dtype||local.dtype||{},fold:Object.assign({},r.fold,local.fold),nof5:Object.assign({},r.nof5,local.nof5),mlock:Object.assign({},r.mlock,local.mlock),unitw:Object.assign({},r.unitw,local.unitw),tasteMode:r.tasteMode||local.tasteMode,snd:local.snd!=null?local.snd:r.snd}}
     ready=true;
     if(Object.keys(st.done).length||Object.keys(st.log).length||st.start!=="2027-01-04")save();
     render();
