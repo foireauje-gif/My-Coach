@@ -236,11 +236,14 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .mb span{font-size:14.5px;color:var(--ink)}
 .mb.done span{text-decoration:none;color:light-dark(#0F6E56,#9FE1CB)}
 .mb{transition:background-color .35s ease,border-color .35s ease}
-.mb.done.justdone{animation:cardFlashG .75s cubic-bezier(.2,.6,.3,1) both}
+.mb.done.justdone{animation:cardFlashG .5s cubic-bezier(.2,.6,.3,1) both}
 .day:not(.t) .mb.done.justdone{animation-name:cardFlashB}
-@keyframes cardFlashG{0%{box-shadow:inset 0 0 0 400px rgba(30,215,140,.92),0 0 18px rgba(30,215,140,.75)}25%{box-shadow:inset 0 0 0 400px rgba(30,215,140,.7),0 0 14px rgba(30,215,140,.55)}100%{box-shadow:inset 0 0 0 400px rgba(30,215,140,0),0 0 0 rgba(30,215,140,0)}}
-@keyframes cardFlashB{0%{box-shadow:inset 0 0 0 400px rgba(40,140,255,.92),0 0 18px rgba(40,140,255,.75)}25%{box-shadow:inset 0 0 0 400px rgba(40,140,255,.7),0 0 14px rgba(40,140,255,.55)}100%{box-shadow:inset 0 0 0 400px rgba(40,140,255,0),0 0 0 rgba(40,140,255,0)}}
-@media (prefers-reduced-motion:reduce){.mb.done.justdone{animation:none}}
+@keyframes cardFlashG{0%{box-shadow:inset 0 0 0 400px rgba(255,255,255,.95),inset 0 0 26px 4px rgba(30,200,150,.55),0 0 14px rgba(30,200,150,.45)}30%{box-shadow:inset 0 0 0 400px rgba(255,255,255,.75),inset 0 0 22px 3px rgba(30,200,150,.4),0 0 10px rgba(30,200,150,.3)}100%{box-shadow:inset 0 0 0 400px rgba(255,255,255,0),inset 0 0 0 0 rgba(30,200,150,0),0 0 0 rgba(30,200,150,0)}}
+@keyframes cardFlashB{0%{box-shadow:inset 0 0 0 400px rgba(255,255,255,.95),inset 0 0 26px 4px rgba(60,140,255,.55),0 0 14px rgba(60,140,255,.45)}30%{box-shadow:inset 0 0 0 400px rgba(255,255,255,.75),inset 0 0 22px 3px rgba(60,140,255,.4),0 0 10px rgba(60,140,255,.3)}100%{box-shadow:inset 0 0 0 400px rgba(255,255,255,0),inset 0 0 0 0 rgba(60,140,255,0),0 0 0 rgba(60,140,255,0)}}
+.mb.done.justdone::after{opacity:1;box-shadow:none;background:linear-gradient(115deg,transparent 32%,rgba(30,200,150,.28) 43%,rgba(255,255,255,.85) 50%,rgba(30,200,150,.28) 57%,transparent 68%);background-size:260% 100%;animation:silkSheen .5s ease-out both}
+.day:not(.t) .mb.done.justdone::after{background-image:linear-gradient(115deg,transparent 32%,rgba(60,140,255,.28) 43%,rgba(255,255,255,.85) 50%,rgba(60,140,255,.28) 57%,transparent 68%)}
+@keyframes silkSheen{0%{background-position:115% 0;opacity:1}80%{opacity:1}100%{background-position:-30% 0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.mb.done.justdone,.mb.done.justdone::after{animation:none}.mb.done.justdone::after{opacity:0}}
 .mb.done{background:light-dark(#E1F5EE,#0d2f28)!important;border-color:light-dark(#5DCAA5,#1D9E75)}
 .mb.done small{color:light-dark(#085041,#9FE1CB)!important}
 .mb>small{display:flex!important;align-items:center;gap:8px}
@@ -317,7 +320,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 96</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 97</span></span></footer>
 </div></main>
 
 <style>
@@ -648,8 +651,9 @@ header h1.replay::after{animation:sweep 2.4s ease-in-out .1s both}header h1.repl
 .platb{border-style:solid!important;background:light-dark(#dff4ee,#123029)!important}
 .plq{gap:8px}.plrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(15,118,110,.18)}.plrow.off{opacity:.45}
 .plchk input{width:22px;height:22px;accent-color:#0f766e}.plmain{display:grid;gap:4px;min-width:0}.plnom{font-weight:800;font-size:14.5px}.plmain select{font:inherit;font-size:13px;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;max-width:100%}
-.plcam{aspect-ratio:4/3;margin-top:0}.pldet{display:block;margin-top:4px;font-weight:600;opacity:.8}.plnin{font:inherit;font-weight:800;font-size:14.5px;padding:7px 9px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;min-width:0;width:100%}.pladd{min-height:46px;font-size:14px;margin-top:4px}.pldry{font-size:12px;color:light-dark(#5d6d6c,#9fb7b4)}.plg{display:flex;align-items:center;gap:4px;font-weight:700}.plg input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
+.plcam{aspect-ratio:4/3;margin-top:0}.pldet{display:block;margin-top:4px;font-weight:600;opacity:.8}.plnin{font:inherit;font-weight:800;font-size:14.5px;padding:7px 9px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;min-width:0;width:100%}.pladd{min-height:46px;font-size:14px;margin-top:4px}.pldry{font-size:12px;color:light-dark(#5d6d6c,#9fb7b4)}.plq2{display:grid;justify-items:end;gap:2px}.plstep{display:flex;align-items:center;gap:6px}.plstep button{width:32px;height:32px;border-radius:10px;border:1px solid rgba(15,118,110,.4);background:light-dark(#fff,#10241f);color:inherit;font:inherit;font-size:18px;font-weight:800;line-height:1}.plstep b{min-width:74px;text-align:center;font-size:14px}.plgu{font-size:11.5px;opacity:.7}.plg{display:flex;align-items:center;gap:4px;font-weight:700}.plg input{width:70px;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
 .plspin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(15,118,110,.25);border-top-color:#0f766e;vertical-align:-3px;margin-right:6px;animation:plsp .8s linear infinite}@keyframes plsp{to{transform:rotate(360deg)}}
+.ivunit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;font-weight:700}.ivunit input{width:64px;font:inherit;padding:6px 8px;border-radius:10px;border:1px solid rgba(15,118,110,.4);text-align:right;background:light-dark(#fff,#10241f);color:inherit}
 .photob{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:2px dashed #0f766e;color:light-dark(#0f5e57,#9fe7d8);font-weight:800;cursor:pointer;background:light-dark(#eef8f5,#16302b)}
 .foods li.hasChg{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
 .foods li.hasChg>b,.foods li.hasChg>span{grid-column:1}.foods li.hasChg>.chg{grid-column:2;grid-row:1 / span 2}
@@ -1993,7 +1997,7 @@ renderSwap=function(i,m){_renderSwap(i,m);const b=$("swBtn");if(!b)return;const 
 const _openScan=openScan;
 openScan=function(cb){scanPick=typeof cb==="function"?cb:null;_openScan()};
 const _renderProduct=renderProduct;
-renderProduct=function(){_renderProduct();if(!scanPick)return;const {code,pr}=scanProd,n=offNut(pr);const btn=document.createElement("button");btn.className="swb usepick";btn.textContent="Utiliser dans ce repas ("+scanProd.g+" g)";btn.onclick=()=>{const cb=scanPick;scanPick=null;stopCam();closeOv("scan");cb({code:"off:"+code,name:prodName(pr),v:[n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0],g:scanProd.g})};const pk=$("scRes").querySelector(".pkg");pk.before(btn)};
+renderProduct=function(){_renderProduct();if(!scanPick)return;const {code,pr}=scanProd,n=offNut(pr);const btn=document.createElement("button");btn.className="swb usepick";btn.textContent="Utiliser dans ce repas ("+scanProd.g+" g)";btn.onclick=()=>{const cb=scanPick;scanPick=null;stopCam();closeOv("scan");const sv=parseFloat(pr.serving_quantity);cb({code:"off:"+code,name:prodName(pr),v:[n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0],g:scanProd.g,u:sv>=5&&sv<=200?Math.round(sv):undefined})};const pk=$("scRes").querySelector(".pkg");pk.before(btn)};
 const _renderBase=render;let animOn=false;setTimeout(()=>animOn=true,2500);
 render=function(){const old=animOn&&view==="week"?snapMeals():null;if(old)flushTyping();_renderBase();if(old&&typeChanged(old))toastUpdate()};
 $("mvClose").addEventListener("click",()=>closeOv("mineOv"));
@@ -2112,15 +2116,22 @@ function platePhoto(qb,sg,reset,addAll){
     if(!js.items.length){msg("Je ne vois pas d'aliment sur cette photo. Essaie de cadrer l'assiette de plus près.","verr",again);wire();return}
     const rows=js.items.map(x=>{const opts=plOpts(x.nom,x.id);return{nom:x.nom,g:x.g||100,opts,k:opts[0]?opts[0][0]:null,off:!opts.length}});
     const zone=(r,i)=>`${r.k&&plDry(r.k)?`<small class="pldry">Poids cuit : converti en poids cru pour le calcul</small>`:""}${r.opts.length?`<select data-ps="${i}" aria-label="Équivalent Ciqual pour la ligne ${i+1}">${r.opts.map(([k,n])=>`<option value="${k}"${k===r.k?" selected":""}>${esc(n)}</option>`).join("")}</select>`:`<small class="verr">${r.nom.trim()?"Pas d'équivalent : essaie un autre nom, ou décoche la ligne.":"Écris le nom de l'aliment."}</small>`}`;
-    const wireZone=i=>{const c=qb.querySelector(`[data-ps="${i}"]`);if(c)c.onchange=()=>{rows[i].k=c.value;qb.querySelector(`[data-pz="${i}"]`).innerHTML=zone(rows[i],i);wireZone(i)}};
-    const draw=(focus)=>{qb.innerHTML=`<div class="ivq plq"><div class="ivqh"><b>Aliments trouvés sur la photo</b><small>Vérifie chaque ligne : tu peux corriger le nom et les grammes, qui sont estimés.</small></div>
-      ${rows.map((r,i)=>`<div class="plrow${r.off?" off":""}"><label class="plchk"><input type="checkbox" data-pc="${i}"${r.off?"":" checked"} aria-label="Garder la ligne ${i+1}"></label><div class="plmain"><input class="plnin" data-pn="${i}" value="${esc(r.nom)}" placeholder="Nom de l'aliment" autocomplete="off" aria-label="Nom de l'aliment, ligne ${i+1}"><div data-pz="${i}">${zone(r,i)}</div></div><label class="plg"><input type="number" inputmode="numeric" min="5" max="1500" step="5" data-pg="${i}" value="${r.g}" aria-label="Grammes, ligne ${i+1}"><span>g</span></label></div>`).join("")}
+    const plU=k=>k&&COUNT[k]&&NUT[k]&&NUT[k][10]?NUT[k][10]:0;
+    const qctl=(r,i)=>{const u=plU(r.k);if(u){if(!(r.n>=1))r.n=Math.max(1,Math.round(r.g/u));r.g=r.n*u;const c=COUNT[r.k];return`<div class="plstep"><button type="button" data-pm="${i}" aria-label="Une ${c[0]} de moins">−</button><b>${r.n} ${r.n>1?c[1]:c[0]}</b><button type="button" data-pp="${i}" aria-label="Une ${c[0]} de plus">+</button></div><small class="plgu">${r.g} g</small>`}r.n=0;return`<label class="plg"><input type="number" inputmode="numeric" min="5" max="1500" step="5" data-pg="${i}" value="${r.g}" aria-label="Grammes, ligne ${i+1}"><span>g</span></label>`};
+    const wireQ=i=>{const box=qb.querySelector(`[data-pq="${i}"]`);if(!box)return;const r=rows[i],u=plU(r.k);
+      const g=box.querySelector("[data-pg]");if(g)g.oninput=()=>{r.g=parseFloat(String(g.value).replace(",","."))};
+      const step=d=>{r.n=Math.max(1,Math.min(20,r.n+d));r.g=r.n*u;box.innerHTML=qctl(r,i);wireQ(i)};
+      const m=box.querySelector("[data-pm]"),p=box.querySelector("[data-pp]");if(m)m.onclick=()=>step(-1);if(p)p.onclick=()=>step(1)};
+    const refresh=i=>{qb.querySelector(`[data-pz="${i}"]`).innerHTML=zone(rows[i],i);wireZone(i);qb.querySelector(`[data-pq="${i}"]`).innerHTML=qctl(rows[i],i);wireQ(i)};
+    const wireZone=i=>{const c=qb.querySelector(`[data-ps="${i}"]`);if(c)c.onchange=()=>{rows[i].k=c.value;rows[i].n=0;refresh(i)}};
+    const draw=(focus)=>{qb.innerHTML=`<div class="ivq plq"><div class="ivqh"><b>Aliments trouvés sur la photo</b><small>Vérifie chaque ligne : tu peux corriger le nom et les quantités, qui sont estimées.</small></div>
+      ${rows.map((r,i)=>`<div class="plrow${r.off?" off":""}"><label class="plchk"><input type="checkbox" data-pc="${i}"${r.off?"":" checked"} aria-label="Garder la ligne ${i+1}"></label><div class="plmain"><input class="plnin" data-pn="${i}" value="${esc(r.nom)}" placeholder="Nom de l'aliment" autocomplete="off" aria-label="Nom de l'aliment, ligne ${i+1}"><div data-pz="${i}">${zone(r,i)}</div></div><div class="plq2" data-pq="${i}">${qctl(r,i)}</div></div>`).join("")}
       <button class="photob pladd" id="plAdd">＋ Ajouter un aliment absent de la photo</button>
       <p class="scmsg verr" id="plErr" aria-live="polite"></p><div class="fprow"><button class="photob" id="plNo">Annuler</button><button class="danger fpok" id="plOk">Ajouter ces aliments</button></div></div>`;
       qb.querySelectorAll("[data-pc]").forEach(c=>c.onchange=()=>{rows[+c.dataset.pc].off=!c.checked;c.closest(".plrow").classList.toggle("off",!c.checked)});
       rows.forEach((_,i)=>wireZone(i));
-      qb.querySelectorAll("[data-pn]").forEach(c=>{let t=0;c.oninput=()=>{const i=+c.dataset.pn;rows[i].nom=c.value;clearTimeout(t);t=setTimeout(()=>{const r=rows[i];r.opts=plOpts(c.value);r.k=r.opts[0]?r.opts[0][0]:null;if(r.opts.length&&r.off&&c.value.trim()){r.off=false;const cb=qb.querySelector(`[data-pc="${i}"]`);cb.checked=true;cb.closest(".plrow").classList.remove("off")}qb.querySelector(`[data-pz="${i}"]`).innerHTML=zone(r,i);wireZone(i)},250)}});
-      qb.querySelectorAll("[data-pg]").forEach(c=>c.oninput=()=>{rows[+c.dataset.pg].g=parseFloat(String(c.value).replace(",","."))});
+      qb.querySelectorAll("[data-pn]").forEach(c=>{let t=0;c.oninput=()=>{const i=+c.dataset.pn;rows[i].nom=c.value;clearTimeout(t);t=setTimeout(()=>{const r=rows[i];r.opts=plOpts(c.value);r.k=r.opts[0]?r.opts[0][0]:null;r.n=0;if(r.opts.length&&r.off&&c.value.trim()){r.off=false;const cb=qb.querySelector(`[data-pc="${i}"]`);cb.checked=true;cb.closest(".plrow").classList.remove("off")}refresh(i)},250)}});
+      rows.forEach((_,i)=>wireQ(i));
       $("plAdd").onclick=()=>{rows.push({nom:"",g:100,opts:[],k:null,off:false});draw(rows.length-1)};
       if(focus!=null){const el=qb.querySelector(`[data-pn="${focus}"]`);if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}}
       $("plNo").onclick=()=>{qb.innerHTML=""};
@@ -2130,7 +2141,7 @@ function platePhoto(qb,sg,reset,addAll){
         const bad=keep.find(r=>!r.k||!NUT[r.k]);if(bad){e.textContent=`« ${bad.nom} » n'a pas d'équivalent : essaie un autre nom, ou décoche la ligne.`;return}
         const badg=keep.find(r=>!(r.g>=5&&r.g<=1500));if(badg){e.textContent=`Indique un poids entre 5 et 1500 g pour « ${badg.nom} ».`;return}
         const lab=k=>{const g=GEN.find(([x])=>x===k);return g?g[1]:k};
-        qb.innerHTML="";addAll(keep.map(r=>{const f=plDry(r.k),L=lab(r.k);if(!f)return genItem(r.k,L,Math.round(r.g));const dry=Math.max(5,Math.round(r.g/f/5)*5),it=genItem(r.k,L,dry);it.t=`${dry} g ${gde(it.name)}${it.name} (poids cru, ≈ ${Math.round(r.g)} g cuits)`.replace(/\s+/g," ");return it}))}};
+        qb.innerHTML="";addAll(keep.map(r=>{const f=plDry(r.k),L=lab(r.k),u=plU(r.k);if(u&&r.n>=1)return genItem(r.k,L,r.n*u,countText(r.k,r.n));if(!f)return genItem(r.k,L,Math.round(r.g));const dry=Math.max(5,Math.round(r.g/f/5)*5),it=genItem(r.k,L,dry);it.t=`${dry} g ${gde(it.name)}${it.name} (poids cru, ≈ ${Math.round(r.g)} g cuits)`.replace(/\s+/g," ");return it}))}};
     draw();qb.scrollIntoView({block:"start",behavior:"smooth"})};
   const shoot=async()=>{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){gallery();return}
@@ -2157,10 +2168,21 @@ function foodPicker(box,onItem,ph,confirm,onPreview){
       qty(label,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,cnt?countText(gk,q):q+" g",(d,set)=>{if(set)q=set;else if(cnt){const s0=gk==="avocat"?.5:1;q=Math.max(s0,Math.min(6,q+d*s0))}else q=Math.max(10,Math.min(800,q+d*10));draw()},!cnt,q);emit(it)};
     draw()};
   const pickProd=p=>{inp.value=p.name;sg.innerHTML="";
-    if(p.code&&p.v){const ex=(st.products||{})[p.code];st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},ex||{},{n:p.name,v:fixV(p.v)},p.sat!=null?{sat:p.sat}:{});if(!ex||JSON.stringify(ex.v)!==JSON.stringify(st.products[p.code].v))save()}
+    if(p.code&&p.v){const ex=(st.products||{})[p.code];st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},ex||{},{n:p.name,v:fixV(p.v)},p.sat!=null?{sat:p.sat}:{},p.u&&!(ex&&ex.u)?{u:p.u}:{});if(!ex||JSON.stringify(ex.v)!==JSON.stringify(st.products[p.code].v))save()}
     let q=p.g||((st.products||{})[p.code]||{}).q||100;
+    const SLICE=/jambon|blanc de (poulet|dinde)|filet de (poulet|dinde)|bacon|\btranches?\b/i,pr0=(st.products||{})[p.code]||{};
+    let u=p.u||pr0.u||(SLICE.test(p.name)?40:0);const lab=SLICE.test(p.name)?["tranche","tranches"]:["portion","portions"];
+    let mode=u?"u":"g",n=pr0.qn||(lab[0]==="tranche"?2:1);
+    const keep=(o)=>{if(p.code&&(st.products||{})[p.code]){st.products=Object.assign({},st.products);st.products[p.code]=Object.assign({},st.products[p.code],o);save()}};
     const dry=/bl[eé]|\briz\b|p[aâ]tes|quinoa|semoule|boulgour|lentille|pois chiche|haricot|flocon|avoine|couscous|polenta|ebly/i.test(p.name)&&p.v&&p.v[0]>=300;
-    const draw=()=>{const it={...p,g:q,t:undefined},n=itemNut(it);qty(p.name,`${Math.round(n.k)} kcal · ${fmtN(n.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
+    const draw=()=>{
+      if(mode==="u"){const g=Math.round(n*u),it={...p,g,t:`${n} ${n>1?lab[1]:lab[0]} ${gde(p.name)}${p.name} (${g} g)`},nn=itemNut(it);
+        qty(p.name,`${g} g · ${Math.round(nn.k)} kcal · ${fmtN(nn.p)} g de protéines`,`${n} ${n>1?lab[1]:lab[0]}`,d=>{n=Math.max(1,Math.min(20,n+d));keep({qn:n});draw()},false);
+        qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><label>1 ${lab[0]} = <input type="number" inputmode="numeric" min="1" max="500" value="${u}" aria-label="Poids d'une ${lab[0]} en grammes"> g</label><button class="srclink" data-um="g">Compter en grammes</button></div>`);
+        const ui=qb.querySelector(".ivunit input");ui.onchange=()=>{const v=Math.round(parseFloat(String(ui.value).replace(",",".")));if(v>=1&&v<=500){u=v;keep({u});draw()}else ui.value=u};
+        qb.querySelector('[data-um="g"]').onclick=()=>{mode="g";q=Math.round(n*u);draw()};emit(it);return}
+      const it={...p,g:q,t:undefined},n2=itemNut(it);qty(p.name,`${Math.round(n2.k)} kcal · ${fmtN(n2.p)} g de protéines`,q+" g",(d,set)=>{q=set||Math.max(5,Math.min(1000,q+d*10));draw()},true,q);
+      if(u||SLICE.test(p.name))qb.querySelector(".ivq").insertAdjacentHTML("beforeend",`<div class="ivunit"><button class="srclink" data-um="u">Compter en ${lab[1]}</button></div>`),qb.querySelector('[data-um="u"]').onclick=()=>{u=u||40;mode="u";draw()};
       if(dry)qb.insertAdjacentHTML("beforeend",`<p class="scmsg drynote">⚠ Ces valeurs (${Math.round(p.v[0])} kcal pour 100 g) sont celles du produit <b>sec</b>. Indique le poids <b>avant cuisson</b> : environ ${Math.round(q/2.5/5)*5} g sec pour ${q} g cuits.</p>`);emit(it)};draw()};
   inp.oninput=()=>{const v=norm2(inp.value.trim());if(!v){sg.innerHTML="";return}const l=GEN.filter(([,n])=>norm2(n).includes(v)).sort((a,b)=>norm2(a[1]).indexOf(v)-norm2(b[1]).indexOf(v)).slice(0,8);
     const mine=v.length>=2?Object.entries(st.products||{}).filter(([,p])=>p&&p.n&&p.v&&norm2(p.n).includes(v)).sort((a,b)=>norm2(a[1].n).indexOf(v)-norm2(b[1].n).indexOf(v)).slice(0,5):[];
