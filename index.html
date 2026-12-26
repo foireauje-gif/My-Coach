@@ -328,7 +328,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 106</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 107</span></span></footer>
 </div></main>
 
 <style>
@@ -352,6 +352,10 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .conf p{margin:0 0 18px;color:var(--mut)}
 .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .danger{background:var(--g-train);color:#fff;border:0;font-weight:600}
+.dvalw{position:sticky;bottom:0;z-index:3;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--card) 38%)}
+.dval{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:999px;font:inherit;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(180deg,#3a3a3a 0%,#111 48%,#000 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.dval:active{transform:scale(.97)}
+.dval i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:15px;background:linear-gradient(135deg,#0f766e,#22b8a6)}
 </style>
 <div class="ov" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="sheet">
@@ -361,6 +365,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
     <div id="dNut"></div>
     <div id="dBad"></div><div class="tip" id="dTip"></div>
     <div class="swap" id="dSwap"></div>
+    <div class="dvalw"><button class="dval" id="dVal"><i aria-hidden="true">✓</i>Valider</button></div>
   </div>
 </div>
 <style>
@@ -1730,6 +1735,7 @@ $("cNo").addEventListener("click",()=>{pending=null;closeOv("confirm")});
 $("days").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b||b.classList.contains("shine"))return;b.classList.add("shine");setTimeout(()=>{b.classList.remove("shine");showDetail(+b.dataset.i,+b.dataset.m)},150)});
 document.querySelector(".targets").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)showInfo(+b.dataset.t)});
 $("dClose").addEventListener("click",()=>closeOv("detail"));
+$("dVal").addEventListener("click",()=>closeOv("detail"));
 for(const id of["detail","confirm"])$(id).addEventListener("click",e=>{if(e.target.id===id){if(id==="confirm")pending=null;closeOv(id)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){pending=null;closeOv("detail");closeOv("confirm")}});
 $("grid").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;const i=+c.dataset.i;week=Math.floor(i/7);if(i<todayIdx()){SESS_WEEK.add(week);SESS_FOLD.set(i,false)}setView("week");setTimeout(()=>{const el=document.querySelector('.day[data-day="'+i+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)});
