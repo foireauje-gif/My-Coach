@@ -328,7 +328,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 108</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 109</span></span></footer>
 </div></main>
 
 <style>
@@ -1249,12 +1249,16 @@ function vCalc(v){return 4*(v[1]||0)+4*(v[2]||0)+9*(v[3]||0)+2*(v[4]||0)}
 function fixV(v){v=v.slice();const c=vCalc(v);if(c>20&&v[0]>c*1.6&&Math.abs(v[0]/4.184-c)/c<.3)v[0]=Math.round(v[0]/4.184);return v}
 function vBad(v){if(!v)return null;const c=vCalc(v),mac=(v[1]||0)+(v[2]||0)+(v[3]||0);if(v[0]>900)return"kcal";if(mac===0&&v[0]>60)return"incomplet";if(c>20&&(v[0]>c*1.5+40||v[0]<c*.6-40))return"incoherent";return null}
 function fixProducts(){let ch=0;Object.values(st.products||{}).forEach(p=>{if(!p.v)return;const nv=fixV(p.v);if(nv[0]!==p.v[0]){p.v=nv;ch=1}});return ch}
-function mealBadProds(txt){const PR=st.products||{},out=[];splitParts(txt).forEach(p=>{const pm=p.match(/^(\d+) g (?:de |d')(.+)$/);if(!pm)return;const e=Object.entries(PR).find(([,x])=>x.n===pm[2]);if(e&&vBad(e[1].v))out.push({c:e[0],n:e[1].n,why:vBad(e[1].v)})});return out}
+function mealBadProds(txt){const PR=st.products||{},out=[];splitParts(txt).forEach(p=>{const md=modLook(p);if(md&&!String(md.c).startsWith("gen:")){const pr=PR[md.c];if(pr&&vBad(pr.v)&&!out.some(o=>o.c===md.c))out.push({c:md.c,n:pr.n,why:vBad(pr.v)});return}const pm=p.match(/^(\d+) g (?:de |d')(.+)$/);if(!pm)return;const e=Object.entries(PR).find(([,x])=>x.n===pm[2]);if(e&&vBad(e[1].v))out.push({c:e[0],n:e[1].n,why:vBad(e[1].v)})});return out}
+let MLM=null,MLP=null,MLX=null;
+function modLook(p){if(MLM!==st.mods||MLP!==st.products||!MLX){MLM=st.mods;MLP=st.products;MLX=new Map();Object.values(st.mods||{}).forEach(l=>(l||[]).forEach(x=>{if(!x||x.del||!x.c)return;const t=modText(x);if(t&&!MLX.has(t.trim()))MLX.set(t.trim(),x)}))}return MLX.get(String(p).trim())||null}
+function modVals(x){if(!x)return null;if(String(x.c).startsWith("gen:")){const k=x.c.slice(4);return NUT[k]?{v:NUT[k],key:k,src:NUT[k][11]}:null}const pr=(st.products||{})[x.c];return pr&&pr.v?{v:pr.v,key:"off",src:"off",n:pr.n}:null}
 function mealNut(txt){
   if(/^Repas libre/i.test(txt))return null;
   const items=[],tot=new Array(10).fill(0);let miss=[];
   const PR=st.products||{};
   splitParts(txt).forEach(p=>{
+    {const md=modLook(p),mv=md&&modVals(md);if(mv&&md.g>0){const g=+md.g,v=mv.v;for(let j=0;j<10;j++)tot[j]+=(+v[j]||0)*g/100;items.push({label:mv.n||p.replace(/\s*\((ou|si)\b[^)]*\)/gi,""),key:mv.key,g:Math.round(g),k:Math.round((+v[0]||0)*g/100),p:Math.round((+v[1]||0)*g/100*10)/10,src:mv.src});return}}
     const pm=p.match(/^(\d+) g (?:de |d')(.+)$/),pc=pm&&Object.values(PR).find(x=>x.n===pm[2]);
     if(pc){const g=+pm[1];for(let j=0;j<10;j++)tot[j]+=pc.v[j]*g/100;items.push({label:pc.n,key:"off",g,k:Math.round(pc.v[0]*g/100),p:Math.round(pc.v[1]*g/100*10)/10,src:"off"});return}
     const k=nutKeyOf(p);
@@ -2051,7 +2055,7 @@ function renderProduct(){
   $("scAddShop").onclick=()=>{saveProduct();st.shopx=Object.assign({},st.shopx);const w="w"+week;const l=(st.shopx[w]||[]).filter(x=>x.c!==code);st.shopx[w]=[...l,{c:code,n:name}];save();$("scForm").innerHTML=`<p class="okmsg">Ajouté à la liste de courses de la semaine ${week+1}.</p>`};
 }
 function saveProduct(){shimmer();lastShim=performance.now();const {code,pr}=scanProd,n=offNut(pr);st.products=Object.assign({},st.products);st.products[code]=Object.assign({n:prodName(pr),v:fixV([n.k||0,n.p||0,n.gl||0,n.l||0,n.f||0,n.s||0,n.se||0,0,0,0])},n.sat!=null?{sat:n.sat}:{})}
-function modText(md){if(md.t)return md.t;const p=(st.products||{})[md.c];return p?md.g+" g "+gde(p.n)+p.n:null}
+function modText(md){const p=(st.products||{})[md.c],t=md.t?md.t:p?md.g+" g "+gde(p.n)+p.n:null;return t?t.replace(/,(?!\d)\s*(?![^()]*\))/g," – "):null}
 function applyMods(i,menu){const M=st.mods||{};return menu.map((txt,m)=>{const l=M[i+"-"+m];if(!l||!l.length||/^Repas libre/.test(txt))return txt;let parts=splitParts(txt);l.filter(x=>x.rep>=0).forEach(x=>{if(x.del){if(parts[x.rep]!=null)parts[x.rep]=null;return}const t=modText(x);if(t&&parts[x.rep]!=null)parts[x.rep]=t});parts=parts.filter(p=>p!=null);l.filter(x=>x.rep<0).forEach(x=>{const t=modText(x);if(t)parts.push(t)});return parts.length?parts.join(", "):"Rien (repas retiré)"})}
 function mealMap(i,m){const base=splitParts(dayInfo(i).base[m]),l=(st.mods||{})[i+"-"+m]||[],out=base.map((p,b)=>({b,txt:p}));l.forEach((x,j)=>{if(x.rep>=0&&out[x.rep]){if(x.del)out[x.rep].del=j;else{const t=modText(x);if(t){out[x.rep].txt=t;out[x.rep].mj=j}}}});const shown=out.filter(o=>o.del===undefined);l.forEach((x,j)=>{if(x.rep<0){const t=modText(x);if(t)shown.push({a:j,txt:t})}});return{shown,removed:out.filter(o=>o.del!==undefined)}}
 $("scanBtn").addEventListener("click",()=>openScan());
