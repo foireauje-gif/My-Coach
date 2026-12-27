@@ -328,7 +328,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 109</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 110</span></span></footer>
 </div></main>
 
 <style>
@@ -352,6 +352,38 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
 .conf p{margin:0 0 18px;color:var(--mut)}
 .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .danger{background:var(--g-train);color:#fff;border:0;font-weight:600}
+/* Vue journée */
+body.dmode main.band{padding-inline:0}
+body.dmode #weekView{display:flex;flex-direction:column}
+body.dmode #days{display:block;margin-top:0;order:0}
+body.dmode .shoprow{order:1;margin:16px 12px 0}
+body.dmode #weekView>.srcline,body.dmode #weekView>.log{order:2;margin-inline:12px}
+body.dmode .dsone .day{border-radius:0;border-left:0;border-right:0;box-shadow:none}
+body.dmode .dsone .dfold{visibility:hidden}
+.dstrip{position:sticky;top:0;z-index:20;display:grid;gap:8px;padding:8px 8px 10px;background:light-dark(rgba(246,248,247,.94),rgba(10,16,15,.94));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.dsrow{display:flex;align-items:center;gap:4px}
+.dsdays{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;min-width:0}
+.dsnav{flex:0 0 26px;height:52px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:22px;font-weight:700;cursor:pointer;padding:0}
+.dsnav:disabled{opacity:.25}
+.dsd{display:grid;justify-items:center;gap:1px;min-width:0;padding:5px 0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .25s}
+.dsd:active{transform:scale(.94)}
+.dsd small{font-size:11.5px;font-weight:700;text-transform:capitalize;color:var(--mut);line-height:1.1}
+.dsd b{font-size:17px;line-height:1.15}
+.dsd i{display:block;width:70%;height:4px;border-radius:3px;background:light-dark(#e3e9e8,#253634);overflow:hidden;margin-top:2px}
+.dsd i u{display:block;height:100%;background:var(--g-repos)}.dsd.t i u{background:var(--g-train)}
+.dsd.now b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.dsd.on{border-color:transparent;background:var(--g-repos);color:#fff;box-shadow:0 4px 12px rgba(15,70,118,.3)}
+.dsd.on.t{background:var(--g-train);box-shadow:0 4px 12px rgba(15,118,110,.3)}
+.dsd.on small{color:rgba(255,255,255,.85)}.dsd.on i{background:rgba(255,255,255,.3)}.dsd.on i u{background:#fff}
+.dsall{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;border:0;border-radius:999px;font:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,#3a3a3a 0%,#111 48%,#000 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);cursor:pointer}
+.dsall svg{width:17px;height:17px}
+.dsback{margin:0 0 12px}
+.dsone{animation:dsIn .32s cubic-bezier(.2,.8,.2,1)}
+.dsone.fromr{animation-name:dsR}.dsone.froml{animation-name:dsL}
+@keyframes dsIn{from{opacity:0}to{opacity:1}}
+@keyframes dsR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes dsL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dsone{animation:none}}
 .foods li.edli{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}.foods li.edli:active{background:rgba(15,118,110,.08)}
 .foods .edh{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:#0f766e}
 .dvalw{position:sticky;bottom:0;z-index:3;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--card) 38%)}
@@ -1633,17 +1665,13 @@ let LAST_SEEN=Date.now(),LAST_DAY=todayIdx();
 addEventListener("load",()=>{try{goToday(true)}catch(e){}});
 function goToday(force){const ti=todayIdx();if(ti<0||ti>=DAYS)return;const changed=ti!==LAST_DAY;LAST_DAY=ti;
   if(view==="week"&&(Math.floor(ti/7)!==week||changed||force)){week=Math.floor(ti/7);render()}
-  setTimeout(()=>{const el=document.querySelector(".day.today");if(el&&view==="week")el.scrollIntoView({behavior:"smooth",block:"start"})},force?900:300)}
+  if(dmOn()&&(SEL!==ti||force)){SEL=ti;render()}
+  setTimeout(()=>{if(dmOn()){dsTop(true);return}const el=document.querySelector(".day.today");if(el&&view==="week")el.scrollIntoView({behavior:"smooth",block:"start"})},force?900:300)}
 const SESS_WEEK=new Set();
 function weekBand(w,open){const s=w*7;let meals=0,full=0,se=0;for(let i=s;i<s+7;i++){const n=doneCount(i);meals+=n;if(n===MEALS.length)full++;if(dayInfo(i).t)se++}
   const tot=7*MEALS.length,pc=Math.round(meals/tot*100);
   return `<article class="wkband${open?" open":""}" data-wk="${w}" role="button" tabindex="0" aria-expanded="${open}" aria-label="Semaine ${w+1} terminée : ${open?"replier":"afficher"} les journées"><div class="wkh"><span class="wkchev" aria-hidden="true">▾</span><h3>Semaine ${w+1} <small>${(()=>{const a=addD(start(),s),b=addD(start(),s+6);return esc(a.getMonth()===b.getMonth()?a.getDate()+"–"+fmt(b,{day:"numeric",month:"short"}):fmt(a,{day:"numeric",month:"short"})+" – "+fmt(b,{day:"numeric",month:"short"}))})()}</small></h3><span class="wkdone"><i aria-hidden="true">✓</i><em> Terminée</em></span></div>${open?`<p class="wkhint">Touche ici pour replier la semaine</p>`:`<div class="wkstats"><div><b>${meals}<i>/${tot}</i></b><small>repas cochés</small></div><div><b>${full}<i>/7</i></b><small>journées complètes</small></div><div><b>${se}</b><small>séance${se>1?"s":""}</small></div></div><div class="wkbar"><i style="width:${pc}%"></i></div><p class="wkhint">Touche pour voir les 7 journées</p>`}</article>`}
-function renderWeek(){
-  const s=week*7,ti=todayIdx();
-  $("navTitle").textContent="Semaine "+(week+1);
-  const past=s+6<ti,wOpen=SESS_WEEK.has(week);
-  $("days").innerHTML=(past?weekBand(week,wOpen):"")+(past&&!wOpen?"":Array.from({length:7},(_,k)=>{
-    const i=s+k,d=dayInfo(i);
+function dayCard(i,ti){const d=dayInfo(i);
     return `<article class="day${d.t?" t":""}${i===ti?" today":""}${isFold(i)?" fold":""}" data-day="${i}"><div class="dh" data-fold="${i}"><button class="dfold" data-fold="${i}" aria-expanded="${!isFold(i)}" aria-label="Replier ou déplier la journée"><i aria-hidden="true">▾</i></button><h3><span class="dl">${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"short"}))}</span><span class="ds">${esc(fmt(d.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span class="dx">${esc(fmt(d.date,{weekday:"short",day:"numeric"}))}</span></h3><span class="dsum">${(()=>{const n=MEALS.reduce((a,_,m)=>a+(st.done[i+"-"+m]?1:0),0);return n===MEALS.length?"✓ 5/5":n+"/"+MEALS.length})()}</span><button class="tag tagtg${d.t?"":" r"}" data-tg="${i}" title="Touche pour passer en ${d.t?"jour de repos":"jour de séance"}" aria-label="${d.t?"Jour de séance":"Jour de repos"} : touche pour passer en ${d.t?"repos":"séance"}">${d.t?"Séance":"Repos"}<i aria-hidden="true">⇄</i></button></div>${dayRings(i,d)}<ul class="meals">${d.menu.map((txt,m)=>{const id=i+"-"+m,on=!!st.done[id];return `<li class="meal"><label class="chk" aria-label="${MEALS[m]} fait"><input type="checkbox" data-k="${id}"${on?" checked":""}></label><button class="mb m${m}${on?" done":""}" data-i="${i}" data-m="${m}"><small>${MEALS[m]}<em class="mfait" aria-hidden="true"><i>✓</i>Fait</em>${(()=>{if(!/^(muscle|recompo|seche)$/.test(st.prog))return "";let n=null;try{n=mealNut(txt)}catch(x){}return n&&n.p>0?`<em class="mprot">${Math.round(n.p)} g prot.</em>`:""})()}</small><span>${esc(txt)}</span>${mealBadProds(txt).length?`<i class="mwarn">⚠ Valeurs à vérifier : touche le repas</i>`:""}<b class="mrib" aria-hidden="true">Mangé</b></button></li>`}).join("")}</ul><div class="kc">${(()=>{const q=dayQual(i),se=dayNut(i).se,pt=Math.round(.4*((st.prof||{}).w||75)),fl=Math.min(5,Math.round(q.fl)),lab=["Matin","Midi","Coll.","Dîner","Soir"],mx=Math.max(pt+10,...q.pm.map(x=>x||0));
   return `<div class="kch"><span class="tag">Total du jour</span>${q.free?`<span class="kfree">+ repas libre</span>`:""}</div>
   <div class="kvals"><div class="kv kv-f"><span><b>${String(Math.round(q.fl*2)/2).replace(".",",")}</b><small>portion${q.fl>=1.5?"s":""} de fruits et légumes</small><span class="oms">Recommandation OMS : au moins 5 par jour</span></span><em class="seg">${[0,1,2,3,4].map(k=>`<u class="${k<fl?"on":""}"></u>`).join("")}</em></div>
@@ -1651,7 +1679,42 @@ function renderWeek(){
   <li><span>Eau</span><b>~${d.t?"2,5":"2"} L</b><small>${d.t?"repère EFSA + séance":"repère EFSA"}</small></li>
   <li class="${se<=5?"ok":se<=6?"mid":"hi"}"><span>Sel</span><b>${String(Math.round(se*10)/10).replace(".",",")} g</b><small>maximum OMS (5 g)</small></li>
   <li><span>Journée</span><b>${d.t?"Séance":"Repos"}</b><small>${d.t?"bonne séance":"récupération"}</small></li></ul></div></div>${motivHTML(i)}`})()}</div></article>`
-  }).join(""));
+  }
+/* ===== Vue journée (téléphone) ===== */
+let DMODE=(()=>{try{return localStorage.getItem(LS+"-dmode")!=="week"}catch(e){return true}})(),SEL=null,DSTEP=0;
+const DMQ=matchMedia("(max-width:760px)");
+const dmOn=()=>view==="week"&&DMODE&&DMQ.matches;
+function setDMode(on){DMODE=on;try{localStorage.setItem(LS+"-dmode",on?"day":"week")}catch(e){}}
+function renderDay(ti){
+  if(SEL==null||Math.floor(SEL/7)!==week){const t=ti>=week*7&&ti<week*7+7?ti:week*7+((SEL==null?0:SEL)%7);SEL=t}
+  SEL=Math.max(0,Math.min(DAYS-1,SEL));
+  document.body.classList.add("dmode");
+  const s=week*7,strip=`<nav class="dstrip" aria-label="Jours de la semaine ${week+1}"><div class="dsrow"><button class="dsnav" data-dsw="-1" aria-label="Semaine précédente"${week<=0?" disabled":""}>‹</button><div class="dsdays">${Array.from({length:7},(_,k)=>{const i=s+k;if(i>=DAYS)return"";const d=dayInfo(i),c=doneCount(i);
+      return `<button class="dsd${d.t?" t":""}${i===SEL?" on":""}${i===ti?" now":""}${c>=5?" full":""}" data-dsel="${i}" aria-pressed="${i===SEL}" aria-label="${esc(fmt(d.date,{weekday:"long",day:"numeric",month:"long"}))}, ${d.t?"séance":"repos"}, ${c} repas sur 5"><small>${esc(fmt(d.date,{weekday:"short"}).replace(".",""))}</small><b>${d.date.getDate()}</b><i><u style="width:${c*20}%"></u></i></button>`}).join("")}</div><button class="dsnav" data-dsw="1" aria-label="Semaine suivante"${s+7>=DAYS?" disabled":""}>›</button></div>
+    <button class="dsall" id="dsAll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Toute la semaine</button></nav>`;
+  $("days").innerHTML=strip+`<div class="dsone${DSTEP?(DSTEP>0?" fromr":" froml"):""}">${dayCard(SEL,ti)}</div>`;DSTEP=0;
+  const art=$("days").querySelector(".dsone .day");if(art){art.classList.remove("fold");const fb=art.querySelector(".dfold");if(fb)fb.setAttribute("aria-expanded","true")}
+  const l=st.log["w"+week]||{};$("logTitle").textContent="Suivi de la semaine "+(week+1);$("wPoids").value=l.p||"";$("wTaille").value=l.t||"";$("wNote").value=l.n||"";
+}
+function dsTop(smooth){const el=$("days").querySelector(".dstrip");if(!el)return;const y=el.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y-0),behavior:smooth?"smooth":"auto"})}
+$("days").addEventListener("click",e=>{
+  const ds=e.target.closest("[data-dsel]");if(ds){const i=+ds.dataset.dsel;if(i===SEL)return;DSTEP=i>SEL?1:-1;SEL=i;render();return}
+  const w=e.target.closest("[data-dsw]");if(w){const n=week+(+w.dataset.dsw);if(n<0||n*7>=DAYS)return;DSTEP=+w.dataset.dsw;SEL=Math.min(DAYS-1,n*7+(SEL%7));week=n;render();return}
+  if(e.target.closest("#dsAll")){const keep=SEL;setDMode(false);render();setTimeout(()=>{const el=document.querySelector(`.day[data-day="${keep}"]`)||document.querySelector(".day.today");if(el){if(el.classList.contains("fold")&&keep!=null){SESS_FOLD.set(keep,false);render()}const e2=document.querySelector(`.day[data-day="${keep}"]`);e2&&e2.scrollIntoView({behavior:"smooth",block:"start"})}},60);return}
+  if(e.target.closest("#dsDay")){setDMode(true);render();setTimeout(()=>dsTop(true),60);return}
+  if(dmOn()&&e.target.closest(".dsone [data-fold]")&&!e.target.closest(".dsw,.seance,[data-sw],button:not(.dfold)")){e.stopPropagation()}
+},true);
+DMQ.addEventListener&&DMQ.addEventListener("change",()=>render());
+function dsSync(){const n=$("days").querySelector(".dstrip");if(!n)return;n.querySelectorAll("[data-dsel]").forEach(b=>{const i=+b.dataset.dsel,c=doneCount(i),u=b.querySelector("u");if(u)u.style.width=c*20+"%";b.classList.toggle("full",c>=5);const d=dayInfo(i);b.classList.toggle("t",!!d.t)})}
+$("days").addEventListener("change",()=>setTimeout(dsSync,0));
+$("days").addEventListener("click",()=>setTimeout(dsSync,50));
+function renderWeek(){
+  const s=week*7,ti=todayIdx();
+  $("navTitle").textContent="Semaine "+(week+1);
+  if(dmOn())return renderDay(ti);
+  document.body.classList.remove("dmode");
+  const past=s+6<ti,wOpen=SESS_WEEK.has(week);
+  $("days").innerHTML=(DMQ.matches?`<div class="dsback"><button class="dsall" id="dsDay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Vue journée</button></div>`:"")+(past?weekBand(week,wOpen):"")+(past&&!wOpen?"":Array.from({length:7},(_,k)=>dayCard(s+k,ti)).join(""));
   const l=st.log["w"+week]||{};
   $("logTitle").textContent="Suivi de la semaine "+(week+1);
   $("wPoids").value=l.p||"";$("wTaille").value=l.t||"";$("wNote").value=l.n||"";
@@ -1744,7 +1807,7 @@ $("dClose").addEventListener("click",()=>closeOv("detail"));
 $("dVal").addEventListener("click",()=>closeOv("detail"));
 for(const id of["detail","confirm"])$(id).addEventListener("click",e=>{if(e.target.id===id){if(id==="confirm")pending=null;closeOv(id)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){pending=null;closeOv("detail");closeOv("confirm")}});
-$("grid").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;const i=+c.dataset.i;week=Math.floor(i/7);if(i<todayIdx()){SESS_WEEK.add(week);SESS_FOLD.set(i,false)}setView("week");setTimeout(()=>{const el=document.querySelector('.day[data-day="'+i+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)});
+$("grid").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;const i=+c.dataset.i;week=Math.floor(i/7);SEL=i;if(i<todayIdx()){SESS_WEEK.add(week);SESS_FOLD.set(i,false)}setView("week");setTimeout(()=>{const el=document.querySelector('.day[data-day="'+i+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)});
 $("days").addEventListener("keydown",e=>{const b=e.target.closest("[data-wk]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();b.click()}});
 $("days").addEventListener("click",e=>{const wb=e.target.closest("[data-wk]");if(!wb)return;const w=+wb.dataset.wk;if(SESS_WEEK.has(w))SESS_WEEK.delete(w);else SESS_WEEK.add(w);render();setTimeout(()=>{const t=document.querySelector(".wkband");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},60)});
 for(const [id,key] of [["wPoids","p"],["wTaille","t"],["wNote","n"]])$(id).addEventListener("input",e=>{const k="w"+week;st.log[k]=Object.assign({},st.log[k],{[key]:e.target.value});save()});
@@ -2038,13 +2101,13 @@ function renderProduct(){
   const por=v=>v==null?"–":fmtN(v*g0/100);
   const d0=Math.min(Math.max(todayIdx(),0),DAYS-1);
   $("scRes").innerHTML=`<div class="prod">${pr.image_front_small_url?`<img src="${esc(pr.image_front_small_url)}" alt="">`:""}<div><b>${esc(name)}</b><small>${esc(pr.quantity||"")}${pr.nutriscore_grade&&/^[a-e]$/.test(pr.nutriscore_grade)?` · Nutri-Score ${pr.nutriscore_grade.toUpperCase()}`:""}${pr.nova_group?` · NOVA ${pr.nova_group}`:""}</small></div></div>
-  <div class="verdict v-${vd.v}"><b>${vd.v==="ok"?"🟢":vd.v==="mid"?"🟠":vd.v==="bad"?"🔴":"⚪"} ${esc(vd.t)}</b>${vd.pros.length?`<ul class="pros">${vd.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${vd.cons.length?`<ul class="cons">${vd.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${vd.tip?`<p class="vtip">💡 ${esc(vd.tip)}</p>`:""}</div>
+  <div class="verdict v-${vd.v}"><b>${vd.v==="ok"?"🟢":vd.v==="mid"?"🟠":vd.v==="bad"?"🔴":"⚪"} ${esc(vd.t)}</b>${vd.pros.length?`<ul class="pros">${vd.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${vd.cons.length?`<ul class="cons">${vd.cons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${vd.tip?`<p class="vtip">💡 ${esc(vd.tip)}</p>`:""}${+pr.nova_group>=1&&+pr.nova_group<=4?`<p class="nsrc"><b>NOVA ${+pr.nova_group} : ${["","aliment brut ou peu transformé","ingrédient culinaire transformé","aliment transformé","aliment ultra-transformé"][+pr.nova_group]}.</b> La classification NOVA, créée par des chercheurs de l'Université de São Paulo et reprise par la FAO (Nations unies), mesure le degré de transformation, de 1 (brut) à 4 (ultra-transformé).</p>`:""}${/^[a-e]$/i.test(pr.nutriscore_grade||"")?`<p class="nsrc"><b>Nutri-Score ${pr.nutriscore_grade.toUpperCase()} : ${{a:"très bonne qualité nutritionnelle",b:"bonne qualité nutritionnelle",c:"qualité nutritionnelle moyenne",d:"qualité nutritionnelle faible",e:"qualité nutritionnelle très faible"}[pr.nutriscore_grade.toLowerCase()]}.</b> Le Nutri-Score, logo officiel de Santé publique France, note la qualité nutritionnelle de A à E pour 100 g : il retire les bons points (fibres, protéines, fruits et légumes) des moins bons (calories, sucres, graisses saturées, sel).</p>`:""}</div>
   <label class="ecday">Portion (g) <input id="scG" type="number" inputmode="numeric" min="5" max="1000" value="${g0}"></label>
   <div class="nbox"><div class="nk"><b>${n.k==null?"–":Math.round(n.k*g0/100)}</b>kcal</div><div><b>${por(n.p)} g</b>protéines</div><div><b>${por(n.gl)} g</b>glucides</div><div><b>${por(n.s)} g</b>dont sucres</div><div><b>${por(n.l)} g</b>lipides</div></div>
   <div class="pkg">Que veux-tu en faire ?</div>
   <div class="scact"><button id="scAddMeal" class="shopb">Ajouter à un repas</button><button id="scAddShop" class="shopb">Ajouter aux courses</button></div>
   <div id="scForm"></div>
-  <p class="nsrc">Données : Open Food Facts (licence ODbL), code ${esc(code)}.</p>`;
+  <p class="nsrc">Données : Open Food Facts (licence ODbL), code ${esc(code)} · Nutri-Score : Santé publique France · NOVA : Université de São Paulo.</p>`;
   $("scG").onchange=e=>{const v=Math.round(+e.target.value);if(v>=5&&v<=1000){scanProd.g=v;renderProduct()}};
   $("scAddMeal").onclick=()=>{
     $("scForm").innerHTML=`<div class="scf"><label class="ecday">Jour <select id="sfDay">${Array.from({length:DAYS},(_,i)=>`<option value="${i}"${i===d0?" selected":""}>${esc(fmt(dayInfo(i).date,{weekday:"long",day:"numeric",month:"long"}))}</option>`).join("")}</select></label><label class="ecday">Repas <select id="sfMeal">${MEALS.map((m,j)=>`<option value="${j}">${m}</option>`).join("")}</select></label><label class="ecday">Remplacer <select id="sfRep"></select></label><button id="sfOk" class="danger">Valider</button></div>`;
