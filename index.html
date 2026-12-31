@@ -328,7 +328,7 @@ header h1.introdone::after,header h1.introdone::before{animation:none}
   </div>
 </section>
 <p id="saveNote" style="font-size:13px;color:var(--mut);margin-top:24px">Tes coches et ton suivi sont enregistrés.</p>
-<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 110</span></span></footer>
+<footer class="appfoot"><button class="srclink" data-src>Sources, méthode et mentions</button><button class="srclink" id="sndBtn" aria-pressed="true">Sons et vibrations : activés</button><span>My Coach · Nutrition &amp; Sport · <span id="appVer">version 111</span></span></footer>
 </div></main>
 
 <style>
@@ -384,6 +384,7 @@ body.dmode .dsone .dfold{visibility:hidden}
 @keyframes dsR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes dsL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.dsone{animation:none}}
+#ivQty .photob,#ivQty .swr{display:none}
 .foods li.edli{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}.foods li.edli:active{background:rgba(15,118,110,.08)}
 .foods .edh{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:#0f766e}
 .dvalw{position:sticky;bottom:0;z-index:3;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--card) 38%)}
@@ -2151,7 +2152,7 @@ const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const COUNT={oeuf:["œuf","œufs",""],pomme:["pomme","pommes",""],banane:["banane","bananes",""],orange:["orange","oranges",""],kiwi:["kiwi","kiwis",""],poire:["poire","poires",""],clementine:["clémentine","clémentines",""],pain:["tranche","tranches"," de pain complet"],painblanc:["tranche","tranches"," de pain blanc"],skyr:["skyr","skyrs"," nature"],ygrec:["yaourt grec 0 %","yaourts grecs 0 %",""],ynature:["yaourt nature","yaourts nature",""],jambon:["tranche","tranches"," de jambon blanc"],knacki:["knacki","knacki",""],galette_riz:["galette","galettes"," de riz"],tartine_craq:["tartine craquante","tartines craquantes",""],avocat:["avocat","avocats",""]};
 function countText(k,n){const c=COUNT[k];if(!c)return null;const nn=n===.5?"½":String(n);return nn+" "+(n>1?c[1]:c[0])+c[2]}
 function genItem(key,label,g,t){const v=NUT[key].slice(0,10),code="gen:"+key;return{code,key,name:lc(label.replace(/\s*\(.*?\)\s*/g," ").replace(/,.*$/,"").trim()),v,g,t}}
-const gde=n=>/^h(aricot|achis|areng|omard|amburger|ot\b|ot-dog)/i.test(n)?"de ":/^[aeiouyhéèêâàîôœ]/i.test(n)?"d'":"de ";
+const gde=n=>/^h(aricot|achis|areng|omard|amburger|ot\b|ot-dog)/i.test(n)||/^y(aourt|ogourt|ogurt)/i.test(n)?"de ":/^[aeiouyhéèêâàîôœ]/i.test(n)?"d'":"de ";
 function itemTxt(it){return it.t||(it.g+" g "+gde(it.name)+it.name)}
 function itemNut(it){return{k:it.v[0]*it.g/100,p:it.v[1]*it.g/100}}
 function r5g(g){return Math.max(5,Math.round(g/5)*5)}
@@ -2447,7 +2448,7 @@ function openItem(i,m,ref){
   const k=ref&&ref.b!=null?ref.b:-1,addOnly=!!(ref&&ref.add);
   const d=dayInfo(i),base=splitParts(d.base[m]),shown=splitParts(d.menu[m]),key=i+"-"+m,mods=(st.mods||{})[key]||[];
   const isAdded=false,curTxt=k>=0?((mealMap(i,m).shown.find(o=>o.b===k)||{}).txt||base[k]):"",part=curTxt,repMod=k>=0?mods.find(x=>x.rep===k&&!x.del):null;
-  $("ivTitle").textContent=addOnly?"Ajouter un aliment":"Changer : "+part;$("ivSub").textContent=MEALS[m]+" · "+fmt(d.date,{weekday:"long",day:"numeric",month:"long"});
+  $("ivTitle").textContent=addOnly?"Ajouter un aliment":"Modifier : "+part;$("ivSub").textContent=MEALS[m]+" · "+fmt(d.date,{weekday:"long",day:"numeric",month:"long"});
   const done=()=>{closeOv("itemOv")};
   if(isAdded){const ai=k-base.length,added=mods.filter(x=>x.rep<0)[ai];
     $("ivBody").innerHTML=`<p class="mverd">Cet aliment a été ajouté par toi.</p><button class="mopt main" id="ivRm"><span class="mic2">✕</span><span><b>Le retirer du repas</b></span></button>`;
@@ -2455,6 +2456,7 @@ function openItem(i,m,ref){
   let repl=null;const adds=[];
   $("ivBody").innerHTML=`${repMod?`<button class="mopt" id="ivBack"><span class="mic2">↩</span><span><b>Revenir à l'aliment prévu</b><small>${esc(base[k])}</small></span></button>`:""}
     <div id="ivRings"></div><div id="ivBan"></div>
+    ${addOnly?"":`<div class="ivsec" id="ivQtyS" hidden><div class="ivsech"><b>Modifier la quantité</b></div><div id="ivQty"></div></div>`}
     ${addOnly?"":`<div class="ivsec"><div class="ivsech"><b>Remplacer « ${esc(curTxt)} » par</b><button class="lnk" id="ivKeep" hidden>Garder l'aliment prévu</button></div><div id="ivRepl"></div></div>`}
     <div class="ivsec"><div class="ivsech"><b>Ajouter en plus</b></div><ul class="ivadds" id="ivAdds"></ul><div id="ivAddP"></div><button class="mopt cus" id="ivAddB"><span class="mic2">✚</span><span><b>Ajouter un aliment</b><small>Tape-le ou scanne-le, au poids ou au nombre</small></span></button></div>
     <button class="danger ivvalid" id="ivValid" disabled>Valider les changements</button>
@@ -2474,7 +2476,15 @@ function openItem(i,m,ref){
     if($("ivKeep"))$("ivKeep").hidden=!repl;$("ivValid").disabled=!(items().length>0||pending);
   };
   const replPicker=()=>foodPicker($("ivRepl"),it=>{repl=it;draw()},"Tape un aliment de remplacement…");
-  if(!addOnly){replPicker();$("ivKeep").onclick=()=>{repl=null;replPicker();draw()}}
+  if(!addOnly){replPicker();$("ivKeep").onclick=()=>{repl=null;replPicker();qtyPicker();draw()}}
+  function qtyInit(){let init=null;
+    if(repMod){if(String(repMod.c).startsWith("gen:")){const kk=repMod.c.slice(4);if(NUT[kk]){const ge=GEN.find(([x])=>x===kk);init={code:repMod.c,key:kk,name:lc((ge?ge[1]:kk).replace(/\s*\(.*?\)\s*/g," ").trim()),v:NUT[kk].slice(0,10),g:repMod.g,t:repMod.t,qn:repMod.qn,um:repMod.um}}}
+      else{const pr=(st.products||{})[repMod.c];if(pr)init={code:repMod.c,name:pr.n,v:pr.v,sat:pr.sat,g:repMod.g,qn:repMod.qn,um:repMod.um||(repMod.qn?"u":"g")}}}
+    else{const n=mealNut(curTxt),x=n&&n.items&&n.items.length===1?n.items[0]:null;if(x&&x.key&&NUT[x.key]&&x.g>0){const ge=GEN.find(([y])=>y===x.key);init=Object.assign({code:"gen:"+x.key,key:x.key,name:lc((ge?ge[1]:x.key).replace(/\s*\(.*?\)\s*/g," ").trim()),v:NUT[x.key].slice(0,10),g:x.g},/^\s*\d+(?:[.,]\d+)?\s*g\b/i.test(curTxt)?{um:"g"}:{})}}
+    return init}
+  function qtyPicker(){const S=$("ivQtyS");if(!S)return;const init=qtyInit();if(!init){S.hidden=true;return}S.hidden=false;
+    foodPicker($("ivQty"),it=>{repl=it;draw()},"","Appliquer",it=>{repl=it;draw()},init)}
+  if(!addOnly&&k>=0)qtyPicker();
   const editAdd=j=>{editIdx=j;pending=null;$("ivAddB").hidden=true;
     foodPicker($("ivAddP"),it=>{adds[editIdx]=it;newIdx=editIdx;editIdx=-1;pending=null;$("ivAddP").innerHTML="";$("ivAddB").hidden=false;draw()},"Ex. œuf, amandes, skyr, jambon…","Mettre à jour",it=>{pending=it;draw()},adds[j]);
     draw();$("ivAddP").scrollIntoView({block:"nearest",behavior:"smooth"})};
@@ -2501,7 +2511,7 @@ const _showDetail2=showDetail;
 showDetail=function(i,m){_showDetail2(i,m);const d=dayInfo(i);if(/^Repas libre/.test(d.menu[m])){$("dMods").innerHTML="";return}
   const mp=mealMap(i,m),key=i+"-"+m;
   $("dFoods").querySelectorAll("li").forEach((li,k)=>{const o=mp.shown[k];if(!o){if(/^Rien\b/.test((li.querySelector("b")||{}).textContent||""))return;const bx=document.createElement("div");bx.className="itact";const tr=document.createElement("button");tr.className="trash";tr.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" fill="currentColor"/></svg>';tr.setAttribute("aria-label","Supprimer "+((li.querySelector("b")||{}).textContent||""));tr.onclick=()=>{st.nof5=Object.assign({},st.nof5,{[key]:1});save();render();showDetail(i,m)};bx.appendChild(tr);li.classList.add("hasChg");li.appendChild(bx);return}const box=document.createElement("div");box.className="itact";
-    if(o.b!=null){const b=document.createElement("button");b.className="chg";b.textContent="Changer";b.setAttribute("aria-label","Changer "+o.txt);b.onclick=()=>openItem(i,m,{b:o.b});box.appendChild(b)}
+    if(o.b!=null){const b=document.createElement("button");b.className="chg";b.textContent="Modifier";b.setAttribute("aria-label","Modifier "+o.txt);b.onclick=()=>openItem(i,m,{b:o.b});box.appendChild(b)}
     const t=document.createElement("button");t.className="trash";t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" fill="currentColor"/></svg>';t.setAttribute("aria-label","Supprimer "+o.txt);
     t.onclick=()=>{st.mods=Object.assign({},st.mods);let l=(st.mods[key]||[]).slice();if(o.a!=null)l=l.filter((_,j)=>j!==o.a);else{l=l.filter(x=>x.rep!==o.b);l.push({rep:o.b,del:1})}if(l.length)st.mods[key]=l;else delete st.mods[key];save();render();showDetail(i,m)};
     box.appendChild(t);li.classList.add("hasChg");li.appendChild(box);
